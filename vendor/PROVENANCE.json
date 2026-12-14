@@ -47,5 +47,17 @@
    "path": "template hooks",
    "sha256": "f2cd99cd82be917a53add4fb501a183d11d6450704156c9f77321bb9b6ee0408"
   }
+ },
+ "thirdParty": {
+  "vendor/pq/mldsa44.mjs": {
+   "from": "npm: @noble/post-quantum@0.8.0 (MIT) with @noble/hashes 2.5.0, bundled by esbuild 0.25",
+   "what": "ML-DSA-44 (FIPS 204)",
+   "sha256": "3e7c3f14db9eac1c35384904a40cd0f63d00eb87d5efb5c53897e416bdaab206"
+  },
+  "vendor/pq/acvp-mldsa44.json": {
+   "from": "github.com/usnistgov/ACVP-Server, gen-val/json-files: ML-DSA-keyGen-FIPS204 and ML-DSA-sigVer-FIPS204",
+   "what": "NIST published test vectors, parameter set ML-DSA-44 (key generation: first 12, keys kept as SHA-256; signature verification: the 15 external-pure vectors)",
+   "sha256": "5bda19abfa3614a12984c608b9d7983aa1b46bd0616ee62debe869353926df9c"
+  }
  }
 }

@@ -5,10 +5,20 @@ import { keyFromSeed, rawPublic, signWith, publicFromRaw } from '../src/keys.mjs
 import { certMaterial, ownMaterial, acceptMaterial, createMaterial, transferMaterial, revokeMaterial, approvalMaterial, reqMaterial, reqDigest, certHash } from '../src/wire.mjs';
 import { manifestHash } from '../src/manifest.mjs';
 import { prepare, commit, ledgerMaterial } from '../src/ledger.mjs';
+import { makeVerify, hybridKey, hybridSig } from '../src/hybrid.mjs';
+import { pqKeypair, pqSign, pqVerify, pqCommit } from '../src/pq.mjs';
+import { sha } from '../src/hash.mjs';
 
 export const hex = (u8) => Buffer.from(u8).toString('hex');
 export const verify = (m, s, p) => { try { return edVerify(null, Buffer.from(m), publicFromRaw(Buffer.from(p, 'hex')), Buffer.from(s, 'hex')) === true; } catch { return false; } };
 export const kp = (n) => { const priv = keyFromSeed(new Uint8Array(32).fill(n)); const sign = signWith(priv); return { pub: hex(rawPublic(priv)), sign: (m) => hex(sign(m)) }; };
+
+/** a hybrid key pair (Ed25519 + ML-DSA-44) from public demo seeds: its pub is the hybrid key, its sign makes a hybrid signature */
+export const hkp = (n) => {
+  const ed = kp(n), pq = pqKeypair(sha('ASI test pq seed ' + n));
+  return { pub: hybridKey(ed.pub, pqCommit(pq.pk)), sign: (m) => hybridSig(ed.sign(m), pq.pk, pqSign(m, pq.sk)), ed, pq };
+};
+export const hybridVerify = (requirePq = true) => makeVerify({ ed: verify, pq: pqVerify, commit: pqCommit, requirePq });
 
 export const ORG = kp(1), CREATOR = kp(2), OWNER = kp(3), OWNER2 = kp(4), AGENT = kp(5), MGR1 = kp(6), MGR2 = kp(7), DIR1 = kp(8), DIR2 = kp(9), REC = kp(10), OTHER = kp(11), AGENT2 = kp(12);
 export const trust = { orgs: { northgate: ORG.pub }, recorder: REC.pub };

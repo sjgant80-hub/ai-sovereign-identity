@@ -1,6 +1,6 @@
 // app.js — the page. The kernels above it are this build's gated code, inlined byte for byte; the house kit draws.
 // Everything it shows is worked out by those kernels from the recorded run (inlined as JSON, so the page works offline).
-// Signatures are made and checked with the browser's own Ed25519 (WebCrypto). The kernels are synchronous, so each action
+// Every key is hybrid: the browser's own Ed25519 (WebCrypto) plus ML-DSA-44 (the vendored FIPS 204 code), and a signature is both. The kernels are synchronous, so each action
 // first collects the signatures the kernel asks about, has the browser check them, and then runs the kernel for real.
 const $ = (id) => document.getElementById(id);
 const esc = RENDER.esc, gbp = RENDER.gbp;
@@ -17,18 +17,24 @@ async function keyFromSeed(n) {
   const raw = new Uint8Array(48); raw.set(PKCS8); raw.fill(n, 16);
   const priv = await crypto.subtle.importKey('pkcs8', raw, { name: 'Ed25519' }, true, ['sign']);
   const jwk = await crypto.subtle.exportKey('jwk', priv);
-  return { seed: n, pub: DID.toHex(b64uBytes(jwk.x)), sign: async (m) => DID.toHex(new Uint8Array(await crypto.subtle.sign('Ed25519', priv, te.encode(m)))) };
+  const edPub = DID.toHex(b64uBytes(jwk.x)), pq = PQ.pqKeypair(HASH.sha('ASI demo pq seed ' + n));
+  const signEd = async (m) => DID.toHex(new Uint8Array(await crypto.subtle.sign('Ed25519', priv, te.encode(m))));
+  return { seed: n, pub: HYBRID.hybridKey(edPub, PQ.pqCommit(pq.pk)), edPub, pq, signEd, sign: async (m) => HYBRID.hybridSig(await signEd(m), pq.pk, PQ.pqSign(m, pq.sk)) };
 }
 const pubs = new Map();
 const pubKey = async (hex) => { if (!pubs.has(hex)) pubs.set(hex, await crypto.subtle.importKey('raw', DID.fromHex(hex), { name: 'Ed25519' }, false, ['verify'])); return pubs.get(hex); };
 const webVerify = async (m, s, p) => { try { return await crypto.subtle.verify('Ed25519', await pubKey(p), DID.fromHex(s), te.encode(m)); } catch { return false; } };
-const memo = new Map();
+const memo = new Map(), pqMemo = new Map();
 const mk = (m, s, p) => HASH.sha(m) + s + p;
+/** ML-DSA is plain synchronous code, so it is checked on the spot (and remembered); only the Ed25519 half waits for WebCrypto. */
+const pqCheck = (m, s, p) => { const k = mk(m, s, p); if (!pqMemo.has(k)) pqMemo.set(k, PQ.pqVerify(m, s, p)); return pqMemo.get(k); };
+/** The gated hybrid rule, with the Ed25519 checks it asks about collected in `asked`: refuses every plain Ed25519 key. */
+const verifier = (asked) => HYBRID.makeVerify({ ed: (m, s, p) => { const k = mk(m, s, p); if (memo.has(k)) return memo.get(k); asked.set(k, [m, s, p]); return false; }, pq: pqCheck, commit: PQ.pqCommit, requirePq: true });
 /** Run a synchronous kernel call whose signature checks are answered by the browser. Repeats until no check is unanswered. */
 async function settle(fn) {
   for (let round = 0; round < 60; round++) {
     const asked = new Map();
-    const out = fn({ trust: TRUST, verify: (m, s, p) => { const k = mk(m, s, p); if (memo.has(k)) return memo.get(k); asked.set(k, [m, s, p]); return false; } });
+    const out = fn({ trust: TRUST, verify: verifier(asked) });
     if (asked.size === 0) return out;
     await Promise.all([...asked].map(async ([k, [m, s, p]]) => memo.set(k, await webVerify(m, s, p))));
   }
@@ -80,7 +86,7 @@ async function pgInit() {
     S.supported = true;
   } catch { S.supported = false; }
   if (!S.supported) { $('pgState').textContent = 'This browser cannot do Ed25519 in WebCrypto, so the buttons below are off. The recorded run above still shows everything; use a current Chrome, Firefox or Safari to try it.'; for (const id of ['vrRun', 'pgAsk', 'pgRevoke', 'pgCompromise', 'pgTransfer', 'pgReset', 'pgAudit', 'pgAttack', 'pgWho']) $(id).disabled = true; return; }
-  S.entries = []; S.clock = T0; S.anchor = null; memo.clear();
+  S.entries = []; S.clock = T0; S.anchor = null; memo.clear(); pqMemo.clear();
   const r = await record('issue', await issueBody(), T0);
   const same = r.ok && S.entries[0].hash === RUN.entries[0].hash;
   $('pgState').innerHTML = r.ok ? `A fresh ledger in your browser: the agent was issued with four signatures made here. Its first entry is <b>${same ? 'byte for byte the same' : 'NOT the same'}</b> as the recorded run's (${esc(RENDER.short(S.entries[0].hash, 14))}…), signed in your browser, not in Node.` : `Could not start: ${esc(r.stage)} — ${esc(r.reason)}`;
@@ -93,7 +99,7 @@ async function verifyRun() {
   const a = await settle((c) => AUDIT.audit(RUN.entries, c, RUN.anchor));
   const sigs = memo.size, ms = Math.round(performance.now() - t);
   $('vrOut').innerHTML = a.ok
-    ? `<span class="tag cy">CLEAN</span> Your browser checked ${sigs} distinct signatures and re-decided ${a.counts.action} requests (${a.counts.approve} approved, ${a.counts.escalate} asked a human, ${a.counts.deny} refused) in ${ms} ms. The head is <span class="mono">${esc(RENDER.short(a.head.hash, 16))}…</span>, the anchor held.`
+    ? `<span class="tag cy">CLEAN</span> Your browser checked ${sigs} distinct signatures, each one as Ed25519 and as ML-DSA-44, and re-decided ${a.counts.action} requests (${a.counts.approve} approved, ${a.counts.escalate} asked a human, ${a.counts.deny} refused) in ${ms} ms. The head is <span class="mono">${esc(RENDER.short(a.head.hash, 16))}…</span>, the anchor held.`
     : `<span class="tag rd">FINDINGS</span> ${a.findings.map((f) => `entry ${f.seq}: ${esc(f.check)}`).join('; ')}`;
 }
 
@@ -138,9 +144,9 @@ async function pgTransfer() {
 
 // ── 3 · audit it, attack it ───────────────────────────────────────────────────────────────────────────────────
 const clone = (x) => JSON.parse(JSON.stringify(x));
-async function reseal(entries) {
+async function reseal(entries, edOnly = false) {
   let prev = LEDGER.GENESIS; const out = [];
-  for (let i = 0; i < entries.length; i++) { const e = { ...entries[i], seq: i, prev }; e.hash = LEDGER.entryHash(e); e.sig = await S.keys.recorder.sign(LEDGER.ledgerMaterial(e.hash)); prev = e.hash; out.push(e); }
+  for (let i = 0; i < entries.length; i++) { const e = { ...entries[i], seq: i, prev }; e.hash = LEDGER.entryHash(e); e.sig = await (edOnly ? S.keys.recorder.signEd : S.keys.recorder.sign)(LEDGER.ledgerMaterial(e.hash)); prev = e.hash; out.push(e); }
   return out;
 }
 function auditHtml(a, said) {
@@ -168,6 +174,7 @@ async function pgAttack() {
     t[i].body.request.amount = Math.max(0, t[i].body.request.amount - 100);
     if (kind === 'amount') said = `Entry ${i}'s amount was reduced by £1 and nothing else was touched.`;
     if (kind === 'rehash') { t[i].hash = LEDGER.entryHash(t[i]); said = `Entry ${i}'s amount was reduced by £1 and that one hash recomputed.`; }
+    if (kind === 'quantum') { said = `A machine that has broken Ed25519, and so holds every Ed25519 secret, reduced entry ${i}'s amount by £1 and re-signed everything with the Ed25519 half alone.`; const sealed = await reseal(t, true); t.length = 0; t.push(...sealed); }
     if (kind === 'reseal') { said = `A recorder holding the key reduced entry ${i}'s amount by £1 and re-hashed and re-signed everything.`; const sealed = await reseal(t); t.length = 0; t.push(...sealed); }
   }
   const a = await settle((c) => AUDIT.audit(t, c, $('pgAnchor').checked ? S.anchor : null));
@@ -180,11 +187,14 @@ function pgWhoRun() { $('whoOut').innerHTML = RENDER.questions(AUDIT.whois(RUN.e
 
 // ── what a stolen agent can cost ──────────────────────────────────────────────────────────────────────────────
 function runExposure() {
-  const n = (id) => Number($(id).value), pence = (id) => Math.round(n(id) * 100);
-  const r = EXPOSURE.exposure({ agents: n('expAgents'), solo: pence('expSolo'), periodSeconds: RUN.manifest.limits.period.seconds, spanSeconds: Math.round(n('expHours') * 3600), lifetime: pence('expLife') });
-  $('expOut').innerHTML = r.ok
-    ? `Across ${n('expHours')} hours that is ${r.windows} day${r.windows === 1 ? '' : 's'} of the unattended limit: at most <b>${gbp(r.perAgent)}</b> per agent${r.capped ? ' (held down by the lifetime cap)' : ''}, and <b>${gbp(r.fleet)}</b> across ${n('expAgents')} agents, with no human involved. A request that needs a human is not in this figure.`
-    : `<span class="tag rd">CHECK THE FIGURES</span> ${esc(r.why)}.`;
+  const n = (id) => Number($(id).value), pence = (id) => Math.round(n(id) * 100), given = (id) => $(id).value.trim() !== '';
+  const base = { agents: n('expAgents'), solo: pence('expSolo'), periodSeconds: RUN.manifest.limits.period.seconds, spanSeconds: Math.round(n('expHours') * 3600), lifetime: pence('expLife') };
+  const tight = { ...base, ...(given('expBurst') || given('expBurstMin') ? { burstSolo: pence('expBurst'), burstSeconds: Math.round(n('expBurstMin') * 60) } : {}), ...(given('expLease') ? { leaseSeconds: Math.round(n('expLease') * 3600) } : {}) };
+  const r = EXPOSURE.exposure(tight), plain = EXPOSURE.exposure(base);
+  const why = { period: 'the daily unattended limit', burst: 'the burst limit', lifetime: 'the lifetime cap' };
+  $('expOut').innerHTML = r.ok && plain.ok
+    ? `Across ${n('expHours')} hour${n('expHours') === 1 ? '' : 's'}, at most <b>${gbp(r.perAgent)}</b> per agent, set by ${why[r.binding]}, and <b>${gbp(r.fleet)}</b> across ${n('expAgents')} agents, with no human involved${r.perAgent < plain.perAgent ? `. With only the daily limit it would be ${gbp(plain.perAgent)} per agent` : ''}. A request that needs a human is not in this figure.`
+    : `<span class="tag rd">CHECK THE FIGURES</span> ${esc((r.ok ? plain : r).why)}.`;
 }
 
 // ── the crystal, and the baked parts ─────────────────────────────────────────────────────────────────────────

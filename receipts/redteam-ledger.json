@@ -232,6 +232,48 @@
    "expect": "anchor",
    "got": "anchor",
    "held": true
+  },
+  {
+   "id": "Q1",
+   "what": "a request signed with the agent's Ed25519 half alone",
+   "expect": "signature",
+   "got": "signature",
+   "held": true
+  },
+  {
+   "id": "Q2",
+   "what": "a request with the agent's Ed25519 half and a post-quantum key of the thief's own",
+   "expect": "signature",
+   "got": "signature",
+   "held": true
+  },
+  {
+   "id": "Q3",
+   "what": "a cert signed by the org's Ed25519 half alone",
+   "expect": "org-signature",
+   "got": "org-signature",
+   "held": true
+  },
+  {
+   "id": "Q4",
+   "what": "a manager's approval signed with their Ed25519 half alone",
+   "expect": "bad-signature",
+   "got": "bad-signature",
+   "held": true
+  },
+  {
+   "id": "Q5",
+   "what": "a revocation signed with the org's Ed25519 half alone",
+   "expect": "signature",
+   "got": "signature",
+   "held": true
+  },
+  {
+   "id": "Q6",
+   "what": "an agent that is a plain Ed25519 key, under a deployment that requires hybrid keys",
+   "expect": "agent-signature",
+   "got": "agent-signature",
+   "held": true
   }
  ]
 }

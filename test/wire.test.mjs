@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { validCert, validCreation, validTransfer, validRevoke, validApproval, validRequest, exact, isParty, isInt, isKey, isSig, isId, isName, isText, MAX_INT,
+import { validCert, validCreation, validTransfer, validRevoke, validApproval, validRequest, exact, isParty, isInt, isKey, isHash, isSig, isId, isName, isText, MAX_INT,
   certMaterial, certHash, ownMaterial, acceptMaterial, createMaterial, transferMaterial, revokeMaterial, approvalMaterial, reqMaterial, reqDigest, DOM, MAX_TEXT } from '../src/wire.mjs';
 import { cert, creation, request, approval, revokeBody, transferBody, AGENT, MGR1, CREATOR, T0 } from './helpers.mjs';
 
@@ -18,6 +18,10 @@ test('primitives: each says yes to the good and no to every neighbour', () => {
   assert.equal(isInt(0) && isInt(5) && isInt(MAX_INT), true);
   for (const bad of [-1, 1.5, MAX_INT + 1, NaN, Infinity, '1', null, undefined, 10n]) assert.equal(isInt(bad), false, String(bad));
   assert.equal(isKey(K), true); assert.equal(isKey('AB'.repeat(32)), false); assert.equal(isKey(K + '0'), false); assert.equal(isKey(K.slice(2)), false); assert.equal(isKey(5), false);
+  const HK = K + '+' + K2, HS = S + '+' + 'c'.repeat(2624) + '+' + 'd'.repeat(4840);
+  assert.equal(isKey(HK), true); assert.equal(isKey(K + '+'), false); assert.equal(isKey(HK + '0'), false); assert.equal(isKey(S), false);
+  assert.equal(isHash(K), true); assert.equal(isHash(HK), false); assert.equal(isHash(K + '0'), false); assert.equal(isHash(5), false); assert.equal(isHash('AB'.repeat(32)), false);
+  assert.equal(isSig(HS), true); assert.equal(isSig(HS.slice(1)), false); assert.equal(isSig(S + '+' + 'c'.repeat(2624)), false);
   assert.equal(isSig(S), true); assert.equal(isSig(S + '0'), false); assert.equal(isSig(S.slice(2)), false); assert.equal(isSig(K), false); assert.equal(isSig(null), false);
   assert.equal(isId('a'), true); assert.equal(isId('a.b:c_d-9'), true); assert.equal(isId('a'.repeat(64)), true);
   assert.equal(isId('a'.repeat(65)), false); assert.equal(isId(''), false); assert.equal(isId('a b'), false); assert.equal(isId(5), false);

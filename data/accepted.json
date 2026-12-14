@@ -7,16 +7,21 @@
  {
   "path": "index.html",
   "primitive": "ed25519",
-  "why": "Ed25519 is the signature of the W3C did:key method and of the standards this build interoperates with, chosen for that interoperability and its review history; it falls to a large quantum computer. The page signs and checks with the browser's WebCrypto Ed25519 for the demonstration. The page and CLAIMS.md say so; migration to ML-DSA or SLH-DSA is a named next step, not claimed done."
+  "why": "Ed25519 is the signature of the W3C did:key method and of the standards this build interoperates with, so it stays: but it is no longer alone. Every key and signature in this build is hybrid, Ed25519 plus ML-DSA-44 (FIPS 204), and both must verify, so a computer that breaks Ed25519 forges nothing here (attacks A8, A9 and Q1 to Q6 prove it). This is the page, which inlines the kernel and signs the Ed25519 half with the browser's WebCrypto. The residual, written in CLAIMS.md: the ML-DSA code is vendored open-source code with no independent audit, and the older single-capability checkpoint from perimeter-post is Ed25519 only."
  },
  {
   "path": "page/app.js",
   "primitive": "ed25519",
-  "why": "Ed25519 is the signature of the W3C did:key method and of the standards this build interoperates with, chosen for that interoperability and its review history; it falls to a large quantum computer. The page script signs and checks with the browser's WebCrypto Ed25519 for the demonstration. The page and CLAIMS.md say so; migration to ML-DSA or SLH-DSA is a named next step, not claimed done."
+  "why": "Ed25519 is the signature of the W3C did:key method and of the standards this build interoperates with, so it stays: but it is no longer alone. Every key and signature in this build is hybrid, Ed25519 plus ML-DSA-44 (FIPS 204), and both must verify, so a computer that breaks Ed25519 forges nothing here (attacks A8, A9 and Q1 to Q6 prove it). This is the page script, which signs the Ed25519 half with the browser's WebCrypto. The residual, written in CLAIMS.md: the ML-DSA code is vendored open-source code with no independent audit, and the older single-capability checkpoint from perimeter-post is Ed25519 only."
  },
  {
   "path": "src/keys.mjs",
   "primitive": "ed25519",
-  "why": "Ed25519 is the signature of the W3C did:key method and of the standards this build interoperates with, chosen for that interoperability and its review history; it falls to a large quantum computer. Node-side key and signature glue for tests and the recorded run, using demo keys derived from public seed bytes. The page and CLAIMS.md say so; migration to ML-DSA or SLH-DSA is a named next step, not claimed done."
+  "why": "Ed25519 is the signature of the W3C did:key method and of the standards this build interoperates with, so it stays: but it is no longer alone. Every key and signature in this build is hybrid, Ed25519 plus ML-DSA-44 (FIPS 204), and both must verify, so a computer that breaks Ed25519 forges nothing here (attacks A8, A9 and Q1 to Q6 prove it). This is Node-side key and signature glue for tests and the recorded run, using demo keys derived from public seed bytes; it is also the perimeter-post foundation, which is Ed25519 only. The residual, written in CLAIMS.md: the ML-DSA code is vendored open-source code with no independent audit, and the older single-capability checkpoint from perimeter-post is Ed25519 only."
+ },
+ {
+  "path": "test/pq.test.mjs",
+  "primitive": "ed25519",
+  "why": "A false reading by the scanner: these lines call Node's crypto.sign and crypto.verify with a null algorithm on ML-DSA-44 keys, which is how OpenSSL is told to use the key's own algorithm. The test is the interoperability check of the post-quantum half against a second implementation; there is no Ed25519 in it."
  }
 ]

@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 
 // [namespace, file] in dependency order; each module may import only from the ones above it
 export const KERNELS = [
-  ['CRYSTAL', 'vendor/house/crystal.js'], ['HOUSE', 'vendor/house/house.js'], ['SHA256', 'vendor/light/sha256.mjs'], ['TOKEN', 'src/token.mjs'], ['HASH', 'src/hash.mjs'], ['DID', 'src/did.mjs'],
+  ['CRYSTAL', 'vendor/house/crystal.js'], ['HOUSE', 'vendor/house/house.js'], ['SHA256', 'vendor/light/sha256.mjs'], ['TOKEN', 'src/token.mjs'], ['HASH', 'src/hash.mjs'], ['MLDSA', 'vendor/pq/mldsa44.mjs'], ['HYBRID', 'src/hybrid.mjs'], ['DID', 'src/did.mjs'], ['PQ', 'src/pq.mjs'],
   ['WIRE', 'src/wire.mjs'], ['MANIFEST', 'src/manifest.mjs'], ['AUTHORITY', 'src/authority.mjs'], ['LEDGER', 'src/ledger.mjs'], ['AUDIT', 'src/audit.mjs'], ['EXPOSURE', 'src/exposure.mjs'], ['RENDER', 'page/render.mjs'],
 ];
 const LF = (s) => s.split('\r\n').join('\n');
@@ -47,7 +47,7 @@ export async function regions(root = '.') {
   const R = await import(new URL('../page/render.mjs', import.meta.url).href);
   const run = JSON.parse(readFileSync(`${root}/data/run.json`, 'utf8')), gates = existsSync(`${root}/data/gates.json`) ? JSON.parse(readFileSync(`${root}/data/gates.json`, 'utf8')) : null;
   return {
-    facet: 'Each face of the crystal is one thing proved. Point at one.', receipts: R.receipts(run, gates), amountSvg: R.amountSvg(run), ladderSvg: R.ladderSvg(run), traceTable: R.trace(run), attackTable: R.attacks(run),
+    facet: 'Each face of the crystal is one thing this build proved. Hover or tap a face to read it.', receipts: R.receipts(run, gates), amountSvg: R.amountSvg(run), ladderSvg: R.ladderSvg(run), traceTable: R.trace(run), attackTable: R.attacks(run),
     vrFacts: R.vrFacts(run).replace(/&/g, '&amp;').replace(/</g, '&lt;'), whoOut: R.questions(run.whois), organStack: R.organStack(gates), gateTable: R.gateTable(gates), wpFindings: R.findings(run, gates),
   };
 }

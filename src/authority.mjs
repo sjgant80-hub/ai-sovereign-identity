@@ -15,6 +15,7 @@
 //   8  replay       the counter is strictly after the agent's last approved counter
 //   9  ceiling      the amount is within the highest tier of that action
 //   10 limit        the rolling-period and lifetime limits hold, and an own-tier spend keeps within the unattended limit
+//                  and, when the manifest sets one, the shorter burst limit: what a stolen key can do before anyone looks
 //   11 tier         auto → APPROVE · approve → APPROVE with enough valid signed approvals, else ESCALATE
 // A decision is one of approve / deny / escalate, and is a pure function of (ledger state, request, approvals, now):
 // that is what lets an auditor re-run every decision and find any that were not what the rules say.
@@ -42,6 +43,9 @@ export const spentSince = (rec, from) => rec.spend.filter((s) => s[0] > from).re
 export const spentTotal = (rec) => rec.spend.reduce((a, s) => a + s[1], 0);
 /** …of which was spent with no human in the loop (a spend is [time, amount, 1 if own-tier]). */
 export const soloSince = (rec, from) => rec.spend.filter((s) => s[0] > from && s[2] === 1).reduce((a, s) => a + s[1], 0);
+
+/** a length of time in words: 90 → "2 minutes" (rounded), 7200 → "2 hours", 30 → "30 seconds" */
+export const lapse = (s) => (s < 60 ? s + ' seconds' : s < 3600 ? Math.round(s / 60) + ' minutes' : Math.round(s / 3600) + ' hours');
 
 /** The key was withdrawn by the time of this decision. */
 export const keyRevoked = (state, key, now) => {
@@ -94,6 +98,11 @@ export function decideAction(state, req, approvals, now, ctx) {
     if (tier.mode === 'auto') {
       const alone = soloSince(rec, now - period.seconds);
       if (alone + req.amount > period.solo) return deny('limit', 'over the unattended limit: ' + money(alone + req.amount, cur) + ' of ' + money(period.solo, cur), req, o);
+      const burst = rec.manifest.limits.burst;
+      if (burst !== undefined) {
+        const quick = soloSince(rec, now - burst.seconds);
+        if (quick + req.amount > burst.solo) return deny('limit', 'over the burst limit: ' + money(quick + req.amount, cur) + ' of ' + money(burst.solo, cur) + ' unattended in ' + lapse(burst.seconds), req, o);
+      }
     }
     if (tier.mode === 'auto') return make('approve', 'tier', 'within the agent\'s own tier', req, t);
     const good = [], invalid = [];

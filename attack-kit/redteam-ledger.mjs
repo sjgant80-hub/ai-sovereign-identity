@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// redteam-ledger.mjs — thirty-three attempts to break a governed agent, each paired with the stage or check that must stop it. Where
+// redteam-ledger.mjs — thirty-nine attempts to break a governed agent, each paired with the stage or check that must stop it. Where
 // attack-kit/redteam.mjs attacks the single-capability post, this attacks the whole ledger: forged identities, stolen and
 // replayed requests, borrowed approvals, widened manifests, backdated revocations, tampered histories. A receipt of the results
 // is written to receipts/redteam-ledger.json; --check re-makes it and must match byte for byte.
@@ -9,8 +9,10 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { decideAction } from '../src/authority.mjs';
 import { audit, whois } from '../src/audit.mjs';
 import { foldState, evaluate, entryHash, ledgerMaterial, GENESIS } from '../src/ledger.mjs';
-import { certMaterial, ownMaterial, acceptMaterial, createMaterial, reqMaterial, revokeMaterial, transferMaterial } from '../src/wire.mjs';
+import { certMaterial, ownMaterial, acceptMaterial, createMaterial, reqMaterial, revokeMaterial, transferMaterial, approvalMaterial as approvalMaterialOf } from '../src/wire.mjs';
 import { manifestHash } from '../src/manifest.mjs';
+import { hybridSig } from '../src/hybrid.mjs';
+import { pqSign } from '../src/pq.mjs';
 import { K, PARTY, ctx, T0, GBP, manifest, issueFor, ask, approve, revokeBy, transfer, record, party } from '../scripts/world.mjs';
 
 const clone = (x) => JSON.parse(JSON.stringify(x));
@@ -80,6 +82,21 @@ const t3 = reseal((() => { const t = clone(hist); t[1].body.decision = { ...t[1]
 try_('H3', 'a recorded approval turned into a refusal, re-signed', 'decision', audit(t3, ctx).findings[0].check);
 try_('H4', 'the newest entry cut off, no anchor held', 'clean', audit(hist.slice(0, -1), ctx).ok ? 'clean' : 'caught');
 try_('H5', 'the same cut, with the anchor held outside', 'anchor', audit(hist.slice(0, -1), ctx, { seq: 1, hash: hist[1].hash }).findings[0].check);
+
+// the break: a machine that has broken Ed25519 holds every Ed25519 secret (signEd) and no ML-DSA secret
+const R = (over) => { const r = { agent: K.agent.pub, serial: 1, action: 'procure.spend', amount: GBP(100), counter: 1, memo: '', ...over }; return r; };
+const edOnly = (signer, material) => signer.signEd(material);
+const ownPq = (signer, material) => hybridSig(signer.signEd(material), K.stranger.pq.pk, pqSign(material, K.stranger.pq.sk));
+const q1 = R({}); try_('Q1', 'a request signed with the agent\'s Ed25519 half alone', 'signature', dec({ ...q1, sig: edOnly(K.agent, reqMaterial(q1)) }).stage);
+const q2 = R({}); try_('Q2', 'a request with the agent\'s Ed25519 half and a post-quantum key of the thief\'s own', 'signature', dec({ ...q2, sig: ownPq(K.agent, reqMaterial(q2)) }).stage);
+const q3 = issueFor(K.agent); q3.orgSig = edOnly(K.org, certMaterial(q3.cert));
+try_('Q3', 'a cert signed by the org\'s Ed25519 half alone', 'org-signature', ev('issue', q3, T0, []).stage);
+const q4 = R({ action: 'procure.spend', amount: GBP(2000) }), q4req = { ...q4, sig: K.agent.sign(reqMaterial(q4)) }, q4a = approve(q4req, K.manager1); q4a.sig = edOnly(K.manager1, approvalMaterialOf(q4a));
+try_('Q4', 'a manager\'s approval signed with their Ed25519 half alone', 'bad-signature', dec(q4req, [q4a]).invalid[0].why);
+const q5 = revokeBy(K.org, { mode: 'authority', effective: NOW, reason: 'forged' }); q5.sig = edOnly(K.org, revokeMaterial(q5));
+try_('Q5', 'a revocation signed with the org\'s Ed25519 half alone', 'signature', ev('revoke', q5).stage);
+const q6 = issueFor(K.agent, { agent: K.stranger.edPub }); q6.agentSig = K.stranger.signEd(acceptMaterial(q6.cert));
+try_('Q6', 'an agent that is a plain Ed25519 key, under a deployment that requires hybrid keys', 'agent-signature', ev('issue', q6, T0, []).stage);
 
 const out = { v: 1, note: 'Each line is an attempt against the made-up world in scripts/world.mjs, and the stage or check that must stop it. H4 is expected to go through: that is the limit the page shows in red.', results };
 const text = JSON.stringify(out, null, 1) + '\n';

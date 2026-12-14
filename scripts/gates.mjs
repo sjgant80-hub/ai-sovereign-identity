@@ -9,6 +9,8 @@ export const GATED = [
   ['src/token.mjs', ['test/token.test.mjs', 'test/fuzz.test.mjs']],
   ['src/post.mjs', ['test/post.test.mjs', 'test/fuzz.test.mjs']],
   ['src/did.mjs', ['test/did.test.mjs']],
+  ['src/hybrid.mjs', ['test/hybrid.test.mjs']],
+  ['src/pq.mjs', ['test/pq.test.mjs']],
   ['src/wire.mjs', ['test/wire.test.mjs', 'test/garbage.test.mjs']],
   ['src/manifest.mjs', ['test/manifest.test.mjs']],
   ['src/authority.mjs', ['test/authority.test.mjs', 'test/garbage.test.mjs']],
@@ -19,9 +21,10 @@ export const GATED = [
 ];
 export const NOTHING_TO_MUTATE = {
   'src/hash.mjs': 'three one-line re-exports (SHA-256 of text, canonical text); it holds no operator a mutation could flip. Tested against node:crypto and NIST vectors in test/hash.test.mjs.',
-  'genome/io.mjs, judge.mjs, lane.mjs, health.mjs, tombstone.mjs': "the estate genome's hook template, byte for byte; gated in estate-genome",
+  'genome/io.mjs, judge.mjs, lane.mjs, health.mjs, tombstone.mjs': 'the self-check hook this repository carries, byte for byte from the shared template; it is mutation-gated where the template is maintained',
   'vendor/house/**': 'the house kit and its ship gate, byte for byte; gated in house-standard',
-  'vendor/light/sha256.mjs': 'the pure SHA-256 of LIGHT (pinned by SHA-256 in vendor/light/SOURCE.json, held by test/vendor.test.mjs), byte for byte; gated in konomi-tongue. Its dictionary is not vendored.',
+  'vendor/light/sha256.mjs': 'the pure SHA-256 of LIGHT (pinned by SHA-256 in vendor/light/SOURCE.json, held by test/vendor.test.mjs), byte for byte; it is mutation-gated where it is maintained. Its dictionary is not vendored.',
+  'vendor/pq/mldsa44.mjs': 'the open-source ML-DSA-44 (FIPS 204) build of @noble/post-quantum 0.8.0, bundled, pinned by hash in vendor/PROVENANCE.json. Third-party code is not mutated here: test/pq.test.mjs holds it to NIST published test vectors (12 key generations, 15 signature checks) and to Node\'s own OpenSSL ML-DSA, a second implementation.',
   'src/keys.mjs': 'node:crypto glue (key files, Ed25519 from a seed); exercised by every test that signs, never by the browser, not a decision.',
   'page/render.mjs': 'presentation: it turns the recorded run into HTML text. Checked by test/page.test.mjs (index.html is exactly its build) and the house ship gate, not by mutation.',
   'scripts/**': 'glue that signs with node:crypto and writes files; its decisions are made by the gated kernels in src/, and the recorded run is re-made by node scripts/run.mjs --check in CI',

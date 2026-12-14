@@ -88,3 +88,26 @@ test('a getter that throws on a manifest that has all the right keys is still ju
   const t2 = clone(m); Object.defineProperty(t2.limits.period, 'max', { get() { throw new Error('x'); }, enumerable: true });
   assert.equal(validManifest(t2), false);
 });
+
+test('an optional burst limit: a shorter unattended cap, strictly shorter than the period and no larger than the daily unattended cap', () => {
+  const at = (f) => { const m = clone(manifest()); f(m); return validManifest(m); };
+  const burst = (b) => (m) => { m.limits.burst = b; };
+  assert.equal(at(() => {}), true, 'it is optional');
+  assert.equal(at(burst({ seconds: 900, solo: GBP(500) })), true);
+  assert.equal(at(burst({ seconds: 1, solo: 0 })), true, 'one second and nothing is the narrowest it can be');
+  assert.equal(at(burst({ seconds: 86399, solo: GBP(1500) })), true, 'a second short of the period, and equal to the daily unattended cap');
+  assert.equal(at(burst({ seconds: 86400, solo: 0 })), false, 'as long as the period is not shorter');
+  assert.equal(at(burst({ seconds: 86401, solo: 0 })), false);
+  assert.equal(at(burst({ seconds: 0, solo: 0 })), false, 'zero seconds');
+  assert.equal(at(burst({ seconds: 900, solo: GBP(1500) + 1 })), false, 'more than the daily unattended cap');
+  assert.equal(at(burst({ seconds: 900.5, solo: 100 })), false);
+  assert.equal(at(burst({ seconds: 900, solo: 1.5 })), false);
+  assert.equal(at(burst({ seconds: '900', solo: 100 })), false);
+  assert.equal(at(burst({ seconds: 900, solo: -1 })), false);
+  assert.equal(at(burst({ seconds: 900 })), false, 'both figures are needed');
+  assert.equal(at(burst({ solo: 100 })), false);
+  assert.equal(at(burst({ seconds: 900, solo: 100, extra: 1 })), false);
+  assert.equal(at(burst(null)), false);
+  assert.equal(at(burst(undefined)), false, 'a burst key that holds nothing is not the same as no burst key');
+  assert.equal(at((m) => { m.limits.burst = { seconds: 900, solo: 100 }; m.limits.other = 1; }), false);
+});

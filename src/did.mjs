@@ -1,6 +1,7 @@
 // did.mjs — an agent's name is its public key. did:key (the W3C-community method) for an Ed25519 key is the multicodec
 // prefix 0xed01 plus the 32 raw bytes, base58btc-encoded, behind "did:key:z". Pure and total: a bad input is null.
 //   didKey(pubHex) → "did:key:z6Mk…" | null        parseDidKey(did) → pubHex | null
+import { edPart } from './hybrid.mjs';
 export const HEX64 = /^[0-9a-f]{64}$/;
 const ALPHABET = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
 export const PREFIX = 'did:key:z';
@@ -48,10 +49,11 @@ export function unbase58(text) {
   return Uint8Array.from([...new Array(zeros).fill(0), ...bytes.reverse()]);
 }
 
+/** The did:key of an Ed25519 key; a hybrid key is named by its Ed25519 half (the post-quantum half is bound by the cert). */
 export function didKey(pubHex) {
-  if (typeof pubHex !== 'string') return null;
-  if (!HEX64.test(pubHex)) return null;
-  return PREFIX + base58(Uint8Array.from([0xed, 0x01, ...fromHex(pubHex)]));
+  const ed = edPart(pubHex);
+  if (ed === null) return null;
+  return PREFIX + base58(Uint8Array.from([0xed, 0x01, ...fromHex(ed)]));
 }
 
 export function parseDidKey(did) {

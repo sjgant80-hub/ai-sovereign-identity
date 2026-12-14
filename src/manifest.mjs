@@ -67,7 +67,7 @@ export function validManifest(m) {
     if (!m.actions.every((a) => validAction(a, m.roles))) return false;
     if (!unique(m.actions.map((a) => a.name))) return false;
     const l = m.limits;
-    if (!exact(l, ['period', 'lifetime'])) return false;
+    if (!exact(l, ['period', 'lifetime']) && !exact(l, ['period', 'lifetime', 'burst'])) return false;
     if (!exact(l.period, ['seconds', 'max', 'solo'])) return false;
     if (!isInt(l.period.seconds)) return false;
     if (l.period.seconds < 1) return false;
@@ -75,7 +75,17 @@ export function validManifest(m) {
     if (!isInt(l.period.solo)) return false;
     if (l.period.solo > l.period.max) return false;
     if (!exact(l.lifetime, ['max'])) return false;
-    return isInt(l.lifetime.max);
+    if (!isInt(l.lifetime.max)) return false;
+    if (Object.hasOwn(l, 'burst')) {
+      // an optional second, shorter unattended cap: what a stolen key can do in the first minutes, before anyone looks
+      if (!exact(l.burst, ['seconds', 'solo'])) return false;
+      if (!isInt(l.burst.seconds)) return false;
+      if (l.burst.seconds < 1) return false;
+      if (!(l.burst.seconds < l.period.seconds)) return false;
+      if (!isInt(l.burst.solo)) return false;
+      if (l.burst.solo > l.period.solo) return false;
+    }
+    return true;
   } catch { return false; }
 }
 

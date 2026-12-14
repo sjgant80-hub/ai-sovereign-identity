@@ -21,4 +21,4 @@ Licence: MIT (holder Simon Gant). Supplied by AI Native Solutions.
 - data/gates.json: the mutation-gate record
 
 ## Honest limits
-A cut-back of the ledger is invisible without an anchor held outside the file. A stolen key has a head start before it is reported. Ed25519 is not post-quantum. No independent review. A reference kernel and demonstration, not a deployed network.
+A cut-back of the ledger is invisible without an anchor held outside the file. A stolen key has a burst-capped head start before it is reported. Signatures are hybrid (Ed25519 plus ML-DSA-44); the ML-DSA code is vendored and not independently audited. No independent review. A reference kernel and demonstration, not a deployed network.

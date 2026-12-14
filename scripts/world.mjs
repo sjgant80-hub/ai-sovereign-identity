@@ -6,10 +6,19 @@ import { keyFromSeed, rawPublic, signWith, publicFromRaw } from '../src/keys.mjs
 import { certMaterial, ownMaterial, acceptMaterial, createMaterial, transferMaterial, revokeMaterial, approvalMaterial, reqMaterial, reqDigest } from '../src/wire.mjs';
 import { manifestHash } from '../src/manifest.mjs';
 import { prepare, commit, ledgerMaterial } from '../src/ledger.mjs';
+import { makeVerify, hybridKey, hybridSig } from '../src/hybrid.mjs';
+import { pqKeypair, pqSign, pqVerify, pqCommit } from '../src/pq.mjs';
+import { sha } from '../src/hash.mjs';
 
 const hex = (u8) => Buffer.from(u8).toString('hex');
-export const verify = (m, s, p) => { try { return edVerify(null, Buffer.from(m), publicFromRaw(Buffer.from(p, 'hex')), Buffer.from(s, 'hex')) === true; } catch { return false; } };
-export const kp = (n) => { const priv = keyFromSeed(new Uint8Array(32).fill(n)); const sign = signWith(priv); return { seed: n, pub: hex(rawPublic(priv)), sign: (m) => hex(sign(m)) }; };
+const edVerifyHex = (m, s, p) => { try { return edVerify(null, Buffer.from(m), publicFromRaw(Buffer.from(p, 'hex')), Buffer.from(s, 'hex')) === true; } catch { return false; } };
+/** every party's key is HYBRID: Ed25519 and ML-DSA-44, both made from the one public seed byte. requirePq: a plain Ed25519 key is refused. */
+export const verify = makeVerify({ ed: edVerifyHex, pq: pqVerify, commit: pqCommit, requirePq: true });
+export const pqSeed = (n) => sha('ASI demo pq seed ' + n);
+export const kp = (n) => {
+  const priv = keyFromSeed(new Uint8Array(32).fill(n)), sign = signWith(priv), edPub = hex(rawPublic(priv)), pq = pqKeypair(pqSeed(n));
+  return { seed: n, pub: hybridKey(edPub, pqCommit(pq.pk)), edPub, pq, sign: (m) => hybridSig(hex(sign(m)), pq.pk, pqSign(m, pq.sk)), signEd: (m) => hex(sign(m)) };
+};
 
 /** who is who: the seed byte is the whole secret, on purpose */
 export const ROLES = { org: 1, creator: 2, owner: 3, newOwner: 4, agent: 5, manager1: 6, manager2: 7, director1: 8, director2: 9, recorder: 10, stranger: 11, agent2: 12 };
@@ -28,7 +37,7 @@ export const manifest = () => ({
     { name: 'procure.large', tiers: [{ upTo: GBP(10000), mode: 'approve', role: 'director', need: 2 }] },
   ],
   roles: [{ name: 'manager', keys: [K.manager1.pub, K.manager2.pub] }, { name: 'director', keys: [K.director1.pub, K.director2.pub] }],
-  limits: { period: { seconds: 86400, max: GBP(8000), solo: GBP(1500) }, lifetime: { max: GBP(40000) } },
+  limits: { period: { seconds: 86400, max: GBP(8000), solo: GBP(1500) }, lifetime: { max: GBP(40000) }, burst: { seconds: 600, solo: GBP(650) } },
 });
 export const party = (id, k) => ({ id, key: k.pub });
 export const build = (n) => (n.toString(16).padStart(2, '0')).repeat(32);   // the "hash of the agent's code and model", a stand-in

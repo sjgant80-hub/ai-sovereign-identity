@@ -15,6 +15,7 @@
 // ════════════════════════════════════════════════════════════════
 import { canon, sha } from './hash.mjs';
 import { HEX64 } from './did.mjs';
+import { isClassicKey, isHybridKey, isClassicSig, isHybridSig } from './hybrid.mjs';
 
 export const DOM = Object.freeze({
   cert: 'ASI/cert/v1\u0000', own: 'ASI/own/v1\u0000', accept: 'ASI/accept/v1\u0000', create: 'ASI/create/v1\u0000',
@@ -22,13 +23,16 @@ export const DOM = Object.freeze({
   req: 'ASI/req/v1\u0000', entry: 'ASI/entry/v1\u0000', ledger: 'ASI/ledger/v1\u0000', manifest: 'ASI/manifest/v1\u0000',
 });
 export const MAX_APPROVALS = 8, MAX_TEXT = 200, MAX_INT = Number.MAX_SAFE_INTEGER;
-const HEX128 = /^[0-9a-f]{128}$/;
 const ID = /^[a-zA-Z0-9_.:-]{1,64}$/;
 const NAME = /^[a-z][a-z0-9_.:-]{0,63}$/;
 
 export const isInt = (x) => Number.isSafeInteger(x) && x >= 0;
-export const isKey = (x) => typeof x === 'string' && HEX64.test(x);
-export const isSig = (x) => typeof x === 'string' && HEX128.test(x);
+/** A public key: Ed25519 (64 hex) or hybrid (Ed25519 + a commitment to an ML-DSA-44 key), see hybrid.mjs. */
+export const isKey = (x) => isClassicKey(x) || isHybridKey(x);
+/** A SHA-256 digest: 64 hex. Keys and digests used to share one test; a digest is never a hybrid key. */
+export const isHash = (x) => typeof x === 'string' && HEX64.test(x);
+/** A signature: Ed25519 (128 hex) or hybrid (Ed25519, the ML-DSA-44 key, the ML-DSA-44 signature). */
+export const isSig = (x) => isClassicSig(x) || isHybridSig(x);
 export const isId = (x) => typeof x === 'string' && ID.test(x);
 export const isName = (x) => typeof x === 'string' && NAME.test(x);
 export const isText = (x) => typeof x === 'string' && x.length <= MAX_TEXT;
@@ -58,8 +62,8 @@ export function validCert(c) {
     if (!isParty(c.creator)) return false;
     if (!isParty(c.owner)) return false;
     if (!isId(c.org)) return false;
-    if (!isKey(c.build)) return false;
-    if (!isKey(c.manifest)) return false;
+    if (!isHash(c.build)) return false;
+    if (!isHash(c.manifest)) return false;
     if (!isInt(c.notBefore)) return false;
     if (!isInt(c.expiry)) return false;
     if (!(c.notBefore < c.expiry)) return false;
@@ -69,7 +73,7 @@ export function validCert(c) {
 }
 
 export function validCreation(c) {
-  return guard(() => exact(c, ['agent', 'build', 'creator', 'createdAt', 'sig']) && isKey(c.agent) && isKey(c.build) && isKey(c.creator) && isInt(c.createdAt) && isSig(c.sig));
+  return guard(() => exact(c, ['agent', 'build', 'creator', 'createdAt', 'sig']) && isKey(c.agent) && isHash(c.build) && isKey(c.creator) && isInt(c.createdAt) && isSig(c.sig));
 }
 
 export function validTransfer(t) {
@@ -82,7 +86,7 @@ export function validRevoke(r) {
 }
 
 export function validApproval(a) {
-  return guard(() => exact(a, ['request', 'approver', 'role', 'expiry', 'sig']) && isKey(a.request) && isKey(a.approver) && isName(a.role) && isInt(a.expiry) && isSig(a.sig));
+  return guard(() => exact(a, ['request', 'approver', 'role', 'expiry', 'sig']) && isHash(a.request) && isKey(a.approver) && isName(a.role) && isInt(a.expiry) && isSig(a.sig));
 }
 
 export function validRequest(r) {

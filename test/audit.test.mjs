@@ -180,3 +180,16 @@ test('the head of a ledger is its last entry, and null for none or a broken last
   assert.deepEqual(audit(e, ctx).head, { seq: 0, hash: e[0].hash }); assert.equal(audit([], ctx).head, null);
   assert.equal(audit([{ ...e[0], extra: 1 }], ctx).head, null);
 });
+
+test('whois: whether the agent\'s key is hybrid, and where it stands on the burst limit when the manifest has one', () => {
+  const plain = whois(story(), AGENT.pub, T0 + 100);
+  assert.equal(plain.hybrid, false, 'an Ed25519-only key');
+  assert.equal(plain.limits.burst, null, 'no burst limit in this manifest');
+  const m = manifest(); m.limits.burst = { seconds: 600, solo: GBP(400) };
+  let e = record([], 'issue', issueBody({}, {}, m), T0).entries;
+  e = act(e, request({ amount: GBP(120), counter: 1 }), [], T0 + 100).entries;
+  e = act(e, request({ amount: GBP(200), counter: 2 }), [], T0 + 700).entries;
+  assert.deepEqual(whois(e, AGENT.pub, T0 + 700).limits.burst, { seconds: 600, solo: GBP(400), soloSpent: GBP(200), soloLeft: GBP(200) }, 'the £120 from 600 seconds ago is out of the window');
+  assert.equal(whois(e, AGENT.pub, T0 + 5000).limits.burst.soloLeft, GBP(400), 'later, the window is empty');
+  assert.equal(whois(e, AGENT.pub, T0 + 700).limits.burst.soloLeft, GBP(200));
+});

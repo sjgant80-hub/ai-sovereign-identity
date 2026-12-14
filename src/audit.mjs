@@ -14,6 +14,7 @@
 import { canon } from './hash.mjs';
 import { didKey } from './did.mjs';
 import { isInt, isKey } from './wire.mjs';
+import { isHybridKey } from './hybrid.mjs';
 import { emptyState, evaluate, applyEntry, entryHash, ledgerMaterial, validEntry, foldState, GENESIS } from './ledger.mjs';
 import { spentSince, spentTotal, soloSince } from './authority.mjs';
 
@@ -70,12 +71,12 @@ export function whois(entries, agent, now) {
     const suspect = since === null ? [] : entries.filter((e) => e.kind === 'action' && e.body.request.agent === agent && e.body.decision.verdict === 'approve' && e.ts >= since).map((e) => e.seq);
     const inPeriod = spentSince(rec, now - lim.period.seconds), inLife = spentTotal(rec), alone = soloSince(rec, now - lim.period.seconds);
     return {
-      known: true, agent, did: didKey(agent), name: rec.name, status, valid: status === 'active',
+      known: true, agent, did: didKey(agent), hybrid: isHybridKey(agent), name: rec.name, status, valid: status === 'active',
       madeBy: { id: rec.creator.id, key: rec.creator.key, attestedAt: rec.creation.createdAt }, build: rec.build,
       ownedBy: rec.owner, ownershipChain: rec.chain,
       authorisedBy: { org: rec.org, serial: rec.serial, certHash: rec.certHash, notBefore: c.notBefore, expiry: c.expiry },
       permitted: rec.manifest.actions.map((a) => ({ action: a.name, tiers: a.tiers })), roles: rec.manifest.roles.map((r) => r.name), currency: rec.manifest.currency,
-      limits: { period: { seconds: lim.period.seconds, max: lim.period.max, spent: inPeriod, left: Math.max(0, lim.period.max - inPeriod), solo: lim.period.solo, soloSpent: alone, soloLeft: Math.max(0, lim.period.solo - alone) }, lifetime: { max: lim.lifetime.max, spent: inLife, left: Math.max(0, lim.lifetime.max - inLife) } },
+      limits: { period: { seconds: lim.period.seconds, max: lim.period.max, spent: inPeriod, left: Math.max(0, lim.period.max - inPeriod), solo: lim.period.solo, soloSpent: alone, soloLeft: Math.max(0, lim.period.solo - alone) }, lifetime: { max: lim.lifetime.max, spent: inLife, left: Math.max(0, lim.lifetime.max - inLife) }, burst: lim.burst === undefined ? null : { seconds: lim.burst.seconds, solo: lim.burst.solo, soloSpent: soloSince(rec, now - lim.burst.seconds), soloLeft: Math.max(0, lim.burst.solo - soloSince(rec, now - lim.burst.seconds)) } },
       revoked: rec.revocations.length > 0, revocations: rec.revocations, compromised: since !== null, compromisedSince: since, suspectActions: suspect, predecessor: rec.predecessor,
     };
   } catch { return { known: false, agent: null, did: null, status: 'unknown' }; }

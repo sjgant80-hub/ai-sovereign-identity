@@ -13,7 +13,7 @@
 // ctx: { trust: { orgs: { orgId: pubHex }, recorder: pubHex }, verify(material, sigHex, pubHex) → boolean (sync, total) }
 // ════════════════════════════════════════════════════════════════
 import { canon, sha } from './hash.mjs';
-import { DOM, isInt, isKey, isSig, exact, validCert, validCreation, validTransfer, validRevoke, certMaterial, certHash, ownMaterial, acceptMaterial, createMaterial, transferMaterial, revokeMaterial } from './wire.mjs';
+import { DOM, isInt, isKey, isHash, isSig, exact, validCert, validCreation, validTransfer, validRevoke, certMaterial, certHash, ownMaterial, acceptMaterial, createMaterial, transferMaterial, revokeMaterial } from './wire.mjs';
 import { validManifest, manifestHash } from './manifest.mjs';
 import { decideAction, UNRECORDED } from './authority.mjs';
 
@@ -29,7 +29,7 @@ const agentOf = (state, key) => (Object.hasOwn(state.agents, key) ? state.agents
 
 export function validEntry(e) {
   try {
-    return exact(e, ['seq', 'ts', 'prev', 'kind', 'body', 'hash', 'sig']) && isInt(e.seq) && isInt(e.ts) && isKey(e.prev) && KINDS.includes(e.kind) && isKey(e.hash) && isSig(e.sig) && e.body !== null && typeof e.body === 'object';
+    return exact(e, ['seq', 'ts', 'prev', 'kind', 'body', 'hash', 'sig']) && isInt(e.seq) && isInt(e.ts) && isHash(e.prev) && KINDS.includes(e.kind) && isHash(e.hash) && isSig(e.sig) && e.body !== null && typeof e.body === 'object';
   } catch { return false; }
 }
 

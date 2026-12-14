@@ -34,7 +34,7 @@ export function receipts(run, gates) {
     stat('3 × ' + gbp(50000), 'stopped at 2', `Each ${gbp(50000)} buy is allowed alone. The third passes the ${gbp(run.manifest.limits.period.solo)} daily unattended limit, so it is refused.`, 'data/run.json', 'receipt: the recorded run'),
     stat('re-run from nothing', `${S.entries} entries · clean`, `The audit rebuilds every decision from signed inputs. None differs. Head <span class="mono">${esc(short(f.head.hash))}</span>.`, 'data/run.json', 'receipt: the audit'),
     stat(`${f.named} attacks on the history`, `${f.caught} caught as named`, `Each paired with its catching check before it ran. A cut-back with no outside anchor is <b>not</b> caught.`, 'data/run.json', 'receipt: the attacks'),
-    stat('', `${f.stolen.length} actions · ${gbp(f.stolenPence)}`, `Approved with a stolen key before anyone knew. Revocation cannot undo these; the ledger names them for review.`, 'data/run.json', 'receipt: the suspect list', 'bad'),
+    stat('', `${f.stolen.length} action${f.stolen.length === 1 ? '' : 's'} · ${gbp(f.stolenPence)}`, `Approved with a stolen key before anyone knew; the burst limit stopped the next try. Revocation cannot undo it; the ledger names it for review.`, 'data/run.json', 'receipt: the suspect list', 'bad'),
   ];
   out.push(gates ? stat(`${gates.files ? Object.keys(gates.files).length : 0} gated files`, `${gates.killed}/${gates.total} killed`, 'Every deliberate break of the code is caught by a test. None survived, none excused.', 'data/gates.json', 'receipt: the gate record') : `<div class="stat reveal"><div class="n"><span class="wait">—</span></div><div class="lab">The mutation gate. ${SEALING}</div></div>`);
   return out.join('');
@@ -99,7 +99,7 @@ export function questions(w, name) {
     + `<div><h4>3 · What may it do?</h4><ul class="steps">${tiers}</ul><p class="mono">Today: ${gbp(w.limits.period.spent)} of ${gbp(w.limits.period.max)}; unattended ${gbp(w.limits.period.soloSpent)} of ${gbp(w.limits.period.solo)}. Lifetime ${gbp(w.limits.lifetime.spent)} of ${gbp(w.limits.lifetime.max)}.</p></div>`
     + `<div><h4>4 · Is it compromised?</h4><p>${w.compromised ? `<span class="tag rd">yes</span> since ${when(w.compromisedSince)}. ${w.suspectActions.length} approved action${w.suspectActions.length === 1 ? '' : 's'} since: entries ${w.suspectActions.join(', ') || 'none'}.` : '<span class="tag cy">none reported</span>'}</p></div>`
     + `<div><h4>5 · Has its authority been revoked?</h4><p>${status} ${w.revoked ? esc(rv) : 'No revocation on the ledger.'}</p></div>`
-    + `<div><h4>Its name</h4><p class="mono" style="word-break:break-all">${esc(w.did)}</p></div></div>`;
+    + `<div><h4>Its name</h4><p class="mono" style="word-break:break-all">${esc(w.did)}</p><p>${w.hybrid ? 'Its key is hybrid: Ed25519 and ML-DSA-44, both required on every signature.' : 'Its key is Ed25519 only.'}</p></div></div>`;
 }
 
 export const ORGANS = [
@@ -150,7 +150,7 @@ export function findings(run, gates) {
   const p = (t) => `<p>${t}</p>`;
   return p(`The agent made ${S.actions} requests. ${S.approved} were approved, ${S.escalated} stopped to ask a human and ${S.denied} were refused. Of the money asked for above ${gbp(50000)}, ${gbp(S.refusedAbove500Pence)} was not released without the right signatures or at all.`)
     + p(`The audit rebuilt every one of the ${S.entries} entries from its signed inputs and found no difference. It checked the chain, the recorder's signature on each entry, every inner signature and every decision.`)
-    + p(`Seven attacks on the stored history were paired with the check that should catch each. ${f.caught} of the ${f.named} that should be caught were caught by the check named. One more, a cut-back audited without an anchor, was predicted not to be caught, and was not. That is a real weakness, shown in red.`)
-    + p(`The agent's key was reported stolen after ${f.stolen.length} approved actions worth ${gbp(f.stolenPence)} were made with it. Those are listed in the ledger for review. Everything after the report was refused.`)
+    + p(`${run.experiments.length} attacks on the stored history were paired with the check that should catch each. ${f.caught} of the ${f.named} that should be caught were caught by the check named. One more, a cut-back audited without an anchor, was predicted not to be caught, and was not. That is a real weakness, shown in red.`)
+    + p(`The agent's key was reported stolen after ${f.stolen.length} approved action${f.stolen.length === 1 ? '' : 's'} worth ${gbp(f.stolenPence)} had been made with it. ${f.stolen.length === 1 ? 'It is' : 'They are'} listed in the ledger for review. A second try was stopped by the burst limit, and everything after the report was refused.`)
     + (gates ? p(`The kernel code is gated: ${gates.killed} of ${gates.total} deliberate breaks were caught by a test, with none excused.`) : '');
 }

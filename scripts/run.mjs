@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // run.mjs — the recorded run. A made-up procurement agent is issued an identity and tiered authority, asks to spend £0 to
 // £50,000, is approved, escalated and refused by the gated rules, changes hands, has its key reported stolen, is revoked, and
-// the whole history is audited. Then the history is attacked in seven ways and each attack's result is compared with the check
+// the whole history is audited. Then the history is attacked in nine ways and each attack's result is compared with the check
 // that was named for it BEFORE it ran. Everything is deterministic (Ed25519 is), so the output is byte-for-byte reproducible.
 //   node scripts/run.mjs            write data/run.json
 //   node scripts/run.mjs --check    re-make it and compare with data/run.json byte for byte (CI does this)
@@ -9,6 +9,8 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { audit, whois } from '../src/audit.mjs';
 import { entryHash, ledgerMaterial, GENESIS } from '../src/ledger.mjs';
 import { didKey } from '../src/did.mjs';
+import { hybridSig } from '../src/hybrid.mjs';
+import { pqSign } from '../src/pq.mjs';
 import { K, PARTY, ctx, T0, GBP, manifest, issueFor, ask, approve, revokeBy, transfer, record, party, build } from './world.mjs';
 
 const steps = [];
@@ -60,7 +62,7 @@ say('Procurement hands the agent to Finance: old owner, new owner and Treasury a
 // the compromise: the key is stolen at T0+1000 (known only later)
 const STOLEN = T0 + 1000;
 spend('(the key is stolen about now) buys £90', STOLEN + 60, GBP(90), [], 'procure.spend', { note: 'suspect' });
-spend('buys £250', STOLEN + 120, GBP(250), [], 'procure.spend', { note: 'suspect' });
+spend('the thief tries £250 more: over the burst limit', STOLEN + 120, GBP(250));
 say('Finance sees odd spending and reports the key compromised, dating it to when the key was taken', 'revoke', revokeBy(K.newOwner, { mode: 'compromise', effective: STOLEN, reason: 'key seen on a public paste site', by: K.newOwner.pub }), STOLEN + 600);
 spend('the thief tries £60', STOLEN + 660, GBP(60));
 // rotation: a successor with a fresh key, naming the dead one
@@ -76,7 +78,11 @@ const who = whois(ledger, K.agent.pub, now), who2 = whois(ledger, K.agent2.pub, 
 
 // ── the attacks, each with the check that was named for it BEFORE it ran ─────────────────────────────────────────
 const clone = (x) => JSON.parse(JSON.stringify(x));
-const reseal = (entries) => { let prev = GENESIS; return entries.map((x, i) => { const e = { ...x, seq: i, prev }; e.hash = entryHash(e); e.sig = K.recorder.sign(ledgerMaterial(e.hash)); prev = e.hash; return e; }); };
+const reseal = (entries, sign = K.recorder.sign) => { let prev = GENESIS; return entries.map((x, i) => { const e = { ...x, seq: i, prev }; e.hash = entryHash(e); e.sig = sign(ledgerMaterial(e.hash)); prev = e.hash; return e; }); };
+// a machine that has broken Ed25519 holds every Ed25519 secret, the recorder's included, and none of the ML-DSA ones
+const edOnlySign = (m) => K.recorder.signEd(m);
+// …or it signs the ML-DSA half with a key of its own, and keeps the recorder's real Ed25519 half
+const ownPqSign = (m) => hybridSig(K.recorder.signEd(m), K.stranger.pq.pk, pqSign(m, K.stranger.pq.sk));
 const seqOf = (pred) => ledger.findIndex(pred);
 const buy500 = seqOf((e) => e.kind === 'action' && e.body.request.amount === GBP(500));
 const refused50k = seqOf((e) => e.kind === 'action' && e.body.request.amount === GBP(50000));
@@ -88,6 +94,8 @@ const EXPERIMENTS = [
   { id: 'A5', what: 'Swap the order of two entries, then re-hash and re-sign.', expect: 'rejected', build: () => { const t = clone(ledger); [t[3], t[4]] = [t[4], t[3]]; return { entries: reseal(t) }; } },
   { id: 'A6', what: 'Cut the last four entries off the end (the thief\'s spending and the revocation), and audit WITHOUT the anchor.', expect: null, build: () => ({ entries: ledger.slice(0, -4), noAnchor: true }) },
   { id: 'A7', what: 'The same cut, audited WITH the anchor held outside the file.', expect: 'anchor', build: () => ({ entries: ledger.slice(0, -4) }) },
+  { id: 'A8', what: 'A machine that has broken Ed25519 (so it holds every Ed25519 secret, the recorder\'s too, and no ML-DSA one) rewrites the £500 to £5 and re-signs the whole ledger with the Ed25519 half alone.', expect: 'recorder-signature', build: () => { const t = clone(ledger); t[buy500].body.request.amount = GBP(5); return { entries: reseal(t, edOnlySign) }; } },
+  { id: 'A9', what: 'The same machine keeps the recorder\'s Ed25519 half and signs the ML-DSA half with a post-quantum key of its own.', expect: 'recorder-signature', build: () => { const t = clone(ledger); t[buy500].body.request.amount = GBP(5); return { entries: reseal(t, ownPqSign) }; } },
 ];
 const experiments = EXPERIMENTS.map((x) => {
   const t = x.build(), a = audit(t.entries, ctx, t.noAnchor ? null : anchor), checks = [...new Set(a.findings.map((f) => f.check))];

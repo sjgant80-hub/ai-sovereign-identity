@@ -39,6 +39,8 @@ test('base58 round-trips random bytes of every small length', () => {
 
 test('didKey is the W3C did:key of an Ed25519 key, and parses back', () => {
   assert.equal(didKey(KEY), 'did:key:z6MktwupdmLXVVqTzCw4i46r4uGyosGXRnR3XjN4Zq7oMMsw');
+  assert.equal(didKey(KEY + '+' + 'ab'.repeat(32)), didKey(KEY), 'a hybrid key is named by its Ed25519 half');
+  assert.equal(didKey(KEY + '+' + 'ab'.repeat(31)), null);
   assert.equal(parseDidKey('did:key:z6MktwupdmLXVVqTzCw4i46r4uGyosGXRnR3XjN4Zq7oMMsw'), KEY);
   assert.equal(parseDidKey(didKey('00'.repeat(32))), '00'.repeat(32));
   assert.equal(parseDidKey(didKey('ff'.repeat(32))), 'ff'.repeat(32));

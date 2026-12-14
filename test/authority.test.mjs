@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { decideAction, STAGES, UNRECORDED, keyRevoked, spentSince, spentTotal, soloSince, money } from '../src/authority.mjs';
+import { decideAction, STAGES, UNRECORDED, keyRevoked, spentSince, spentTotal, soloSince, money, lapse } from '../src/authority.mjs';
 import { foldState } from '../src/ledger.mjs';
 import { issued, record, act, issueBody, request, approval, revokeBody, manifest, ctx, verify, GBP, T0, AGENT, OTHER, MGR1, MGR2, DIR1, DIR2, reqDigest, hex } from './helpers.mjs';
 
@@ -214,4 +214,36 @@ test('a hostile state or request fails closed', () => {
   const trap = { get agent() { throw new Error('x'); } };
   assert.equal(decideAction(state0(), trap, [], NOW, ctx).verdict, 'deny');
   assert.ok(hex && verify);
+});
+
+// ── the burst limit: a shorter unattended cap, so a stolen key cannot take the whole day's allowance in the first minutes ──
+function bursty(burst) { const m = manifest(); m.limits.burst = burst; return foldState(record([], 'issue', issueBody({}, {}, m), T0).entries); }
+test('stage 10 limit: the burst cap counts own-tier spends in its short window, inclusive of the cap, exclusive of the window start', () => {
+  const st = bursty({ seconds: 600, solo: GBP(400) }), t = T0 + 5000;
+  spendAt(st, t - 600, GBP(300), 1);                               // exactly one burst window ago: already out
+  assert.equal(D(request({ amount: GBP(400) }), [], t, st).verdict, 'approve', 'the spend a full window ago does not count: 0 + 400 == 400');
+  spendAt(st, t - 599, GBP(100), 1);                               // one second inside the window: counts
+  assert.equal(D(request({ amount: GBP(300) }), [], t, st).verdict, 'approve', '100 + 300 == 400, inside');
+  const over = D(request({ amount: GBP(300) + 1 }), [], t, st);
+  assert.equal(over.verdict, 'deny'); assert.equal(over.stage, 'limit');
+  assert.equal(over.reason, 'over the burst limit: GBP 400.01 of GBP 400 unattended in 10 minutes');
+  assert.equal(D(request({ amount: GBP(300) }), [], t + 1, st).verdict, 'approve', 'a second later still the same: the 100 is 600 seconds old at t+1 and counts no more');
+});
+test('stage 10 limit: the burst cap binds own-tier spends only, and never loosens the daily unattended cap', () => {
+  const st = bursty({ seconds: 600, solo: GBP(400) }), t = T0 + 5000;
+  spendAt(st, t - 10, GBP(400), 1);
+  const big = request({ amount: GBP(600) });
+  assert.equal(D(big, [approval(big, MGR1, { expiry: t + 100 })], t, st).verdict, 'approve', 'a spend a manager signed is not unattended: the burst cap does not apply');
+  spendAt(st, t - 10000, GBP(1000), 1);                            // 1000 unattended earlier today, outside the burst window
+  assert.equal(D(request({ amount: GBP(100) }), [], t + 700, st).verdict, 'approve', 'the burst window is empty again, daily 1400 + 100 is inside 1500');
+  assert.equal(D(request({ amount: GBP(101) }), [], t + 700, st).reason, 'over the unattended limit: GBP 1,501 of GBP 1,500', 'the daily unattended cap still binds first');
+});
+test('stage 10 limit: a manifest with no burst behaves exactly as before', () => {
+  const st = state0(), t = T0 + 1000;
+  spendAt(st, t - 5, GBP(1000), 1);
+  assert.equal(D(request({ amount: GBP(500) }), [], t, st).verdict, 'approve');
+});
+test('lapse: a length of time in words', () => {
+  assert.equal(lapse(1), '1 seconds'); assert.equal(lapse(59), '59 seconds'); assert.equal(lapse(60), '1 minutes'); assert.equal(lapse(90), '2 minutes');
+  assert.equal(lapse(3599), '60 minutes'); assert.equal(lapse(3600), '1 hours'); assert.equal(lapse(7200), '2 hours'); assert.equal(lapse(86400), '24 hours');
 });
