@@ -78,7 +78,7 @@ test('stage 7 scope and stage 8 replay', () => {
   assert.equal(D(request({ counter: 4 }), [], NOW + 1, st).stage, 'replay');
   assert.equal(D(request({ counter: 6 }), [], NOW + 1, st).verdict, 'approve');
   assert.equal(D(request({ counter: 0 })).stage, 'replay', 'the first counter must be above zero');
-  assert.match(D(request({ counter: 5 }), [], NOW + 1, st).reason, /5.*5/);
+  assert.equal(D(request({ counter: 5 }), [], NOW + 1, st).reason, 'counter 5 is not above the last approved one, 5: a repeat or an old request');
 });
 
 test('a denied or escalated request does not use up its counter', () => {

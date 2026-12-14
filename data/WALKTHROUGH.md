@@ -32,6 +32,8 @@ agreement that they would pilot it.
 | 6 | "Where does the anchor go?" | government lead | Roll-out step 5 now says: a signed daily head to your audit body or a public transparency log. |
 | 7 | "What about OPA, Cedar, policy engines?" | government lead | Named in the standards table with what they do and do not cover. |
 | 8 | "Is this a blockchain?" | marketplace | Answered in "Risks": no, one hash chain with one signing recorder, and what follows from that. |
+| 11 | "The replay refusal reads 'counter 1 is not after 7': what is a replay counter?" | local first pass | The reason now says: not above the last approved one: a repeat or an old request. |
+| 12 | "Point at a face of the crystal" was unclear. | local first pass | It now says each face is one thing proved. |
 | 9 | "A stolen key gets a head start." | risk officer | Already on the page in red, with the amount (two actions, £340); kept. |
 | 10 | "A cut-back is not caught?" | government lead | Already on the page in red, and shown live: the attack button with the anchor box ticked and unticked. Kept. |
 
@@ -43,7 +45,8 @@ to any bank or marketplace. One agent, not a fleet. These are in the page's limi
 ## Local first pass
 
 A local model was asked to read the page text in five parts and list what a sceptical buyer could not follow or believe. The
-machine was short of memory (other jobs held most of it), the model ran on the processor only, and an earlier whole-page attempt
-did not finish in over an hour. The five-part attempt had produced no answer when this record was committed, so **no finding in
-the table above came from a local model**: they came from reading the page text and pressing the controls. If the local pass
-finishes, its notes go in `local/` (not published) and anything new in them is added to the table in a later commit.
+machine was short of memory (other jobs held most of it) and the model ran on the processor only, so an earlier whole-page attempt
+did not finish in over an hour. The five-part attempt had produced two parts' notes when this was committed, and two of its points
+are in the table above (rows 11 and 12). Two others it raised were already answered on the page: it doubted that a cut-back would
+go uncaught without an anchor (the page shows exactly that, live, and why), and it claimed Ed25519 is post-quantum secure, which
+is wrong (it is not, and the page says so). Its notes stay in `local/`, unpublished. This pass was a first read, not a verdict.

@@ -3,7 +3,7 @@
  "note": "every file that can change a decision or a claim, frozen at release",
  "files": {
   "src/audit.mjs": "dcaed5f6f81216dea01aff131150efc4f786a082f743ecc6efa608f870ee4092",
-  "src/authority.mjs": "1e2e9476bd9476fa58f3a3910eb0546d50d8026ca6cef2e7a8363a9fa9b2da18",
+  "src/authority.mjs": "8f190bce17159e38d790bd3b9ee77fbf031f21bc5b0955c6636dd7a3747a3212",
   "src/did.mjs": "4c47703591f9c62a5919c9ef65b916ddb49abe1bc6baafaf3519a55d855eace6",
   "src/exposure.mjs": "687a0ef4b87ce9450f8a2bb843a066f5973251ab4be5e452a5531d8b72d01af0",
   "src/hash.mjs": "ca22b7f9d83b2fab633bfb9b5c8d866eb19f113a3a79b5b6c0d3fdf198592a64",

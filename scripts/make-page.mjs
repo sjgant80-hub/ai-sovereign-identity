@@ -47,7 +47,7 @@ export async function regions(root = '.') {
   const R = await import(new URL('../page/render.mjs', import.meta.url).href);
   const run = JSON.parse(readFileSync(`${root}/data/run.json`, 'utf8')), gates = existsSync(`${root}/data/gates.json`) ? JSON.parse(readFileSync(`${root}/data/gates.json`, 'utf8')) : null;
   return {
-    facet: 'Point at a face of the crystal.', receipts: R.receipts(run, gates), amountSvg: R.amountSvg(run), ladderSvg: R.ladderSvg(run), traceTable: R.trace(run), attackTable: R.attacks(run),
+    facet: 'Each face of the crystal is one thing proved. Point at one.', receipts: R.receipts(run, gates), amountSvg: R.amountSvg(run), ladderSvg: R.ladderSvg(run), traceTable: R.trace(run), attackTable: R.attacks(run),
     vrFacts: R.vrFacts(run).replace(/&/g, '&amp;').replace(/</g, '&lt;'), whoOut: R.questions(run.whois), organStack: R.organStack(gates), gateTable: R.gateTable(gates), wpFindings: R.findings(run, gates),
   };
 }

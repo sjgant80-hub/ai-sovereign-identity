@@ -82,7 +82,7 @@ export function decideAction(state, req, approvals, now, ctx) {
     if (now < rec.cert.notBefore) return deny('not-yet', 'the agent\'s authority has not started', req, o);
     if (now >= rec.cert.expiry) return deny('expired', 'the agent\'s authority has expired', req, o);
     if (!hasAction(rec.manifest, req.action)) return deny('scope', 'the manifest does not grant ' + req.action, req, o);
-    if (!(req.counter > rec.counter)) return deny('replay', 'counter ' + req.counter + ' is not after ' + rec.counter, req, o);
+    if (!(req.counter > rec.counter)) return deny('replay', 'counter ' + req.counter + ' is not above the last approved one, ' + rec.counter + ': a repeat or an old request', req, o);
     const tier = resolveTier(rec.manifest, req.action, req.amount);
     if (tier === null) return deny('ceiling', money(req.amount, cur) + ' is above the highest tier for ' + req.action, req, o);
     const { period, lifetime } = rec.manifest.limits;

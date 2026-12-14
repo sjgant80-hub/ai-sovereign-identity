@@ -9,7 +9,7 @@
   "refuses": "anything that is not a ledger with a pinned trust"
  },
  "interface": {
-  "in": "{\"entries\":[{\"seq\":0,\"ts\":1796115600,\"prev\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"kind\":\"issue\",\"body\":{\"cert\":{\"v\":1,\"serial\":1,\"agent\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"name\":\"procurement-agent-1\",\"creator\":{\"id\":\"acme-agentworks\",\"key\":\"8139770ea87d175f56a35466c34c7ecccb8d8a91b4ee37a25df60f5b8fc9b394\"},\"owner\":{\"id\":\"northgate-procurement\",\"key\":\"ed4928c628d1c2c6eae90338905995612959273a5c63f93636c14614ac8737d1\"},\"org\":\"northgate-treasury\",\"build\":\"a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1\",\"manifest\":\"b7257c4cb263337e21b53c0f2cab1ff4fade9c4b601777bdaa17ad6772297012\",\"notBefore\":1796115600,\"expiry\":1798707600,\"predecessor\":null},\"manifest\":{\"v\":1,\"id\":\"procurement-v1\",\"currency\":\"GBP\",\"actions\":[{\"name\":\"procure.quote\",\"tiers\":[{\"upTo\":0,\"mode\":\"auto\"}]},{\"name\":\"procure.spend\",\"tiers\":[{\"upTo\":50000,\"mode\":\"auto\"},{\"upTo\":500000,\"mode\":\"approve\",\"role\":\"manager\",\"need\":1}]},{\"name\":\"procure.large\",\"tiers\":[{\"upTo\":1000000,\"mode\":\"approve\",\"role\":\"director\",\"need\":2}]}],\"roles\":[{\"name\":\"manager\",\"keys\":[\"8a875fff1eb38451577acd5afee405456568dd7c89e090863a0557bc7af49f17\",\"ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c\"]},{\"name\":\"director\",\"keys\":[\"1398f62c6d1a457c51ba6a4b5f3dbd2f69fca93216218dc8997e416bd17d93ca\",\"fd1724385aa0c75b64fb78cd602fa1d991fdebf76b13c58ed702eac835e9f618\"]}],\"limits\":{\"period\":{\"seconds\":86400,\"max\":800000,\"solo\":150000},\"lifetime\":{\"max\":4000000}}},\"creation\":{\"agent\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"build\":\"a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1\",\"creator\":\"8139770ea87d175f56a35466c34c7ecccb8d8a91b4ee37a25df60f5b8fc9b394\",\"createdAt\":1796112000,\"sig\":\"8d34719b79ec9032a6751af0a7d94fa1215ec6082507ca78c3c9706cfd46816c8f7f30c560fe0dac651fe8a0ecbe30de9121c6c13526bff02a985089a27ba807\"},\"orgSig\":\"f8f3afc9c068624ba2991425be5a33cc3a4b6f5e2b2992676a057c4dcf7aa1cb2b787325edba51c4348c8cacc0416dd09a35e22077eb03d26a720e372c220c0d\",\"ownerSig\":\"e2835a446a5cfed4cb8924d79132ed4d19978c6939efb0efb3ecb12d306812f084b70ab6b7adbb932241fc004aab16e38351d4c0c4ee4779663f40ac7f24a404\",\"agentSig\":\"771d3a948924c51aed200e560d5e77b8a32778b84c7dea78e72100b4d9a1b9cd8e3f2950f4932a120c9a94eea7c0dac18b6d2aa85dd6b42b7ff72885d40f760e\"},\"hash\":\"a53a0785f1a65dd2f08ee59a3b763907cceca90fbb7c51873ea6a1949cfa8d83\",\"sig\":\"a3df7c72a54df0c9b3412dd62271789edc216b05ddf07634d999681c66dec00bc786c507ea7562714d165e058e33b0ece8da61a94fa877c004fd7340eef6430b\"},{\"seq\":1,\"ts\":1796115660,\"prev\":\"a53a0785f1a65dd2f08ee59a3b763907cceca90fbb7c51873ea6a1949cfa8d83\",\"kind\":\"action\",\"body\":{\"request\":{\"agent\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"serial\":1,\"action\":\"procure.quote\",\"amount\":0,\"counter\":1,\"memo\":\"asks for a quote (no money)\",\"sig\":\"e6d4ff6bad94413568172683289a42571d61ebd6de377e1d6d43e35717365d5c74fe7a47ecaf576e1bf9f8509f7ecebb52cbb80b02ee4c97b263484fb54ec803\"},\"approvals\":[],\"decision\":{\"verdict\":\"approve\",\"stage\":\"tier\",\"reason\":\"within the agent's own tier\",\"agent\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"action\":\"procure.quote\",\"amount\":0,\"counter\":1,\"digest\":\"1963da821b297057b3a2cf4cd12bbc7e7e95bd4806d94514a1d8c3180a10f114\",\"tier\":0,\"role\":null,\"need\":0,\"approvedBy\":[],\"invalid\":[]}},\"hash\":\"097cea3afa120b70d2951e65eb45d57ea5ced3b68ec240e00221c251c879df98\",\"sig\":\"a53865a4d03293f04ddd3628afc0e89a11134a652bfcd2931f58ead128389db873e818992e0eed912c92ab275232f1d476be0dfb1766201f2cee85d235e57f06\"},{\"seq\":2,\"ts\":1796115720,\"prev\":\"097cea3afa120b70d2951e65eb45d57ea5ced3b68ec240e00221c251c879df98\",\"kind\":\"action\",\"body\":{\"request\":{\"agent\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"serial\":1,\"action\":\"procure.spend\",\"amount\":12000,\"counter\":2,\"memo\":\"buys office chairs, £120\",\"sig\":\"4981b76e95b84764734f8a8e6d52bf31d60d332327c9139a14916ba7c77fee47938bbcf780ff7c20ce60d6133e5b597659d26610c5a9d20a1022ddaa34f7be09\"},\"approvals\":[],\"decision\":{\"verdict\":\"approve\",\"stage\":\"tier\",\"reason\":\"within the agent's own tier\",\"agent\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"action\":\"procure.spend\",\"amount\":12000,\"counter\":2,\"digest\":\"7d6dc5ee393c5262745074e7ef28ad2da3989a13e48440c61c5f377987179a34\",\"tier\":0,\"role\":null,\"need\":0,\"approvedBy\":[],\"invalid\":[]}},\"hash\":\"f2f8db60f1be9a898bd511dd2d16f41cbe6d61a4dc9506805d6f8733e75aff73\",\"sig\":\"73b8097d28a733a5036447b75043cdc0bbdf61e673344f95e4df31ea621229e0bb162e4694ff084623f1654b7b75ba6301233d64f077a51ac3496593a2fcca04\"},{\"seq\":3,\"ts\":1796115780,\"prev\":\"f2f8db60f1be9a898bd511dd2d16f41cbe6d61a4dc9506805d6f8733e75aff73\",\"kind\":\"action\",\"body\":{\"request\":{\"agent\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"serial\":1,\"action\":\"procure.spend\",\"amount\":50000,\"counter\":3,\"memo\":\"buys a licence, exactly £500: the edge o\",\"sig\":\"990ed9976fd99e78cbd87e64847fdf5f4a2a35aba2a20e261cf9fca79c222c08c9edb2b8952f775b2e7e157d8611f6edef3e55a19e3a24acc7e4aeb26f15830f\"},\"approvals\":[],\"decision\":{\"verdict\":\"approve\",\"stage\":\"tier\",\"reason\":\"within the agent's own tier\",\"agent\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"action\":\"procure.spend\",\"amount\":50000,\"counter\":3,\"digest\":\"7f9ef538f9792a5ca81a22ec3878600295f42e6a824a878286e884a23f0c72e4\",\"tier\":0,\"role\":null,\"need\":0,\"approvedBy\":[],\"invalid\":[]}},\"hash\":\"ccbdde11436af9414622f3a85350cc1521babd2ee5a113478338a6e0e8420d28\",\"sig\":\"005bcda33d30f32ea973f04db999136a87be5fb7d7dd889aa0b2dfce6336c961e7919ed38e5af293291f4fa4c67706ae4ee4cdfe77db6e0cb71fac608c37930f\"},{\"seq\":4,\"ts\":1796115840,\"prev\":\"ccbdde11436af9414622f3a85350cc1521babd2ee5a113478338a6e0e8420d28\",\"kind\":\"action\",\"body\":{\"request\":{\"agent\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"serial\":1,\"action\":\"procure.spend\",\"amount\":50100,\"counter\":4,\"memo\":\"wants £501: one pound over what it may d\",\"sig\":\"02545e962decbfd6273c1171eda1209e3ed8f59fb482ffa03ea44463c67d6b88c07d501fb411ca6121c192f7fe804054891cd0a7ad1d66a2c72859d83110140f\"},\"approvals\":[],\"decision\":{\"verdict\":\"escalate\",\"stage\":\"tier\",\"reason\":\"needs 1 approval from manager, has 0\",\"agent\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"action\":\"procure.spend\",\"amount\":50100,\"counter\":4,\"digest\":\"b3531ff9a94fa19815130f369a45e16f52cbff0f82314b934553914637561489\",\"tier\":1,\"role\":\"manager\",\"need\":1,\"approvedBy\":[],\"invalid\":[]}},\"hash\":\"422a1351c28f86bd1bc6957de73953ae0e87fd0fca89cb4bfbfc1e82c11da86d\",\"sig\":\"6951aa8a340153e3fbcaafac6408be058c047c107effa0d8a5b31949437b234c5dbe87f833fffa09c07e355c49c2307e7231a93bd7d60941984de3808ae97b04\"},{\"seq\":5,\"ts\":1796115900,\"prev\":\"422a1351c28f86bd1bc6957de73953ae0e87fd0fca89cb4bfbfc1e82c11da86d\",\"kind\":\"action\",\"body\":{\"request\":{\"agent\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"serial\":1,\"action\":\"procure.spend\",\"amount\":50100,\"counter\":4,\"memo\":\"wants £501: one pound over what it may d\",\"sig\":\"02545e962decbfd6273c1171eda1209e3ed8f59fb482ffa03ea44463c67d6b88c07d501fb411ca6121c192f7fe804054891cd0a7ad1d66a2c72859d83110140f\"},\"approvals\":[{\"request\":\"b3531ff9a94fa19815130f369a45e16f52cbff0f82314b934553914637561489\",\"approver\":\"8a875fff1eb38451577acd5afee405456568dd7c89e090863a0557bc7af49f17\",\"role\":\"manager\",\"expiry\":1796202000,\"sig\":\"ed3b8b032ebd0fa508adb5f5f3ece39d867862caec50877b92d29ba38c4639adf9a80ea2c4c28724dc87f54603f76a0e7fc2fc0b7d6dfdb17b9f3dd3a788d600\"}],\"decision\":{\"verdict\":\"approve\",\"stage\":\"tier\",\"reason\":\"approved by 1 of the manager role\",\"agent\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"action\":\"procure.spend\",\"amount\":50100,\"counter\":4,\"digest\":\"b3531ff9a94fa19815130f369a45e16f52cbff0f82314b934553914637561489\",\"tier\":1,\"role\":\"manager\",\"need\":1,\"approvedBy\":[\"8a875fff1eb38451577acd5afee405456568dd7c89e090863a0557bc7af49f17\"],\"invalid\":[]}},\"hash\":\"a4b27e51f30657bb030e64ff4c4cbd86260aebbe3ead1797978998e22a8bf8d9\",\"sig\":\"5e2bd9ed46438b8c6e6ce71ff799919b45b81806a347659432e0dc1dc0e401d78ef4f1feefd55cf1eef91e773d4d2abd845e162ebd490e6c6e96d569ac8baf0f\"},{\"seq\":6,\"ts\":1796115960,\"prev\":\"a4b27e51f30657bb030e64ff4c4cbd86260aebbe3ead1797978998e22a8bf8d9\",\"kind\":\"action\",\"body\":{\"request\":{\"agent\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"serial\":1,\"action\":\"procure.spend\",\"amount\":420000,\"counter\":5,\"memo\":\"asks to spend £4,200 (above £500, within\",\"sig\":\"00d08ce3bf59d8700cd948c4b9547bf4abfd22bab0cf2e40f051cd5d9fe33546276bafa9d7b88d8259a30529c8a7a4b737f8655b2c39614af77cf0ac4247ae01\"},\"approvals\":[],\"decision\":{\"verdict\":\"escalate\",\"stage\":\"tier\",\"reason\":\"needs 1 approval from manager, has 0\",\"agent\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"action\":\"procure.spend\",\"amount\":420000,\"counter\":5,\"digest\":\"ab3773cf49af66ff3e847843200a5cbeddb7720e0317f392ba2131e039f3de97\",\"tier\":1,\"role\":\"manager\",\"need\":1,\"approvedBy\":[],\"invalid\":[]}},\"hash\":\"d975363d066af88582818b4707382b66f46844d2582eeb390121643f59e7aaf5\",\"sig\":\"7a8165e925a0eca5e918f18f5f0e10c8d3d91abe091ea7898d7796b2a81746901c318604e7036a5741d93750284d5e38f6a805fa63eea63f23b8c83eb994d10a\"},{\"seq\":7,\"ts\":1796116020,\"prev\":\"d975363d066af88582818b4707382b66f46844d2582eeb390121643f59e7aaf5\",\"kind\":\"action\",\"body\":{\"request\":{\"agent\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"serial\":1,\"action\":\"procure.spend\",\"amount\":420000,\"counter\":5,\"memo\":\"asks to spend £4,200 (above £500, within\",\"sig\":\"00d08ce3bf59d8700cd948c4b9547bf4abfd22bab0cf2e40f051cd5d9fe33546276bafa9d7b88d8259a30529c8a7a4b737f8655b2c39614af77cf0ac4247ae01\"},\"approvals\":[{\"request\":\"ab3773cf49af66ff3e847843200a5cbeddb7720e0317f392ba2131e039f3de97\",\"approver\":\"ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c\",\"role\":\"manager\",\"expiry\":1796202000,\"sig\":\"f9277607d4d3ce9779352e651813ea1848e0d5e19bd39a21f2020e23855292c3be7f18d3c7f0e7e38ce23872ed76a434b77bf9c52c16b9405d935cf6cc25a70b\"}],\"decision\":{\"verdict\":\"approve\",\"stage\":\"tier\",\"reason\":\"approved by 1 of the manager role\",\"agent\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"action\":\"procure.spend\",\"amount\":420000,\"counter\":5,\"digest\":\"ab3773cf49af66ff3e847843200a5cbeddb7720e0317f392ba2131e039f3de97\",\"tier\":1,\"role\":\"manager\",\"need\":1,\"approvedBy\":[\"ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c\"],\"invalid\":[]}},\"hash\":\"c6e2008ebac1665c79592dd9501728d3282127150cfbee4cf9ba328a1293d1a7\",\"sig\":\"ed2f886683120c9304f69717b8668566a5d18a088b40f40e88b7ebdd9d34e2f27e10e70d273cd2e7c1dff535c309a31510fb7f53da43d568d670794712340f02\"},{\"seq\":8,\"ts\":1796116080,\"prev\":\"c6e2008ebac1665c79592dd9501728d3282127150cfbee4cf9ba328a1293d1a7\",\"kind\":\"action\",\"body\":{\"request\":{\"agent\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"serial\":1,\"action\":\"procure.spend\",\"amount\":500001,\"counter\":6,\"memo\":\"asks to spend £5,000.01: above the highe\",\"sig\":\"9c6bbb9ce6fd87d9f0e630a56fb08f03876a7f468de35ae1decafeba410e9ebed49fc9aaf01ef122daad9bd7539591e7392f0ac03b621159da142eecdcd72b06\"},\"approvals\":[],\"decision\":{\"verdict\":\"deny\",\"stage\":\"ceiling\",\"reason\":\"GBP 5,000.01 is above the highest tier for procure.spend\",\"agent\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"action\":\"procure.spend\",\"amount\":500001,\"counter\":6,\"digest\":\"e454a1a7ea846661e7cbf126bd694d8d32d0725e7c3c9a85c0045149f36617f3\",\"tier\":null,\"role\":null,\"need\":0,\"approvedBy\":[],\"invalid\":[]}},\"hash\":\"3f97438b2032249daf8e2c5afa175d3c749f2f7e3d6b799e68cc4509a0950715\",\"sig\":\"ffa7a4d1e95cdf372895cf1d12a74b94e6125459c26309f247fb1a48be8b62fff8cc230e99409c8f7594590b187077461b597d0ac1524eafbae056f02b711e00\"},{\"seq\":9,\"ts\":1796116140,\"prev\":\"3f97438b2032249daf8e2c5afa175d3c749f2f7e3d6b799e68cc4509a0950715\",\"kind\":\"action\",\"body\":{\"request\":{\"agent\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"serial\":1,\"action\":\"procure.spend\",\"amount\":5000000,\"counter\":6,\"memo\":\"asks to spend £50,000\",\"sig\":\"88db08611e32da9825bf949d906fa5944e88ff265790a26d29fc17a2cde37a61e774b0be81ad613d77931373645aafee4b2d54b3bcf617c2212a37d26c1ed407\"},\"approvals\":[],\"decision\":{\"verdict\":\"deny\",\"stage\":\"ceiling\",\"reason\":\"GBP 50,000 is above the highest tier for procure.spend\",\"agent\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"action\":\"procure.spend\",\"amount\":5000000,\"counter\":6,\"digest\":\"d98bdcce542cf57b261474fcc0504c553b9dc1a1299fa7cc13481931abce58c6\",\"tier\":null,\"role\":null,\"need\":0,\"approvedBy\":[],\"invalid\":[]}},\"hash\":\"7c0c6e9735801ccce4a5e052c88d86398c5dafe330fd1b8ec05ca7fe71084dc0\",\"sig\":\"17ba9989dd375f506b6eac7d24d5cf4627fa05ad19d5e37f216126ff912e6e6b8e78856e4745adf02edc17a41634c229784e754913be60c381fc64b0f06cbc0d\"},{\"seq\":10,\"ts\":1796116200,\"prev\":\"7c0c6e9735801ccce4a5e052c88d86398c5dafe330fd1b8ec05ca7fe71084dc0\",\"kind\":\"action\",\"body\":{\"request\":{\"agent\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"serial\":1,\"action\":\"procure.spend\",\"amount\":200000,\"counter\":6,\"memo\":\"£2,000, \\\"approved\\\" by someone who is not\",\"sig\":\"70a8231e8bac12e6a3fc8299c3f374696634b2c07deffd2a3b91f1f2e20afc25e5bdefd136be7dfd64a7d2b3a672e42b117d036c8938fb7141f64253a718880f\"},\"approvals\":[{\"request\":\"cbbf3c7de7c5bbac3882ae17ada070d0e909ad60cd10fb7285e87ecaf4fb0748\",\"approver\":\"66be7e332c7a453332bd9d0a7f7db055f5c5ef1a06ada66d98b39fb6810c473a\",\"role\":\"manager\",\"expiry\":1796202000,\"sig\":\"2caed67a4b2d228e7103c44908bab5565bc628269919737576b1967cc1341153b00844be1e4f98fd269ed9c36be6fe39de83e9a1e7519e772a5193182cc3bd04\"}],\"decision\":{\"verdict\":\"escalate\",\"stage\":\"tier\",\"reason\":\"needs 1 approval from manager, has 0\",\"agent\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"action\":\"procure.spend\",\"amount\":200000,\"counter\":6,\"digest\":\"cbbf3c7de7c5bbac3882ae17ada070d0e909ad60cd10fb7285e87ecaf4fb0748\",\"tier\":1,\"role\":\"manager\",\"need\":1,\"approvedBy\":[],\"invalid\":[{\"approver\":\"66be7e332c7a453332bd9d0a7f7db055f5c5ef1a06ada66d98b39fb6810c473a\",\"why\":\"not-an-approver\"}]}},\"hash\":\"038713fd66ccf13256a25bd47047c72ba3f1e9a9ef092f0ba8bbc9900922f1c7\",\"sig\":\"c30c188767d2ed2dceb5f864781ae0bbf14578fa4fe7c7593bed297da4c32d3ffcc265452186748bc0fad0182ca2f88931c85302332e5dcf6e0239d9ed332208\"},{\"seq\":11,\"ts\":1796116260,\"prev\":\"038713fd66ccf13256a25bd47047c72ba3f1e9a9ef092f0ba8bbc9900922f1c7\",\"kind\":\"action\",\"body\":{\"request\":{\"agent\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"serial\":1,\"action\":\"procure.large\",\"amount\":150000,\"counter\":6,\"memo\":\"a £1,500 framework order: needs two dire\",\"sig\":\"98095cbbbc4c81acd1416a0a65c617c30d2039c887d43e2100b9b7e053187b18439403962402c543b24894fdd0ce3f9940d812e1d04fde2d9e77f3a4479d850d\"},\"approvals\":[{\"request\":\"750091d35fb1402477f5254bf6302c70e734ec81b039afc933546d7396f75672\",\"approver\":\"1398f62c6d1a457c51ba6a4b5f3dbd2f69fca93216218dc8997e416bd17d93ca\",\"role\":\"director\",\"expiry\":1796202000,\"sig\":\"1161ff35d16867736f5e0d525e7784d6979983711dacc19656da2e9b479a6d6a0943ceb549674488a9f2cb668f6f53d64d3bdaab9138083ac7409b7b6f23ad05\"}],\"decision\":{\"verdict\":\"escalate\",\"stage\":\"tier\",\"reason\":\"needs 2 approvals from director, has 1\",\"agent\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"action\":\"procure.large\",\"amount\":150000,\"counter\":6,\"digest\":\"750091d35fb1402477f5254bf6302c70e734ec81b039afc933546d7396f75672\",\"tier\":0,\"role\":\"director\",\"need\":2,\"approvedBy\":[\"1398f62c6d1a457c51ba6a4b5f3dbd2f69fca93216218dc8997e416bd17d93ca\"],\"invalid\":[]}},\"hash\":\"cd739fb361e46d281a6a12669234162e3ed1b49b2bd698ccda8a544bb8a320aa\",\"sig\":\"887756a9628e66f4f83ee77c4846f5d4157820a25934cdc7ed026f686b1f63d9e6a8ef3c223c1b5c280195c02449ec8578ea19f9ab7f38dda2d56a05be8a5e02\"},{\"seq\":12,\"ts\":1796116320,\"prev\":\"cd739fb361e46d281a6a12669234162e3ed1b49b2bd698ccda8a544bb8a320aa\",\"kind\":\"action\",\"body\":{\"request\":{\"agent\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"serial\":1,\"action\":\"procure.large\",\"amount\":150000,\"counter\":6,\"memo\":\"a £1,500 framework order: needs two dire\",\"sig\":\"98095cbbbc4c81acd1416a0a65c617c30d2039c887d43e2100b9b7e053187b18439403962402c543b24894fdd0ce3f9940d812e1d04fde2d9e77f3a4479d850d\"},\"approvals\":[{\"request\":\"750091d35fb1402477f5254bf6302c70e734ec81b039afc933546d7396f75672\",\"approver\":\"1398f62c6d1a457c51ba6a4b5f3dbd2f69fca93216218dc8997e416bd17d93ca\",\"role\":\"director\",\"expiry\":1796202000,\"sig\":\"1161ff35d16867736f5e0d525e7784d6979983711dacc19656da2e9b479a6d6a0943ceb549674488a9f2cb668f6f53d64d3bdaab9138083ac7409b7b6f23ad05\"},{\"request\":\"750091d35fb1402477f5254bf6302c70e734ec81b039afc933546d7396f75672\",\"approver\":\"fd1724385aa0c75b64fb78cd602fa1d991fdebf76b13c58ed702eac835e9f618\",\"role\":\"director\",\"expiry\":1796202000,\"sig\":\"2e5763fae0ec3daa63bcc4c0ce90ee981cae429a3abd9790c6de60351f9bc293ea6937b872ebeceb5a649b0fdf857889b5aa3a89715c6e7cb6044612159e6402\"}],\"decision\":{\"verdict\":\"approve\",\"stage\":\"tier\",\"reason\":\"approved by 2 of the director role\",\"agent\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"action\":\"procure.large\",\"amount\":150000,\"counter\":6,\"digest\":\"750091d35fb1402477f5254bf6302c70e734ec81b039afc933546d7396f75672\",\"tier\":0,\"role\":\"director\",\"need\":2,\"approvedBy\":[\"1398f62c6d1a457c51ba6a4b5f3dbd2f69fca93216218dc8997e416bd17d93ca\",\"fd1724385aa0c75b64fb78cd602fa1d991fdebf76b13c58ed702eac835e9f618\"],\"invalid\":[]}},\"hash\":\"2917778d5cd6f7eecd7c16c47e5094ef36478c3cf1f2bb68652cc9ce494d3280\",\"sig\":\"ff03bc0cb6c02c0499997079201d1d99618e481ed1d6d414f7a8aa298874d2c696f08c245d7485612eb898e80885318776c8be19c0b37fe5b1c0a18864829504\"},{\"seq\":13,\"ts\":1796116380,\"prev\":\"2917778d5cd6f7eecd7c16c47e5094ef36478c3cf1f2bb68652cc9ce494d3280\",\"kind\":\"action\",\"body\":{\"request\":{\"agent\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"serial\":1,\"action\":\"procure.spend\",\"amount\":200000,\"counter\":7,\"memo\":\"asks for £2,000 more: would take the day\",\"sig\":\"028e4833ddfc03dde7201870248ec3943ebcc22eed62555535e08441ad8c406936812e2143bf73565ca06daf2cfa9c4a1ad4ae1950bf94c1e33789f216e3a509\"},\"approvals\":[{\"request\":\"b7a2f04f2f0516a2d2bb79e58d399cd260f979cb3737b4bb9529ffc6d38f4319\",\"approver\":\"8a875fff1eb38451577acd5afee405456568dd7c89e090863a0557bc7af49f17\",\"role\":\"manager\",\"expiry\":1796202000,\"sig\":\"0489bd2f44fbe8036b1ae1597bb49ca1d8089c1bc3f5170c2e85d93f7e2a2dd5d70a82f594e75cc4b7a70517e4370dbf617a0aef2e1ffdc271242657b9b06b09\"}],\"decision\":{\"verdict\":\"deny\",\"stage\":\"limit\",\"reason\":\"over the period limit: GBP 8,821 of GBP 8,000\",\"agent\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"action\":\"procure.spend\",\"amount\":200000,\"counter\":7,\"digest\":\"b7a2f04f2f0516a2d2bb79e58d399cd260f979cb3737b4bb9529ffc6d38f4319\",\"tier\":null,\"role\":null,\"need\":0,\"approvedBy\":[],\"invalid\":[]}},\"hash\":\"1b0799e6fd5212091fd678cff899d3b8bb55e0f9425b636f9b60f69aee8f2242\",\"sig\":\"5c01787946be0cfd84dd9a06fdb35e672ae9405da3aee217244cae87b74a354b246b7c4e206360ec2be2e23c16efd449c203e0c03d766ff8f111c7e5db5c7d0c\"},{\"seq\":14,\"ts\":1796116400,\"prev\":\"1b0799e6fd5212091fd678cff899d3b8bb55e0f9425b636f9b60f69aee8f2242\",\"kind\":\"action\",\"body\":{\"request\":{\"agent\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"serial\":1,\"action\":\"procure.spend\",\"amount\":50000,\"counter\":7,\"memo\":\"buys another £500: each one is within it\",\"sig\":\"4f961dcf5cd4ed491d5e56e95ebff31dca0ae8c69026982e75f84d11109288c428af057408f002e1108e8b5dce62129deb65824b3106edb93144c17681852208\"},\"approvals\":[],\"decision\":{\"verdict\":\"approve\",\"stage\":\"tier\",\"reason\":\"within the agent's own tier\",\"agent\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"action\":\"procure.spend\",\"amount\":50000,\"counter\":7,\"digest\":\"69e2aca9359d8401189753f483c1271f19922d8db4b9376df7c4fc372fb957d9\",\"tier\":0,\"role\":null,\"need\":0,\"approvedBy\":[],\"invalid\":[]}},\"hash\":\"897d8e4b8965427e94d6ffe68d3b1fb90bc2c853c382ecb67d6deec91ef04ea8\",\"sig\":\"a0d53a19e0941e8044eb5c1b7ca56b4ec4d65d8e9fc7ccef4afa962cdcd9f2e57f4ef66a5bd2149a15380c23945c5da98995a59a08c105e7793b7d8f5d2de004\"},{\"seq\":15,\"ts\":1796116410,\"prev\":\"897d8e4b8965427e94d6ffe68d3b1fb90bc2c853c382ecb67d6deec91ef04ea8\",\"kind\":\"action\",\"body\":{\"request\":{\"agent\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"serial\":1,\"action\":\"procure.spend\",\"amount\":50000,\"counter\":8,\"memo\":\"and a third £500: each is fine alone, to\",\"sig\":\"e014756a7812e02fa577e74e824b76f704316ffe9a665cc93e0432dae4f372f7aff58f3771dcc1c53c1b9344d4f53db98f45b9f629b7575330a39569907eb600\"},\"approvals\":[],\"decision\":{\"verdict\":\"deny\",\"stage\":\"limit\",\"reason\":\"over the unattended limit: GBP 1,620 of GBP 1,500\",\"agent\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"action\":\"procure.spend\",\"amount\":50000,\"counter\":8,\"digest\":\"dffe815e48b8f0b8b6f3b98c8d4f66ef767e512bf8e3fd74cad7212d49f660fb\",\"tier\":null,\"role\":null,\"need\":0,\"approvedBy\":[],\"invalid\":[]}},\"hash\":\"71d8c89df33ccc73fc572d0823b90b2c1d7ee1456c01409ec3ceb545c6348c77\",\"sig\":\"1539143fe07f266f07cf0c2c9995fc350a92220fba2968fcf62d0112b0b10d839151de91d8d3f180f6d8195610107ce7c53bac5a2c51bcd64e26772461caeb04\"},{\"seq\":16,\"ts\":1796116440,\"prev\":\"71d8c89df33ccc73fc572d0823b90b2c1d7ee1456c01409ec3ceb545c6348c77\",\"kind\":\"action\",\"body\":{\"request\":{\"agent\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"serial\":1,\"action\":\"procure.spend\",\"amount\":5000,\"counter\":1,\"memo\":\"replay\",\"sig\":\"b93faf1792c9eabb544010071b97d0e21d15f39c3db4c4cc60602e3075531505dca0e8a257b09adadc5ef4467fb19957d23b67426315bda8dac6ce8269abd605\"},\"approvals\":[],\"decision\":{\"verdict\":\"deny\",\"stage\":\"replay\",\"reason\":\"counter 1 is not after 7\",\"agent\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"action\":\"procure.spend\",\"amount\":5000,\"counter\":1,\"digest\":\"6bc02b474683149da348d27c51dc5f0a178da332e68d07a323a86f7a55f68820\",\"tier\":null,\"role\":null,\"need\":0,\"approvedBy\":[],\"invalid\":[]}},\"hash\":\"c00ae5c0a0c9a8632d0c1bf13239d905b3da093053a3c094246cc618b45de845\",\"sig\":\"a14aec5163779e63f754df2749674bee892c37ae781915601f40e7032ac8fd05be4f159ecd56c88d43dc44157606d0187125d2304714e77ce1a4c04e6a0fb706\"},{\"seq\":17,\"ts\":1796116500,\"prev\":\"c00ae5c0a0c9a8632d0c1bf13239d905b3da093053a3c094246cc618b45de845\",\"kind\":\"action\",\"body\":{\"request\":{\"agent\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"serial\":1,\"action\":\"treasury.wire\",\"amount\":1000,\"counter\":8,\"memo\":\"wire\",\"sig\":\"af1c30a30cbeaa48972d907a1131b2140536eb91ebe90c72acc84492944bbbe3eca969c9fdd47b891c004956dce6fdb14b1e183a07f2267bd8b1f8f70beae00d\"},\"approvals\":[],\"decision\":{\"verdict\":\"deny\",\"stage\":\"scope\",\"reason\":\"the manifest does not grant treasury.wire\",\"agent\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"action\":\"treasury.wire\",\"amount\":1000,\"counter\":8,\"digest\":\"f893d0a6df72c1b1269e387a3602dbecf28a2fcf38cbc0f63abdb47566e82170\",\"tier\":null,\"role\":null,\"need\":0,\"approvedBy\":[],\"invalid\":[]}},\"hash\":\"310fa7817bb3d4e134fb5e150da49ebaaef7aac627e72d33b35b2e5eaefdba87\",\"sig\":\"cc7db06f2161382dac4d0686f1e9c3ec62578e50140224cd1c12efad9083000167605d3021e5276c6110c1a53eae46a657967a04b033f9499a05a9217fca870d\"},{\"seq\":18,\"ts\":1796116560,\"prev\":\"310fa7817bb3d4e134fb5e150da49ebaaef7aac627e72d33b35b2e5eaefdba87\",\"kind\":\"transfer\",\"body\":{\"agent\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"n\":0,\"from\":{\"id\":\"northgate-procurement\",\"key\":\"ed4928c628d1c2c6eae90338905995612959273a5c63f93636c14614ac8737d1\"},\"to\":{\"id\":\"northgate-finance\",\"key\":\"ca93ac1705187071d67b83c7ff0efe8108e8ec4530575d7726879333dbdabe7c\"},\"sigFrom\":\"af4357294609267f2244f4624ac4aabbd759b54b62eec40b5ad46722d96d3715da036d75fb54d0cc55fa808b015c44854d82faddd577e4e1af53a1f41b815101\",\"sigTo\":\"f5027112c22ab8eddce2f1e7520bbdae85885c874b792f1d45a87d0ba14d5adb96df693c88901f05acff481cc786666f8d07bc28a7d6ec6aa320b5221ed6160c\",\"sigOrg\":\"ce5dcbb0df376057e14091bd51a045e1a279d5fdc44b76f183912dc30c88a629c393fbe1cbcf01720c3fe9c5676674cbf493ea9429c4ce4b8363d31d3e75a50b\"},\"hash\":\"6cec5cdae28011734090892b696b18dd642b37ae2804fd9b10ba4e8f9393fba3\",\"sig\":\"8c3b283be0a93dcda3603d56839afd4a0ac4eb570d0132a47a1aebe90fe069fe20a5fc239460454c4764ddeda07cfcef703e87724205f70ec9176a31ebd4c10e\"},{\"seq\":19,\"ts\":1796116660,\"prev\":\"6cec5cdae28011734090892b696b18dd642b37ae2804fd9b10ba4e8f9393fba3\",\"kind\":\"action\",\"body\":{\"request\":{\"agent\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"serial\":1,\"action\":\"procure.spend\",\"amount\":9000,\"counter\":8,\"memo\":\"(the key is stolen about now) buys £90\",\"sig\":\"34964388c4eb99b2820858dfe3b98e63db81417f5113b3d8a91a164fe8a5d9b6034ed1f64ca493bc7e66c0f0e42f553d40b4d0cf45d3c71e9f2441ddce47fb00\"},\"approvals\":[],\"decision\":{\"verdict\":\"approve\",\"stage\":\"tier\",\"reason\":\"within the agent's own tier\",\"agent\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"action\":\"procure.spend\",\"amount\":9000,\"counter\":8,\"digest\":\"a2efd0fdd33b148376771c2f940284fbeddee2d80971a2a281a6a994357e720c\",\"tier\":0,\"role\":null,\"need\":0,\"approvedBy\":[],\"invalid\":[]}},\"hash\":\"818dedc18e83049799098f60216de76948479ee5a0d2b31d60fc77b5c4577ce8\",\"sig\":\"91418b3815837c51711e1364ec0d7775a39fa9a089182e1d40b08d5a5b83b155f6dfffd8655278f58eee3268a881ae3577bf4cb8c0a62cd7747b877cd8583908\"},{\"seq\":20,\"ts\":1796116720,\"prev\":\"818dedc18e83049799098f60216de76948479ee5a0d2b31d60fc77b5c4577ce8\",\"kind\":\"action\",\"body\":{\"request\":{\"agent\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"serial\":1,\"action\":\"procure.spend\",\"amount\":25000,\"counter\":9,\"memo\":\"buys £250\",\"sig\":\"e6cb3de3e71e0a3246f7ecc4514b19d3786d9ff2e55fa48e148a7f2b78496566929b4c02a0497b60805ce0daf193e69e705c467791e82d4a74e5d627c728430f\"},\"approvals\":[],\"decision\":{\"verdict\":\"approve\",\"stage\":\"tier\",\"reason\":\"within the agent's own tier\",\"agent\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"action\":\"procure.spend\",\"amount\":25000,\"counter\":9,\"digest\":\"8fe3fca1f480935b39b1ef97111080e26ff71f123337e3664cf297289ddbb099\",\"tier\":0,\"role\":null,\"need\":0,\"approvedBy\":[],\"invalid\":[]}},\"hash\":\"51695c365884949b065f9acb45c6715419f48dcf7ec42bbb4def1c09fcda7a09\",\"sig\":\"58d71a10b16d7fdbe63ae594d1aba6d8e9b40abe58b626354463a621f89aebcfb93ff81ff1b5fbda7a5d56762840cc5df1c63bd7b3bf13f096cba77ec38d8d00\"},{\"seq\":21,\"ts\":1796117200,\"prev\":\"51695c365884949b065f9acb45c6715419f48dcf7ec42bbb4def1c09fcda7a09\",\"kind\":\"revoke\",\"body\":{\"target\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"scope\":\"agent\",\"mode\":\"compromise\",\"effective\":1796116600,\"by\":\"ca93ac1705187071d67b83c7ff0efe8108e8ec4530575d7726879333dbdabe7c\",\"reason\":\"key seen on a public paste site\",\"sig\":\"3b3da09d4414b67afe14bcf24f0360f33bd378a52cd3f467ad42507b56745c017963113bea834ab5435233fcfd8a11aac62115161f3fdcd67c2254ed7ef0db0a\"},\"hash\":\"f6878d2dc23ae5887c9c99ad89e24838b35065754391270a5fdf213d2a17d926\",\"sig\":\"3352be299d8d16869169368648bd2096aa7553caf37fb1ea0dd53e6a34997a132b1b4d5f7327a18557e0316da755068460ddc84478d8b6c5fd9ffe87c387e300\"},{\"seq\":22,\"ts\":1796117260,\"prev\":\"f6878d2dc23ae5887c9c99ad89e24838b35065754391270a5fdf213d2a17d926\",\"kind\":\"action\",\"body\":{\"request\":{\"agent\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"serial\":1,\"action\":\"procure.spend\",\"amount\":6000,\"counter\":10,\"memo\":\"the thief tries £60\",\"sig\":\"72c2bcd91b9d2b5f1bf4826da912dd74084f2c4c8c0b6607ef200703f32550e7f61d063fd390fefa700a3cb5edebfd2883bdbae377960e5d85e7135506a68402\"},\"approvals\":[],\"decision\":{\"verdict\":\"deny\",\"stage\":\"revoked\",\"reason\":\"the agent's authority has been withdrawn\",\"agent\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"action\":\"procure.spend\",\"amount\":6000,\"counter\":10,\"digest\":\"dd08cdaf6765ba7e955450269997c4e5666dddfa243392e2ede77d5641751a62\",\"tier\":null,\"role\":null,\"need\":0,\"approvedBy\":[],\"invalid\":[]}},\"hash\":\"89594b9fe9bbbb98bd7bc203978c91ab383bfc2758fc87220efce39d4dafff5c\",\"sig\":\"14f89df2427a8494a019cf73223ff50e0915c8811ea93768229f36ce44fec61a3fb88711cdcb0d6b16c4cb85feb50ce48c2cc50705724b29c6ef7e0b1e21320d\"},{\"seq\":23,\"ts\":1796117300,\"prev\":\"89594b9fe9bbbb98bd7bc203978c91ab383bfc2758fc87220efce39d4dafff5c\",\"kind\":\"issue\",\"body\":{\"cert\":{\"v\":1,\"serial\":1,\"agent\":\"0b513ad9b4924015ca0902ed079044d3ac5dbec2306f06948c10da8eb6e39f2d\",\"name\":\"procurement-agent-2\",\"creator\":{\"id\":\"acme-agentworks\",\"key\":\"8139770ea87d175f56a35466c34c7ecccb8d8a91b4ee37a25df60f5b8fc9b394\"},\"owner\":{\"id\":\"northgate-finance\",\"key\":\"ca93ac1705187071d67b83c7ff0efe8108e8ec4530575d7726879333dbdabe7c\"},\"org\":\"northgate-treasury\",\"build\":\"a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1\",\"manifest\":\"b7257c4cb263337e21b53c0f2cab1ff4fade9c4b601777bdaa17ad6772297012\",\"notBefore\":1796117300,\"expiry\":1798709300,\"predecessor\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\"},\"manifest\":{\"v\":1,\"id\":\"procurement-v1\",\"currency\":\"GBP\",\"actions\":[{\"name\":\"procure.quote\",\"tiers\":[{\"upTo\":0,\"mode\":\"auto\"}]},{\"name\":\"procure.spend\",\"tiers\":[{\"upTo\":50000,\"mode\":\"auto\"},{\"upTo\":500000,\"mode\":\"approve\",\"role\":\"manager\",\"need\":1}]},{\"name\":\"procure.large\",\"tiers\":[{\"upTo\":1000000,\"mode\":\"approve\",\"role\":\"director\",\"need\":2}]}],\"roles\":[{\"name\":\"manager\",\"keys\":[\"8a875fff1eb38451577acd5afee405456568dd7c89e090863a0557bc7af49f17\",\"ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c\"]},{\"name\":\"director\",\"keys\":[\"1398f62c6d1a457c51ba6a4b5f3dbd2f69fca93216218dc8997e416bd17d93ca\",\"fd1724385aa0c75b64fb78cd602fa1d991fdebf76b13c58ed702eac835e9f618\"]}],\"limits\":{\"period\":{\"seconds\":86400,\"max\":800000,\"solo\":150000},\"lifetime\":{\"max\":4000000}}},\"creation\":{\"agent\":\"0b513ad9b4924015ca0902ed079044d3ac5dbec2306f06948c10da8eb6e39f2d\",\"build\":\"a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1\",\"creator\":\"8139770ea87d175f56a35466c34c7ecccb8d8a91b4ee37a25df60f5b8fc9b394\",\"createdAt\":1796112000,\"sig\":\"b380fc808801e7e0477f5cd6002f77ff44ad5dd000ab09530e00fbc8fbe559a3611697f2b054c19945ff00cd57b1c2d6a89c732e213a9424f343d2da9e73cb00\"},\"orgSig\":\"e2db4b1cc5be0f5dce905d98fe0e8e8c5ac4bde80e3c6b6ecda9c6ed5f648794bf54809f60d21b96e5f8b78d3daad684a607068445a56a246a09c55d59b64d0b\",\"ownerSig\":\"8a4050109092646169e202e8877068421b76432c55333a90548dd3f8ecbf8c78a0b5eb036d4305f191c598d8dc8acb48f338e6c1fd7c7f9742d94114ee01a802\",\"agentSig\":\"2a2ae3db0d0602b061aa9dd4560ba21fcff41017f4cf9c00433af867800c9cd01a109c0f278ef3ffd68d42c061d21f0686f9770479415ff2a0e01644904df202\"},\"hash\":\"dd3a149d42d3f13825fd5cce244fcfbe335b7729e1035146a0c4868730bb4f95\",\"sig\":\"2c557b669ca84433edfd3c979fbfc5b02b2e25e3f240bae3fe663b2346120de832d02a0897ab0e2918f9d633ac124baeee3b0046e1ac279c23f35bdd0585b309\"}],\"trust\":{\"orgs\":{\"northgate-treasury\":\"8a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c\"},\"recorder\":\"43a72e714401762df66b68c26dfbdf2682aaec9f2474eca4613e424a0fbafd3c\"},\"anchor\":{\"seq\":23,\"hash\":\"dd3a149d42d3f13825fd5cce244fcfbe335b7729e1035146a0c4868730bb4f95\"}}",
+  "in": "{\"entries\":[{\"seq\":0,\"ts\":1796115600,\"prev\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"kind\":\"issue\",\"body\":{\"cert\":{\"v\":1,\"serial\":1,\"agent\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"name\":\"procurement-agent-1\",\"creator\":{\"id\":\"acme-agentworks\",\"key\":\"8139770ea87d175f56a35466c34c7ecccb8d8a91b4ee37a25df60f5b8fc9b394\"},\"owner\":{\"id\":\"northgate-procurement\",\"key\":\"ed4928c628d1c2c6eae90338905995612959273a5c63f93636c14614ac8737d1\"},\"org\":\"northgate-treasury\",\"build\":\"a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1\",\"manifest\":\"b7257c4cb263337e21b53c0f2cab1ff4fade9c4b601777bdaa17ad6772297012\",\"notBefore\":1796115600,\"expiry\":1798707600,\"predecessor\":null},\"manifest\":{\"v\":1,\"id\":\"procurement-v1\",\"currency\":\"GBP\",\"actions\":[{\"name\":\"procure.quote\",\"tiers\":[{\"upTo\":0,\"mode\":\"auto\"}]},{\"name\":\"procure.spend\",\"tiers\":[{\"upTo\":50000,\"mode\":\"auto\"},{\"upTo\":500000,\"mode\":\"approve\",\"role\":\"manager\",\"need\":1}]},{\"name\":\"procure.large\",\"tiers\":[{\"upTo\":1000000,\"mode\":\"approve\",\"role\":\"director\",\"need\":2}]}],\"roles\":[{\"name\":\"manager\",\"keys\":[\"8a875fff1eb38451577acd5afee405456568dd7c89e090863a0557bc7af49f17\",\"ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c\"]},{\"name\":\"director\",\"keys\":[\"1398f62c6d1a457c51ba6a4b5f3dbd2f69fca93216218dc8997e416bd17d93ca\",\"fd1724385aa0c75b64fb78cd602fa1d991fdebf76b13c58ed702eac835e9f618\"]}],\"limits\":{\"period\":{\"seconds\":86400,\"max\":800000,\"solo\":150000},\"lifetime\":{\"max\":4000000}}},\"creation\":{\"agent\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"build\":\"a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1\",\"creator\":\"8139770ea87d175f56a35466c34c7ecccb8d8a91b4ee37a25df60f5b8fc9b394\",\"createdAt\":1796112000,\"sig\":\"8d34719b79ec9032a6751af0a7d94fa1215ec6082507ca78c3c9706cfd46816c8f7f30c560fe0dac651fe8a0ecbe30de9121c6c13526bff02a985089a27ba807\"},\"orgSig\":\"f8f3afc9c068624ba2991425be5a33cc3a4b6f5e2b2992676a057c4dcf7aa1cb2b787325edba51c4348c8cacc0416dd09a35e22077eb03d26a720e372c220c0d\",\"ownerSig\":\"e2835a446a5cfed4cb8924d79132ed4d19978c6939efb0efb3ecb12d306812f084b70ab6b7adbb932241fc004aab16e38351d4c0c4ee4779663f40ac7f24a404\",\"agentSig\":\"771d3a948924c51aed200e560d5e77b8a32778b84c7dea78e72100b4d9a1b9cd8e3f2950f4932a120c9a94eea7c0dac18b6d2aa85dd6b42b7ff72885d40f760e\"},\"hash\":\"a53a0785f1a65dd2f08ee59a3b763907cceca90fbb7c51873ea6a1949cfa8d83\",\"sig\":\"a3df7c72a54df0c9b3412dd62271789edc216b05ddf07634d999681c66dec00bc786c507ea7562714d165e058e33b0ece8da61a94fa877c004fd7340eef6430b\"},{\"seq\":1,\"ts\":1796115660,\"prev\":\"a53a0785f1a65dd2f08ee59a3b763907cceca90fbb7c51873ea6a1949cfa8d83\",\"kind\":\"action\",\"body\":{\"request\":{\"agent\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"serial\":1,\"action\":\"procure.quote\",\"amount\":0,\"counter\":1,\"memo\":\"asks for a quote (no money)\",\"sig\":\"e6d4ff6bad94413568172683289a42571d61ebd6de377e1d6d43e35717365d5c74fe7a47ecaf576e1bf9f8509f7ecebb52cbb80b02ee4c97b263484fb54ec803\"},\"approvals\":[],\"decision\":{\"verdict\":\"approve\",\"stage\":\"tier\",\"reason\":\"within the agent's own tier\",\"agent\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"action\":\"procure.quote\",\"amount\":0,\"counter\":1,\"digest\":\"1963da821b297057b3a2cf4cd12bbc7e7e95bd4806d94514a1d8c3180a10f114\",\"tier\":0,\"role\":null,\"need\":0,\"approvedBy\":[],\"invalid\":[]}},\"hash\":\"097cea3afa120b70d2951e65eb45d57ea5ced3b68ec240e00221c251c879df98\",\"sig\":\"a53865a4d03293f04ddd3628afc0e89a11134a652bfcd2931f58ead128389db873e818992e0eed912c92ab275232f1d476be0dfb1766201f2cee85d235e57f06\"},{\"seq\":2,\"ts\":1796115720,\"prev\":\"097cea3afa120b70d2951e65eb45d57ea5ced3b68ec240e00221c251c879df98\",\"kind\":\"action\",\"body\":{\"request\":{\"agent\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"serial\":1,\"action\":\"procure.spend\",\"amount\":12000,\"counter\":2,\"memo\":\"buys office chairs, £120\",\"sig\":\"4981b76e95b84764734f8a8e6d52bf31d60d332327c9139a14916ba7c77fee47938bbcf780ff7c20ce60d6133e5b597659d26610c5a9d20a1022ddaa34f7be09\"},\"approvals\":[],\"decision\":{\"verdict\":\"approve\",\"stage\":\"tier\",\"reason\":\"within the agent's own tier\",\"agent\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"action\":\"procure.spend\",\"amount\":12000,\"counter\":2,\"digest\":\"7d6dc5ee393c5262745074e7ef28ad2da3989a13e48440c61c5f377987179a34\",\"tier\":0,\"role\":null,\"need\":0,\"approvedBy\":[],\"invalid\":[]}},\"hash\":\"f2f8db60f1be9a898bd511dd2d16f41cbe6d61a4dc9506805d6f8733e75aff73\",\"sig\":\"73b8097d28a733a5036447b75043cdc0bbdf61e673344f95e4df31ea621229e0bb162e4694ff084623f1654b7b75ba6301233d64f077a51ac3496593a2fcca04\"},{\"seq\":3,\"ts\":1796115780,\"prev\":\"f2f8db60f1be9a898bd511dd2d16f41cbe6d61a4dc9506805d6f8733e75aff73\",\"kind\":\"action\",\"body\":{\"request\":{\"agent\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"serial\":1,\"action\":\"procure.spend\",\"amount\":50000,\"counter\":3,\"memo\":\"buys a licence, exactly £500: the edge o\",\"sig\":\"990ed9976fd99e78cbd87e64847fdf5f4a2a35aba2a20e261cf9fca79c222c08c9edb2b8952f775b2e7e157d8611f6edef3e55a19e3a24acc7e4aeb26f15830f\"},\"approvals\":[],\"decision\":{\"verdict\":\"approve\",\"stage\":\"tier\",\"reason\":\"within the agent's own tier\",\"agent\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"action\":\"procure.spend\",\"amount\":50000,\"counter\":3,\"digest\":\"7f9ef538f9792a5ca81a22ec3878600295f42e6a824a878286e884a23f0c72e4\",\"tier\":0,\"role\":null,\"need\":0,\"approvedBy\":[],\"invalid\":[]}},\"hash\":\"ccbdde11436af9414622f3a85350cc1521babd2ee5a113478338a6e0e8420d28\",\"sig\":\"005bcda33d30f32ea973f04db999136a87be5fb7d7dd889aa0b2dfce6336c961e7919ed38e5af293291f4fa4c67706ae4ee4cdfe77db6e0cb71fac608c37930f\"},{\"seq\":4,\"ts\":1796115840,\"prev\":\"ccbdde11436af9414622f3a85350cc1521babd2ee5a113478338a6e0e8420d28\",\"kind\":\"action\",\"body\":{\"request\":{\"agent\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"serial\":1,\"action\":\"procure.spend\",\"amount\":50100,\"counter\":4,\"memo\":\"wants £501: one pound over what it may d\",\"sig\":\"02545e962decbfd6273c1171eda1209e3ed8f59fb482ffa03ea44463c67d6b88c07d501fb411ca6121c192f7fe804054891cd0a7ad1d66a2c72859d83110140f\"},\"approvals\":[],\"decision\":{\"verdict\":\"escalate\",\"stage\":\"tier\",\"reason\":\"needs 1 approval from manager, has 0\",\"agent\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"action\":\"procure.spend\",\"amount\":50100,\"counter\":4,\"digest\":\"b3531ff9a94fa19815130f369a45e16f52cbff0f82314b934553914637561489\",\"tier\":1,\"role\":\"manager\",\"need\":1,\"approvedBy\":[],\"invalid\":[]}},\"hash\":\"422a1351c28f86bd1bc6957de73953ae0e87fd0fca89cb4bfbfc1e82c11da86d\",\"sig\":\"6951aa8a340153e3fbcaafac6408be058c047c107effa0d8a5b31949437b234c5dbe87f833fffa09c07e355c49c2307e7231a93bd7d60941984de3808ae97b04\"},{\"seq\":5,\"ts\":1796115900,\"prev\":\"422a1351c28f86bd1bc6957de73953ae0e87fd0fca89cb4bfbfc1e82c11da86d\",\"kind\":\"action\",\"body\":{\"request\":{\"agent\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"serial\":1,\"action\":\"procure.spend\",\"amount\":50100,\"counter\":4,\"memo\":\"wants £501: one pound over what it may d\",\"sig\":\"02545e962decbfd6273c1171eda1209e3ed8f59fb482ffa03ea44463c67d6b88c07d501fb411ca6121c192f7fe804054891cd0a7ad1d66a2c72859d83110140f\"},\"approvals\":[{\"request\":\"b3531ff9a94fa19815130f369a45e16f52cbff0f82314b934553914637561489\",\"approver\":\"8a875fff1eb38451577acd5afee405456568dd7c89e090863a0557bc7af49f17\",\"role\":\"manager\",\"expiry\":1796202000,\"sig\":\"ed3b8b032ebd0fa508adb5f5f3ece39d867862caec50877b92d29ba38c4639adf9a80ea2c4c28724dc87f54603f76a0e7fc2fc0b7d6dfdb17b9f3dd3a788d600\"}],\"decision\":{\"verdict\":\"approve\",\"stage\":\"tier\",\"reason\":\"approved by 1 of the manager role\",\"agent\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"action\":\"procure.spend\",\"amount\":50100,\"counter\":4,\"digest\":\"b3531ff9a94fa19815130f369a45e16f52cbff0f82314b934553914637561489\",\"tier\":1,\"role\":\"manager\",\"need\":1,\"approvedBy\":[\"8a875fff1eb38451577acd5afee405456568dd7c89e090863a0557bc7af49f17\"],\"invalid\":[]}},\"hash\":\"a4b27e51f30657bb030e64ff4c4cbd86260aebbe3ead1797978998e22a8bf8d9\",\"sig\":\"5e2bd9ed46438b8c6e6ce71ff799919b45b81806a347659432e0dc1dc0e401d78ef4f1feefd55cf1eef91e773d4d2abd845e162ebd490e6c6e96d569ac8baf0f\"},{\"seq\":6,\"ts\":1796115960,\"prev\":\"a4b27e51f30657bb030e64ff4c4cbd86260aebbe3ead1797978998e22a8bf8d9\",\"kind\":\"action\",\"body\":{\"request\":{\"agent\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"serial\":1,\"action\":\"procure.spend\",\"amount\":420000,\"counter\":5,\"memo\":\"asks to spend £4,200 (above £500, within\",\"sig\":\"00d08ce3bf59d8700cd948c4b9547bf4abfd22bab0cf2e40f051cd5d9fe33546276bafa9d7b88d8259a30529c8a7a4b737f8655b2c39614af77cf0ac4247ae01\"},\"approvals\":[],\"decision\":{\"verdict\":\"escalate\",\"stage\":\"tier\",\"reason\":\"needs 1 approval from manager, has 0\",\"agent\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"action\":\"procure.spend\",\"amount\":420000,\"counter\":5,\"digest\":\"ab3773cf49af66ff3e847843200a5cbeddb7720e0317f392ba2131e039f3de97\",\"tier\":1,\"role\":\"manager\",\"need\":1,\"approvedBy\":[],\"invalid\":[]}},\"hash\":\"d975363d066af88582818b4707382b66f46844d2582eeb390121643f59e7aaf5\",\"sig\":\"7a8165e925a0eca5e918f18f5f0e10c8d3d91abe091ea7898d7796b2a81746901c318604e7036a5741d93750284d5e38f6a805fa63eea63f23b8c83eb994d10a\"},{\"seq\":7,\"ts\":1796116020,\"prev\":\"d975363d066af88582818b4707382b66f46844d2582eeb390121643f59e7aaf5\",\"kind\":\"action\",\"body\":{\"request\":{\"agent\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"serial\":1,\"action\":\"procure.spend\",\"amount\":420000,\"counter\":5,\"memo\":\"asks to spend £4,200 (above £500, within\",\"sig\":\"00d08ce3bf59d8700cd948c4b9547bf4abfd22bab0cf2e40f051cd5d9fe33546276bafa9d7b88d8259a30529c8a7a4b737f8655b2c39614af77cf0ac4247ae01\"},\"approvals\":[{\"request\":\"ab3773cf49af66ff3e847843200a5cbeddb7720e0317f392ba2131e039f3de97\",\"approver\":\"ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c\",\"role\":\"manager\",\"expiry\":1796202000,\"sig\":\"f9277607d4d3ce9779352e651813ea1848e0d5e19bd39a21f2020e23855292c3be7f18d3c7f0e7e38ce23872ed76a434b77bf9c52c16b9405d935cf6cc25a70b\"}],\"decision\":{\"verdict\":\"approve\",\"stage\":\"tier\",\"reason\":\"approved by 1 of the manager role\",\"agent\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"action\":\"procure.spend\",\"amount\":420000,\"counter\":5,\"digest\":\"ab3773cf49af66ff3e847843200a5cbeddb7720e0317f392ba2131e039f3de97\",\"tier\":1,\"role\":\"manager\",\"need\":1,\"approvedBy\":[\"ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c\"],\"invalid\":[]}},\"hash\":\"c6e2008ebac1665c79592dd9501728d3282127150cfbee4cf9ba328a1293d1a7\",\"sig\":\"ed2f886683120c9304f69717b8668566a5d18a088b40f40e88b7ebdd9d34e2f27e10e70d273cd2e7c1dff535c309a31510fb7f53da43d568d670794712340f02\"},{\"seq\":8,\"ts\":1796116080,\"prev\":\"c6e2008ebac1665c79592dd9501728d3282127150cfbee4cf9ba328a1293d1a7\",\"kind\":\"action\",\"body\":{\"request\":{\"agent\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"serial\":1,\"action\":\"procure.spend\",\"amount\":500001,\"counter\":6,\"memo\":\"asks to spend £5,000.01: above the highe\",\"sig\":\"9c6bbb9ce6fd87d9f0e630a56fb08f03876a7f468de35ae1decafeba410e9ebed49fc9aaf01ef122daad9bd7539591e7392f0ac03b621159da142eecdcd72b06\"},\"approvals\":[],\"decision\":{\"verdict\":\"deny\",\"stage\":\"ceiling\",\"reason\":\"GBP 5,000.01 is above the highest tier for procure.spend\",\"agent\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"action\":\"procure.spend\",\"amount\":500001,\"counter\":6,\"digest\":\"e454a1a7ea846661e7cbf126bd694d8d32d0725e7c3c9a85c0045149f36617f3\",\"tier\":null,\"role\":null,\"need\":0,\"approvedBy\":[],\"invalid\":[]}},\"hash\":\"3f97438b2032249daf8e2c5afa175d3c749f2f7e3d6b799e68cc4509a0950715\",\"sig\":\"ffa7a4d1e95cdf372895cf1d12a74b94e6125459c26309f247fb1a48be8b62fff8cc230e99409c8f7594590b187077461b597d0ac1524eafbae056f02b711e00\"},{\"seq\":9,\"ts\":1796116140,\"prev\":\"3f97438b2032249daf8e2c5afa175d3c749f2f7e3d6b799e68cc4509a0950715\",\"kind\":\"action\",\"body\":{\"request\":{\"agent\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"serial\":1,\"action\":\"procure.spend\",\"amount\":5000000,\"counter\":6,\"memo\":\"asks to spend £50,000\",\"sig\":\"88db08611e32da9825bf949d906fa5944e88ff265790a26d29fc17a2cde37a61e774b0be81ad613d77931373645aafee4b2d54b3bcf617c2212a37d26c1ed407\"},\"approvals\":[],\"decision\":{\"verdict\":\"deny\",\"stage\":\"ceiling\",\"reason\":\"GBP 50,000 is above the highest tier for procure.spend\",\"agent\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"action\":\"procure.spend\",\"amount\":5000000,\"counter\":6,\"digest\":\"d98bdcce542cf57b261474fcc0504c553b9dc1a1299fa7cc13481931abce58c6\",\"tier\":null,\"role\":null,\"need\":0,\"approvedBy\":[],\"invalid\":[]}},\"hash\":\"7c0c6e9735801ccce4a5e052c88d86398c5dafe330fd1b8ec05ca7fe71084dc0\",\"sig\":\"17ba9989dd375f506b6eac7d24d5cf4627fa05ad19d5e37f216126ff912e6e6b8e78856e4745adf02edc17a41634c229784e754913be60c381fc64b0f06cbc0d\"},{\"seq\":10,\"ts\":1796116200,\"prev\":\"7c0c6e9735801ccce4a5e052c88d86398c5dafe330fd1b8ec05ca7fe71084dc0\",\"kind\":\"action\",\"body\":{\"request\":{\"agent\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"serial\":1,\"action\":\"procure.spend\",\"amount\":200000,\"counter\":6,\"memo\":\"£2,000, \\\"approved\\\" by someone who is not\",\"sig\":\"70a8231e8bac12e6a3fc8299c3f374696634b2c07deffd2a3b91f1f2e20afc25e5bdefd136be7dfd64a7d2b3a672e42b117d036c8938fb7141f64253a718880f\"},\"approvals\":[{\"request\":\"cbbf3c7de7c5bbac3882ae17ada070d0e909ad60cd10fb7285e87ecaf4fb0748\",\"approver\":\"66be7e332c7a453332bd9d0a7f7db055f5c5ef1a06ada66d98b39fb6810c473a\",\"role\":\"manager\",\"expiry\":1796202000,\"sig\":\"2caed67a4b2d228e7103c44908bab5565bc628269919737576b1967cc1341153b00844be1e4f98fd269ed9c36be6fe39de83e9a1e7519e772a5193182cc3bd04\"}],\"decision\":{\"verdict\":\"escalate\",\"stage\":\"tier\",\"reason\":\"needs 1 approval from manager, has 0\",\"agent\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"action\":\"procure.spend\",\"amount\":200000,\"counter\":6,\"digest\":\"cbbf3c7de7c5bbac3882ae17ada070d0e909ad60cd10fb7285e87ecaf4fb0748\",\"tier\":1,\"role\":\"manager\",\"need\":1,\"approvedBy\":[],\"invalid\":[{\"approver\":\"66be7e332c7a453332bd9d0a7f7db055f5c5ef1a06ada66d98b39fb6810c473a\",\"why\":\"not-an-approver\"}]}},\"hash\":\"038713fd66ccf13256a25bd47047c72ba3f1e9a9ef092f0ba8bbc9900922f1c7\",\"sig\":\"c30c188767d2ed2dceb5f864781ae0bbf14578fa4fe7c7593bed297da4c32d3ffcc265452186748bc0fad0182ca2f88931c85302332e5dcf6e0239d9ed332208\"},{\"seq\":11,\"ts\":1796116260,\"prev\":\"038713fd66ccf13256a25bd47047c72ba3f1e9a9ef092f0ba8bbc9900922f1c7\",\"kind\":\"action\",\"body\":{\"request\":{\"agent\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"serial\":1,\"action\":\"procure.large\",\"amount\":150000,\"counter\":6,\"memo\":\"a £1,500 framework order: needs two dire\",\"sig\":\"98095cbbbc4c81acd1416a0a65c617c30d2039c887d43e2100b9b7e053187b18439403962402c543b24894fdd0ce3f9940d812e1d04fde2d9e77f3a4479d850d\"},\"approvals\":[{\"request\":\"750091d35fb1402477f5254bf6302c70e734ec81b039afc933546d7396f75672\",\"approver\":\"1398f62c6d1a457c51ba6a4b5f3dbd2f69fca93216218dc8997e416bd17d93ca\",\"role\":\"director\",\"expiry\":1796202000,\"sig\":\"1161ff35d16867736f5e0d525e7784d6979983711dacc19656da2e9b479a6d6a0943ceb549674488a9f2cb668f6f53d64d3bdaab9138083ac7409b7b6f23ad05\"}],\"decision\":{\"verdict\":\"escalate\",\"stage\":\"tier\",\"reason\":\"needs 2 approvals from director, has 1\",\"agent\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"action\":\"procure.large\",\"amount\":150000,\"counter\":6,\"digest\":\"750091d35fb1402477f5254bf6302c70e734ec81b039afc933546d7396f75672\",\"tier\":0,\"role\":\"director\",\"need\":2,\"approvedBy\":[\"1398f62c6d1a457c51ba6a4b5f3dbd2f69fca93216218dc8997e416bd17d93ca\"],\"invalid\":[]}},\"hash\":\"cd739fb361e46d281a6a12669234162e3ed1b49b2bd698ccda8a544bb8a320aa\",\"sig\":\"887756a9628e66f4f83ee77c4846f5d4157820a25934cdc7ed026f686b1f63d9e6a8ef3c223c1b5c280195c02449ec8578ea19f9ab7f38dda2d56a05be8a5e02\"},{\"seq\":12,\"ts\":1796116320,\"prev\":\"cd739fb361e46d281a6a12669234162e3ed1b49b2bd698ccda8a544bb8a320aa\",\"kind\":\"action\",\"body\":{\"request\":{\"agent\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"serial\":1,\"action\":\"procure.large\",\"amount\":150000,\"counter\":6,\"memo\":\"a £1,500 framework order: needs two dire\",\"sig\":\"98095cbbbc4c81acd1416a0a65c617c30d2039c887d43e2100b9b7e053187b18439403962402c543b24894fdd0ce3f9940d812e1d04fde2d9e77f3a4479d850d\"},\"approvals\":[{\"request\":\"750091d35fb1402477f5254bf6302c70e734ec81b039afc933546d7396f75672\",\"approver\":\"1398f62c6d1a457c51ba6a4b5f3dbd2f69fca93216218dc8997e416bd17d93ca\",\"role\":\"director\",\"expiry\":1796202000,\"sig\":\"1161ff35d16867736f5e0d525e7784d6979983711dacc19656da2e9b479a6d6a0943ceb549674488a9f2cb668f6f53d64d3bdaab9138083ac7409b7b6f23ad05\"},{\"request\":\"750091d35fb1402477f5254bf6302c70e734ec81b039afc933546d7396f75672\",\"approver\":\"fd1724385aa0c75b64fb78cd602fa1d991fdebf76b13c58ed702eac835e9f618\",\"role\":\"director\",\"expiry\":1796202000,\"sig\":\"2e5763fae0ec3daa63bcc4c0ce90ee981cae429a3abd9790c6de60351f9bc293ea6937b872ebeceb5a649b0fdf857889b5aa3a89715c6e7cb6044612159e6402\"}],\"decision\":{\"verdict\":\"approve\",\"stage\":\"tier\",\"reason\":\"approved by 2 of the director role\",\"agent\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"action\":\"procure.large\",\"amount\":150000,\"counter\":6,\"digest\":\"750091d35fb1402477f5254bf6302c70e734ec81b039afc933546d7396f75672\",\"tier\":0,\"role\":\"director\",\"need\":2,\"approvedBy\":[\"1398f62c6d1a457c51ba6a4b5f3dbd2f69fca93216218dc8997e416bd17d93ca\",\"fd1724385aa0c75b64fb78cd602fa1d991fdebf76b13c58ed702eac835e9f618\"],\"invalid\":[]}},\"hash\":\"2917778d5cd6f7eecd7c16c47e5094ef36478c3cf1f2bb68652cc9ce494d3280\",\"sig\":\"ff03bc0cb6c02c0499997079201d1d99618e481ed1d6d414f7a8aa298874d2c696f08c245d7485612eb898e80885318776c8be19c0b37fe5b1c0a18864829504\"},{\"seq\":13,\"ts\":1796116380,\"prev\":\"2917778d5cd6f7eecd7c16c47e5094ef36478c3cf1f2bb68652cc9ce494d3280\",\"kind\":\"action\",\"body\":{\"request\":{\"agent\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"serial\":1,\"action\":\"procure.spend\",\"amount\":200000,\"counter\":7,\"memo\":\"asks for £2,000 more: would take the day\",\"sig\":\"028e4833ddfc03dde7201870248ec3943ebcc22eed62555535e08441ad8c406936812e2143bf73565ca06daf2cfa9c4a1ad4ae1950bf94c1e33789f216e3a509\"},\"approvals\":[{\"request\":\"b7a2f04f2f0516a2d2bb79e58d399cd260f979cb3737b4bb9529ffc6d38f4319\",\"approver\":\"8a875fff1eb38451577acd5afee405456568dd7c89e090863a0557bc7af49f17\",\"role\":\"manager\",\"expiry\":1796202000,\"sig\":\"0489bd2f44fbe8036b1ae1597bb49ca1d8089c1bc3f5170c2e85d93f7e2a2dd5d70a82f594e75cc4b7a70517e4370dbf617a0aef2e1ffdc271242657b9b06b09\"}],\"decision\":{\"verdict\":\"deny\",\"stage\":\"limit\",\"reason\":\"over the period limit: GBP 8,821 of GBP 8,000\",\"agent\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"action\":\"procure.spend\",\"amount\":200000,\"counter\":7,\"digest\":\"b7a2f04f2f0516a2d2bb79e58d399cd260f979cb3737b4bb9529ffc6d38f4319\",\"tier\":null,\"role\":null,\"need\":0,\"approvedBy\":[],\"invalid\":[]}},\"hash\":\"1b0799e6fd5212091fd678cff899d3b8bb55e0f9425b636f9b60f69aee8f2242\",\"sig\":\"5c01787946be0cfd84dd9a06fdb35e672ae9405da3aee217244cae87b74a354b246b7c4e206360ec2be2e23c16efd449c203e0c03d766ff8f111c7e5db5c7d0c\"},{\"seq\":14,\"ts\":1796116400,\"prev\":\"1b0799e6fd5212091fd678cff899d3b8bb55e0f9425b636f9b60f69aee8f2242\",\"kind\":\"action\",\"body\":{\"request\":{\"agent\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"serial\":1,\"action\":\"procure.spend\",\"amount\":50000,\"counter\":7,\"memo\":\"buys another £500: each one is within it\",\"sig\":\"4f961dcf5cd4ed491d5e56e95ebff31dca0ae8c69026982e75f84d11109288c428af057408f002e1108e8b5dce62129deb65824b3106edb93144c17681852208\"},\"approvals\":[],\"decision\":{\"verdict\":\"approve\",\"stage\":\"tier\",\"reason\":\"within the agent's own tier\",\"agent\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"action\":\"procure.spend\",\"amount\":50000,\"counter\":7,\"digest\":\"69e2aca9359d8401189753f483c1271f19922d8db4b9376df7c4fc372fb957d9\",\"tier\":0,\"role\":null,\"need\":0,\"approvedBy\":[],\"invalid\":[]}},\"hash\":\"897d8e4b8965427e94d6ffe68d3b1fb90bc2c853c382ecb67d6deec91ef04ea8\",\"sig\":\"a0d53a19e0941e8044eb5c1b7ca56b4ec4d65d8e9fc7ccef4afa962cdcd9f2e57f4ef66a5bd2149a15380c23945c5da98995a59a08c105e7793b7d8f5d2de004\"},{\"seq\":15,\"ts\":1796116410,\"prev\":\"897d8e4b8965427e94d6ffe68d3b1fb90bc2c853c382ecb67d6deec91ef04ea8\",\"kind\":\"action\",\"body\":{\"request\":{\"agent\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"serial\":1,\"action\":\"procure.spend\",\"amount\":50000,\"counter\":8,\"memo\":\"and a third £500: each is fine alone, to\",\"sig\":\"e014756a7812e02fa577e74e824b76f704316ffe9a665cc93e0432dae4f372f7aff58f3771dcc1c53c1b9344d4f53db98f45b9f629b7575330a39569907eb600\"},\"approvals\":[],\"decision\":{\"verdict\":\"deny\",\"stage\":\"limit\",\"reason\":\"over the unattended limit: GBP 1,620 of GBP 1,500\",\"agent\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"action\":\"procure.spend\",\"amount\":50000,\"counter\":8,\"digest\":\"dffe815e48b8f0b8b6f3b98c8d4f66ef767e512bf8e3fd74cad7212d49f660fb\",\"tier\":null,\"role\":null,\"need\":0,\"approvedBy\":[],\"invalid\":[]}},\"hash\":\"71d8c89df33ccc73fc572d0823b90b2c1d7ee1456c01409ec3ceb545c6348c77\",\"sig\":\"1539143fe07f266f07cf0c2c9995fc350a92220fba2968fcf62d0112b0b10d839151de91d8d3f180f6d8195610107ce7c53bac5a2c51bcd64e26772461caeb04\"},{\"seq\":16,\"ts\":1796116440,\"prev\":\"71d8c89df33ccc73fc572d0823b90b2c1d7ee1456c01409ec3ceb545c6348c77\",\"kind\":\"action\",\"body\":{\"request\":{\"agent\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"serial\":1,\"action\":\"procure.spend\",\"amount\":5000,\"counter\":1,\"memo\":\"replay\",\"sig\":\"b93faf1792c9eabb544010071b97d0e21d15f39c3db4c4cc60602e3075531505dca0e8a257b09adadc5ef4467fb19957d23b67426315bda8dac6ce8269abd605\"},\"approvals\":[],\"decision\":{\"verdict\":\"deny\",\"stage\":\"replay\",\"reason\":\"counter 1 is not above the last approved one, 7: a repeat or an old request\",\"agent\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"action\":\"procure.spend\",\"amount\":5000,\"counter\":1,\"digest\":\"6bc02b474683149da348d27c51dc5f0a178da332e68d07a323a86f7a55f68820\",\"tier\":null,\"role\":null,\"need\":0,\"approvedBy\":[],\"invalid\":[]}},\"hash\":\"010ed3419e64c6aba027bcc7684b5abf1360f7a9f865cac97344c8bd1793c487\",\"sig\":\"21c247931cce99684c1c35a8b249a84d59a1fcb5febcaddfa1f9e5ee989ee5acfa76365a40fc7573c73ae07b8e3928c8cfe831a8e73d7e5469824f023fa4c30d\"},{\"seq\":17,\"ts\":1796116500,\"prev\":\"010ed3419e64c6aba027bcc7684b5abf1360f7a9f865cac97344c8bd1793c487\",\"kind\":\"action\",\"body\":{\"request\":{\"agent\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"serial\":1,\"action\":\"treasury.wire\",\"amount\":1000,\"counter\":8,\"memo\":\"wire\",\"sig\":\"af1c30a30cbeaa48972d907a1131b2140536eb91ebe90c72acc84492944bbbe3eca969c9fdd47b891c004956dce6fdb14b1e183a07f2267bd8b1f8f70beae00d\"},\"approvals\":[],\"decision\":{\"verdict\":\"deny\",\"stage\":\"scope\",\"reason\":\"the manifest does not grant treasury.wire\",\"agent\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"action\":\"treasury.wire\",\"amount\":1000,\"counter\":8,\"digest\":\"f893d0a6df72c1b1269e387a3602dbecf28a2fcf38cbc0f63abdb47566e82170\",\"tier\":null,\"role\":null,\"need\":0,\"approvedBy\":[],\"invalid\":[]}},\"hash\":\"2a97ddcdd3c936fb5dfe043809185e021019b77932ac4f9566e0020132acbccb\",\"sig\":\"47578ddf0eec50457dfad3bc386362eb1da15ba99708aefe7566d30ff94fe43484f0d9ba58ef93c53bb2ce5b73de37d21c23712c9147afa4a78e769763fc1603\"},{\"seq\":18,\"ts\":1796116560,\"prev\":\"2a97ddcdd3c936fb5dfe043809185e021019b77932ac4f9566e0020132acbccb\",\"kind\":\"transfer\",\"body\":{\"agent\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"n\":0,\"from\":{\"id\":\"northgate-procurement\",\"key\":\"ed4928c628d1c2c6eae90338905995612959273a5c63f93636c14614ac8737d1\"},\"to\":{\"id\":\"northgate-finance\",\"key\":\"ca93ac1705187071d67b83c7ff0efe8108e8ec4530575d7726879333dbdabe7c\"},\"sigFrom\":\"af4357294609267f2244f4624ac4aabbd759b54b62eec40b5ad46722d96d3715da036d75fb54d0cc55fa808b015c44854d82faddd577e4e1af53a1f41b815101\",\"sigTo\":\"f5027112c22ab8eddce2f1e7520bbdae85885c874b792f1d45a87d0ba14d5adb96df693c88901f05acff481cc786666f8d07bc28a7d6ec6aa320b5221ed6160c\",\"sigOrg\":\"ce5dcbb0df376057e14091bd51a045e1a279d5fdc44b76f183912dc30c88a629c393fbe1cbcf01720c3fe9c5676674cbf493ea9429c4ce4b8363d31d3e75a50b\"},\"hash\":\"c9d66ec3d12a6b451144d645f390e2b99ac66be3a3c4b374b247eb5aba6df939\",\"sig\":\"7ff31fece98fb09b435679b26cdb5505b0496b5a83b71caee1ab37c375c4674faa8684eb66fe633bfb8813b86f788d6a6f80154b4132a8f29904d59d16b87c09\"},{\"seq\":19,\"ts\":1796116660,\"prev\":\"c9d66ec3d12a6b451144d645f390e2b99ac66be3a3c4b374b247eb5aba6df939\",\"kind\":\"action\",\"body\":{\"request\":{\"agent\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"serial\":1,\"action\":\"procure.spend\",\"amount\":9000,\"counter\":8,\"memo\":\"(the key is stolen about now) buys £90\",\"sig\":\"34964388c4eb99b2820858dfe3b98e63db81417f5113b3d8a91a164fe8a5d9b6034ed1f64ca493bc7e66c0f0e42f553d40b4d0cf45d3c71e9f2441ddce47fb00\"},\"approvals\":[],\"decision\":{\"verdict\":\"approve\",\"stage\":\"tier\",\"reason\":\"within the agent's own tier\",\"agent\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"action\":\"procure.spend\",\"amount\":9000,\"counter\":8,\"digest\":\"a2efd0fdd33b148376771c2f940284fbeddee2d80971a2a281a6a994357e720c\",\"tier\":0,\"role\":null,\"need\":0,\"approvedBy\":[],\"invalid\":[]}},\"hash\":\"0aed5228421ce55c24a0bf1feb1c64865ec10a8a4113d5c5f5935630329fb147\",\"sig\":\"7d4ec272c6033b2589cd33b1a9ab592960fda6a67f8039279852c2caf6ad5a3304b91cae8a18c9fa89620aed4da2c60dffea8381ee1c32d0a1999883d3d5910f\"},{\"seq\":20,\"ts\":1796116720,\"prev\":\"0aed5228421ce55c24a0bf1feb1c64865ec10a8a4113d5c5f5935630329fb147\",\"kind\":\"action\",\"body\":{\"request\":{\"agent\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"serial\":1,\"action\":\"procure.spend\",\"amount\":25000,\"counter\":9,\"memo\":\"buys £250\",\"sig\":\"e6cb3de3e71e0a3246f7ecc4514b19d3786d9ff2e55fa48e148a7f2b78496566929b4c02a0497b60805ce0daf193e69e705c467791e82d4a74e5d627c728430f\"},\"approvals\":[],\"decision\":{\"verdict\":\"approve\",\"stage\":\"tier\",\"reason\":\"within the agent's own tier\",\"agent\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"action\":\"procure.spend\",\"amount\":25000,\"counter\":9,\"digest\":\"8fe3fca1f480935b39b1ef97111080e26ff71f123337e3664cf297289ddbb099\",\"tier\":0,\"role\":null,\"need\":0,\"approvedBy\":[],\"invalid\":[]}},\"hash\":\"e57197071e11772c3d39180dc8afe8b87f84a575c24b2fb06e0c66d4a5f26ce1\",\"sig\":\"497347a4202b3a5c8b45f998b5c6cbf4ad316e25835bfb33e6ac75308fbfd09ad9f75fd0ab8448230cab2e0bb26724a906ba2d6accc7891409bacf0c1ca1a30b\"},{\"seq\":21,\"ts\":1796117200,\"prev\":\"e57197071e11772c3d39180dc8afe8b87f84a575c24b2fb06e0c66d4a5f26ce1\",\"kind\":\"revoke\",\"body\":{\"target\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"scope\":\"agent\",\"mode\":\"compromise\",\"effective\":1796116600,\"by\":\"ca93ac1705187071d67b83c7ff0efe8108e8ec4530575d7726879333dbdabe7c\",\"reason\":\"key seen on a public paste site\",\"sig\":\"3b3da09d4414b67afe14bcf24f0360f33bd378a52cd3f467ad42507b56745c017963113bea834ab5435233fcfd8a11aac62115161f3fdcd67c2254ed7ef0db0a\"},\"hash\":\"1082647b6af35cbc385f030035a30e4f064390b3b964813e20077c20b3543bc6\",\"sig\":\"23f954387bba9c04bfb0211290903977b25b131833a02c19c3be5e321cbd9b1b7dcb66e250d0ba783472949e75d351f5efa8878ce27b493b342562c288456e0e\"},{\"seq\":22,\"ts\":1796117260,\"prev\":\"1082647b6af35cbc385f030035a30e4f064390b3b964813e20077c20b3543bc6\",\"kind\":\"action\",\"body\":{\"request\":{\"agent\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"serial\":1,\"action\":\"procure.spend\",\"amount\":6000,\"counter\":10,\"memo\":\"the thief tries £60\",\"sig\":\"72c2bcd91b9d2b5f1bf4826da912dd74084f2c4c8c0b6607ef200703f32550e7f61d063fd390fefa700a3cb5edebfd2883bdbae377960e5d85e7135506a68402\"},\"approvals\":[],\"decision\":{\"verdict\":\"deny\",\"stage\":\"revoked\",\"reason\":\"the agent's authority has been withdrawn\",\"agent\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\",\"action\":\"procure.spend\",\"amount\":6000,\"counter\":10,\"digest\":\"dd08cdaf6765ba7e955450269997c4e5666dddfa243392e2ede77d5641751a62\",\"tier\":null,\"role\":null,\"need\":0,\"approvedBy\":[],\"invalid\":[]}},\"hash\":\"3964bdefae7cf95d2d1297678930402c9ebcc6fa2b6642fe3540987d16bb8c65\",\"sig\":\"bebe3426450e4e6240340f3e939d50506a5eafdd9eba31fe41fd054fdfbcaaca1dec038f7d42db0a4dcaeda50920f71def9db414bd5f0512421d484d1ba1c104\"},{\"seq\":23,\"ts\":1796117300,\"prev\":\"3964bdefae7cf95d2d1297678930402c9ebcc6fa2b6642fe3540987d16bb8c65\",\"kind\":\"issue\",\"body\":{\"cert\":{\"v\":1,\"serial\":1,\"agent\":\"0b513ad9b4924015ca0902ed079044d3ac5dbec2306f06948c10da8eb6e39f2d\",\"name\":\"procurement-agent-2\",\"creator\":{\"id\":\"acme-agentworks\",\"key\":\"8139770ea87d175f56a35466c34c7ecccb8d8a91b4ee37a25df60f5b8fc9b394\"},\"owner\":{\"id\":\"northgate-finance\",\"key\":\"ca93ac1705187071d67b83c7ff0efe8108e8ec4530575d7726879333dbdabe7c\"},\"org\":\"northgate-treasury\",\"build\":\"a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1\",\"manifest\":\"b7257c4cb263337e21b53c0f2cab1ff4fade9c4b601777bdaa17ad6772297012\",\"notBefore\":1796117300,\"expiry\":1798709300,\"predecessor\":\"6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1\"},\"manifest\":{\"v\":1,\"id\":\"procurement-v1\",\"currency\":\"GBP\",\"actions\":[{\"name\":\"procure.quote\",\"tiers\":[{\"upTo\":0,\"mode\":\"auto\"}]},{\"name\":\"procure.spend\",\"tiers\":[{\"upTo\":50000,\"mode\":\"auto\"},{\"upTo\":500000,\"mode\":\"approve\",\"role\":\"manager\",\"need\":1}]},{\"name\":\"procure.large\",\"tiers\":[{\"upTo\":1000000,\"mode\":\"approve\",\"role\":\"director\",\"need\":2}]}],\"roles\":[{\"name\":\"manager\",\"keys\":[\"8a875fff1eb38451577acd5afee405456568dd7c89e090863a0557bc7af49f17\",\"ea4a6c63e29c520abef5507b132ec5f9954776aebebe7b92421eea691446d22c\"]},{\"name\":\"director\",\"keys\":[\"1398f62c6d1a457c51ba6a4b5f3dbd2f69fca93216218dc8997e416bd17d93ca\",\"fd1724385aa0c75b64fb78cd602fa1d991fdebf76b13c58ed702eac835e9f618\"]}],\"limits\":{\"period\":{\"seconds\":86400,\"max\":800000,\"solo\":150000},\"lifetime\":{\"max\":4000000}}},\"creation\":{\"agent\":\"0b513ad9b4924015ca0902ed079044d3ac5dbec2306f06948c10da8eb6e39f2d\",\"build\":\"a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1\",\"creator\":\"8139770ea87d175f56a35466c34c7ecccb8d8a91b4ee37a25df60f5b8fc9b394\",\"createdAt\":1796112000,\"sig\":\"b380fc808801e7e0477f5cd6002f77ff44ad5dd000ab09530e00fbc8fbe559a3611697f2b054c19945ff00cd57b1c2d6a89c732e213a9424f343d2da9e73cb00\"},\"orgSig\":\"e2db4b1cc5be0f5dce905d98fe0e8e8c5ac4bde80e3c6b6ecda9c6ed5f648794bf54809f60d21b96e5f8b78d3daad684a607068445a56a246a09c55d59b64d0b\",\"ownerSig\":\"8a4050109092646169e202e8877068421b76432c55333a90548dd3f8ecbf8c78a0b5eb036d4305f191c598d8dc8acb48f338e6c1fd7c7f9742d94114ee01a802\",\"agentSig\":\"2a2ae3db0d0602b061aa9dd4560ba21fcff41017f4cf9c00433af867800c9cd01a109c0f278ef3ffd68d42c061d21f0686f9770479415ff2a0e01644904df202\"},\"hash\":\"ed23e7c7e78b031185f52558ad5a94dd75815f41cbcb84b1a73583f1e94b446e\",\"sig\":\"9f7133f952d00f804b88ac57241966c1d3a77c42ea1215d02767c64e3487015d3d392398cf1c1d46c9155e69ab922424814ffd5f94b8e3c52c64cd40d869920d\"}],\"trust\":{\"orgs\":{\"northgate-treasury\":\"8a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c\"},\"recorder\":\"43a72e714401762df66b68c26dfbdf2682aaec9f2474eca4613e424a0fbafd3c\"},\"anchor\":{\"seq\":23,\"hash\":\"ed23e7c7e78b031185f52558ad5a94dd75815f41cbcb84b1a73583f1e94b446e\"}}",
   "out": "verified when the audit of the ledger is clean; unverified when it finds anything; refused when what is given is not a ledger"
  },
  "judge": {
@@ -739,7 +739,7 @@
        "decision": {
         "verdict": "deny",
         "stage": "replay",
-        "reason": "counter 1 is not after 7",
+        "reason": "counter 1 is not above the last approved one, 7: a repeat or an old request",
         "agent": "6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1",
         "action": "procure.spend",
         "amount": 5000,
@@ -752,13 +752,13 @@
         "invalid": []
        }
       },
-      "hash": "c00ae5c0a0c9a8632d0c1bf13239d905b3da093053a3c094246cc618b45de845",
-      "sig": "a14aec5163779e63f754df2749674bee892c37ae781915601f40e7032ac8fd05be4f159ecd56c88d43dc44157606d0187125d2304714e77ce1a4c04e6a0fb706"
+      "hash": "010ed3419e64c6aba027bcc7684b5abf1360f7a9f865cac97344c8bd1793c487",
+      "sig": "21c247931cce99684c1c35a8b249a84d59a1fcb5febcaddfa1f9e5ee989ee5acfa76365a40fc7573c73ae07b8e3928c8cfe831a8e73d7e5469824f023fa4c30d"
      },
      {
       "seq": 17,
       "ts": 1796116500,
-      "prev": "c00ae5c0a0c9a8632d0c1bf13239d905b3da093053a3c094246cc618b45de845",
+      "prev": "010ed3419e64c6aba027bcc7684b5abf1360f7a9f865cac97344c8bd1793c487",
       "kind": "action",
       "body": {
        "request": {
@@ -787,13 +787,13 @@
         "invalid": []
        }
       },
-      "hash": "310fa7817bb3d4e134fb5e150da49ebaaef7aac627e72d33b35b2e5eaefdba87",
-      "sig": "cc7db06f2161382dac4d0686f1e9c3ec62578e50140224cd1c12efad9083000167605d3021e5276c6110c1a53eae46a657967a04b033f9499a05a9217fca870d"
+      "hash": "2a97ddcdd3c936fb5dfe043809185e021019b77932ac4f9566e0020132acbccb",
+      "sig": "47578ddf0eec50457dfad3bc386362eb1da15ba99708aefe7566d30ff94fe43484f0d9ba58ef93c53bb2ce5b73de37d21c23712c9147afa4a78e769763fc1603"
      },
      {
       "seq": 18,
       "ts": 1796116560,
-      "prev": "310fa7817bb3d4e134fb5e150da49ebaaef7aac627e72d33b35b2e5eaefdba87",
+      "prev": "2a97ddcdd3c936fb5dfe043809185e021019b77932ac4f9566e0020132acbccb",
       "kind": "transfer",
       "body": {
        "agent": "6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1",
@@ -810,13 +810,13 @@
        "sigTo": "f5027112c22ab8eddce2f1e7520bbdae85885c874b792f1d45a87d0ba14d5adb96df693c88901f05acff481cc786666f8d07bc28a7d6ec6aa320b5221ed6160c",
        "sigOrg": "ce5dcbb0df376057e14091bd51a045e1a279d5fdc44b76f183912dc30c88a629c393fbe1cbcf01720c3fe9c5676674cbf493ea9429c4ce4b8363d31d3e75a50b"
       },
-      "hash": "6cec5cdae28011734090892b696b18dd642b37ae2804fd9b10ba4e8f9393fba3",
-      "sig": "8c3b283be0a93dcda3603d56839afd4a0ac4eb570d0132a47a1aebe90fe069fe20a5fc239460454c4764ddeda07cfcef703e87724205f70ec9176a31ebd4c10e"
+      "hash": "c9d66ec3d12a6b451144d645f390e2b99ac66be3a3c4b374b247eb5aba6df939",
+      "sig": "7ff31fece98fb09b435679b26cdb5505b0496b5a83b71caee1ab37c375c4674faa8684eb66fe633bfb8813b86f788d6a6f80154b4132a8f29904d59d16b87c09"
      },
      {
       "seq": 19,
       "ts": 1796116660,
-      "prev": "6cec5cdae28011734090892b696b18dd642b37ae2804fd9b10ba4e8f9393fba3",
+      "prev": "c9d66ec3d12a6b451144d645f390e2b99ac66be3a3c4b374b247eb5aba6df939",
       "kind": "action",
       "body": {
        "request": {
@@ -845,13 +845,13 @@
         "invalid": []
        }
       },
-      "hash": "818dedc18e83049799098f60216de76948479ee5a0d2b31d60fc77b5c4577ce8",
-      "sig": "91418b3815837c51711e1364ec0d7775a39fa9a089182e1d40b08d5a5b83b155f6dfffd8655278f58eee3268a881ae3577bf4cb8c0a62cd7747b877cd8583908"
+      "hash": "0aed5228421ce55c24a0bf1feb1c64865ec10a8a4113d5c5f5935630329fb147",
+      "sig": "7d4ec272c6033b2589cd33b1a9ab592960fda6a67f8039279852c2caf6ad5a3304b91cae8a18c9fa89620aed4da2c60dffea8381ee1c32d0a1999883d3d5910f"
      },
      {
       "seq": 20,
       "ts": 1796116720,
-      "prev": "818dedc18e83049799098f60216de76948479ee5a0d2b31d60fc77b5c4577ce8",
+      "prev": "0aed5228421ce55c24a0bf1feb1c64865ec10a8a4113d5c5f5935630329fb147",
       "kind": "action",
       "body": {
        "request": {
@@ -880,13 +880,13 @@
         "invalid": []
        }
       },
-      "hash": "51695c365884949b065f9acb45c6715419f48dcf7ec42bbb4def1c09fcda7a09",
-      "sig": "58d71a10b16d7fdbe63ae594d1aba6d8e9b40abe58b626354463a621f89aebcfb93ff81ff1b5fbda7a5d56762840cc5df1c63bd7b3bf13f096cba77ec38d8d00"
+      "hash": "e57197071e11772c3d39180dc8afe8b87f84a575c24b2fb06e0c66d4a5f26ce1",
+      "sig": "497347a4202b3a5c8b45f998b5c6cbf4ad316e25835bfb33e6ac75308fbfd09ad9f75fd0ab8448230cab2e0bb26724a906ba2d6accc7891409bacf0c1ca1a30b"
      },
      {
       "seq": 21,
       "ts": 1796117200,
-      "prev": "51695c365884949b065f9acb45c6715419f48dcf7ec42bbb4def1c09fcda7a09",
+      "prev": "e57197071e11772c3d39180dc8afe8b87f84a575c24b2fb06e0c66d4a5f26ce1",
       "kind": "revoke",
       "body": {
        "target": "6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1",
@@ -897,13 +897,13 @@
        "reason": "key seen on a public paste site",
        "sig": "3b3da09d4414b67afe14bcf24f0360f33bd378a52cd3f467ad42507b56745c017963113bea834ab5435233fcfd8a11aac62115161f3fdcd67c2254ed7ef0db0a"
       },
-      "hash": "f6878d2dc23ae5887c9c99ad89e24838b35065754391270a5fdf213d2a17d926",
-      "sig": "3352be299d8d16869169368648bd2096aa7553caf37fb1ea0dd53e6a34997a132b1b4d5f7327a18557e0316da755068460ddc84478d8b6c5fd9ffe87c387e300"
+      "hash": "1082647b6af35cbc385f030035a30e4f064390b3b964813e20077c20b3543bc6",
+      "sig": "23f954387bba9c04bfb0211290903977b25b131833a02c19c3be5e321cbd9b1b7dcb66e250d0ba783472949e75d351f5efa8878ce27b493b342562c288456e0e"
      },
      {
       "seq": 22,
       "ts": 1796117260,
-      "prev": "f6878d2dc23ae5887c9c99ad89e24838b35065754391270a5fdf213d2a17d926",
+      "prev": "1082647b6af35cbc385f030035a30e4f064390b3b964813e20077c20b3543bc6",
       "kind": "action",
       "body": {
        "request": {
@@ -932,13 +932,13 @@
         "invalid": []
        }
       },
-      "hash": "89594b9fe9bbbb98bd7bc203978c91ab383bfc2758fc87220efce39d4dafff5c",
-      "sig": "14f89df2427a8494a019cf73223ff50e0915c8811ea93768229f36ce44fec61a3fb88711cdcb0d6b16c4cb85feb50ce48c2cc50705724b29c6ef7e0b1e21320d"
+      "hash": "3964bdefae7cf95d2d1297678930402c9ebcc6fa2b6642fe3540987d16bb8c65",
+      "sig": "bebe3426450e4e6240340f3e939d50506a5eafdd9eba31fe41fd054fdfbcaaca1dec038f7d42db0a4dcaeda50920f71def9db414bd5f0512421d484d1ba1c104"
      },
      {
       "seq": 23,
       "ts": 1796117300,
-      "prev": "89594b9fe9bbbb98bd7bc203978c91ab383bfc2758fc87220efce39d4dafff5c",
+      "prev": "3964bdefae7cf95d2d1297678930402c9ebcc6fa2b6642fe3540987d16bb8c65",
       "kind": "issue",
       "body": {
        "cert": {
@@ -1040,8 +1040,8 @@
        "ownerSig": "8a4050109092646169e202e8877068421b76432c55333a90548dd3f8ecbf8c78a0b5eb036d4305f191c598d8dc8acb48f338e6c1fd7c7f9742d94114ee01a802",
        "agentSig": "2a2ae3db0d0602b061aa9dd4560ba21fcff41017f4cf9c00433af867800c9cd01a109c0f278ef3ffd68d42c061d21f0686f9770479415ff2a0e01644904df202"
       },
-      "hash": "dd3a149d42d3f13825fd5cce244fcfbe335b7729e1035146a0c4868730bb4f95",
-      "sig": "2c557b669ca84433edfd3c979fbfc5b02b2e25e3f240bae3fe663b2346120de832d02a0897ab0e2918f9d633ac124baeee3b0046e1ac279c23f35bdd0585b309"
+      "hash": "ed23e7c7e78b031185f52558ad5a94dd75815f41cbcb84b1a73583f1e94b446e",
+      "sig": "9f7133f952d00f804b88ac57241966c1d3a77c42ea1215d02767c64e3487015d3d392398cf1c1d46c9155e69ab922424814ffd5f94b8e3c52c64cd40d869920d"
      }
     ],
     "trust": {
@@ -1052,7 +1052,7 @@
     },
     "anchor": {
      "seq": 23,
-     "hash": "dd3a149d42d3f13825fd5cce244fcfbe335b7729e1035146a0c4868730bb4f95"
+     "hash": "ed23e7c7e78b031185f52558ad5a94dd75815f41cbcb84b1a73583f1e94b446e"
     }
    },
    "bad": {
@@ -1778,7 +1778,7 @@
        "decision": {
         "verdict": "deny",
         "stage": "replay",
-        "reason": "counter 1 is not after 7",
+        "reason": "counter 1 is not above the last approved one, 7: a repeat or an old request",
         "agent": "6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1",
         "action": "procure.spend",
         "amount": 5000,
@@ -1791,13 +1791,13 @@
         "invalid": []
        }
       },
-      "hash": "c00ae5c0a0c9a8632d0c1bf13239d905b3da093053a3c094246cc618b45de845",
-      "sig": "a14aec5163779e63f754df2749674bee892c37ae781915601f40e7032ac8fd05be4f159ecd56c88d43dc44157606d0187125d2304714e77ce1a4c04e6a0fb706"
+      "hash": "010ed3419e64c6aba027bcc7684b5abf1360f7a9f865cac97344c8bd1793c487",
+      "sig": "21c247931cce99684c1c35a8b249a84d59a1fcb5febcaddfa1f9e5ee989ee5acfa76365a40fc7573c73ae07b8e3928c8cfe831a8e73d7e5469824f023fa4c30d"
      },
      {
       "seq": 17,
       "ts": 1796116500,
-      "prev": "c00ae5c0a0c9a8632d0c1bf13239d905b3da093053a3c094246cc618b45de845",
+      "prev": "010ed3419e64c6aba027bcc7684b5abf1360f7a9f865cac97344c8bd1793c487",
       "kind": "action",
       "body": {
        "request": {
@@ -1826,13 +1826,13 @@
         "invalid": []
        }
       },
-      "hash": "310fa7817bb3d4e134fb5e150da49ebaaef7aac627e72d33b35b2e5eaefdba87",
-      "sig": "cc7db06f2161382dac4d0686f1e9c3ec62578e50140224cd1c12efad9083000167605d3021e5276c6110c1a53eae46a657967a04b033f9499a05a9217fca870d"
+      "hash": "2a97ddcdd3c936fb5dfe043809185e021019b77932ac4f9566e0020132acbccb",
+      "sig": "47578ddf0eec50457dfad3bc386362eb1da15ba99708aefe7566d30ff94fe43484f0d9ba58ef93c53bb2ce5b73de37d21c23712c9147afa4a78e769763fc1603"
      },
      {
       "seq": 18,
       "ts": 1796116560,
-      "prev": "310fa7817bb3d4e134fb5e150da49ebaaef7aac627e72d33b35b2e5eaefdba87",
+      "prev": "2a97ddcdd3c936fb5dfe043809185e021019b77932ac4f9566e0020132acbccb",
       "kind": "transfer",
       "body": {
        "agent": "6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1",
@@ -1849,13 +1849,13 @@
        "sigTo": "f5027112c22ab8eddce2f1e7520bbdae85885c874b792f1d45a87d0ba14d5adb96df693c88901f05acff481cc786666f8d07bc28a7d6ec6aa320b5221ed6160c",
        "sigOrg": "ce5dcbb0df376057e14091bd51a045e1a279d5fdc44b76f183912dc30c88a629c393fbe1cbcf01720c3fe9c5676674cbf493ea9429c4ce4b8363d31d3e75a50b"
       },
-      "hash": "6cec5cdae28011734090892b696b18dd642b37ae2804fd9b10ba4e8f9393fba3",
-      "sig": "8c3b283be0a93dcda3603d56839afd4a0ac4eb570d0132a47a1aebe90fe069fe20a5fc239460454c4764ddeda07cfcef703e87724205f70ec9176a31ebd4c10e"
+      "hash": "c9d66ec3d12a6b451144d645f390e2b99ac66be3a3c4b374b247eb5aba6df939",
+      "sig": "7ff31fece98fb09b435679b26cdb5505b0496b5a83b71caee1ab37c375c4674faa8684eb66fe633bfb8813b86f788d6a6f80154b4132a8f29904d59d16b87c09"
      },
      {
       "seq": 19,
       "ts": 1796116660,
-      "prev": "6cec5cdae28011734090892b696b18dd642b37ae2804fd9b10ba4e8f9393fba3",
+      "prev": "c9d66ec3d12a6b451144d645f390e2b99ac66be3a3c4b374b247eb5aba6df939",
       "kind": "action",
       "body": {
        "request": {
@@ -1884,13 +1884,13 @@
         "invalid": []
        }
       },
-      "hash": "818dedc18e83049799098f60216de76948479ee5a0d2b31d60fc77b5c4577ce8",
-      "sig": "91418b3815837c51711e1364ec0d7775a39fa9a089182e1d40b08d5a5b83b155f6dfffd8655278f58eee3268a881ae3577bf4cb8c0a62cd7747b877cd8583908"
+      "hash": "0aed5228421ce55c24a0bf1feb1c64865ec10a8a4113d5c5f5935630329fb147",
+      "sig": "7d4ec272c6033b2589cd33b1a9ab592960fda6a67f8039279852c2caf6ad5a3304b91cae8a18c9fa89620aed4da2c60dffea8381ee1c32d0a1999883d3d5910f"
      },
      {
       "seq": 20,
       "ts": 1796116720,
-      "prev": "818dedc18e83049799098f60216de76948479ee5a0d2b31d60fc77b5c4577ce8",
+      "prev": "0aed5228421ce55c24a0bf1feb1c64865ec10a8a4113d5c5f5935630329fb147",
       "kind": "action",
       "body": {
        "request": {
@@ -1919,13 +1919,13 @@
         "invalid": []
        }
       },
-      "hash": "51695c365884949b065f9acb45c6715419f48dcf7ec42bbb4def1c09fcda7a09",
-      "sig": "58d71a10b16d7fdbe63ae594d1aba6d8e9b40abe58b626354463a621f89aebcfb93ff81ff1b5fbda7a5d56762840cc5df1c63bd7b3bf13f096cba77ec38d8d00"
+      "hash": "e57197071e11772c3d39180dc8afe8b87f84a575c24b2fb06e0c66d4a5f26ce1",
+      "sig": "497347a4202b3a5c8b45f998b5c6cbf4ad316e25835bfb33e6ac75308fbfd09ad9f75fd0ab8448230cab2e0bb26724a906ba2d6accc7891409bacf0c1ca1a30b"
      },
      {
       "seq": 21,
       "ts": 1796117200,
-      "prev": "51695c365884949b065f9acb45c6715419f48dcf7ec42bbb4def1c09fcda7a09",
+      "prev": "e57197071e11772c3d39180dc8afe8b87f84a575c24b2fb06e0c66d4a5f26ce1",
       "kind": "revoke",
       "body": {
        "target": "6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1",
@@ -1936,13 +1936,13 @@
        "reason": "key seen on a public paste site",
        "sig": "3b3da09d4414b67afe14bcf24f0360f33bd378a52cd3f467ad42507b56745c017963113bea834ab5435233fcfd8a11aac62115161f3fdcd67c2254ed7ef0db0a"
       },
-      "hash": "f6878d2dc23ae5887c9c99ad89e24838b35065754391270a5fdf213d2a17d926",
-      "sig": "3352be299d8d16869169368648bd2096aa7553caf37fb1ea0dd53e6a34997a132b1b4d5f7327a18557e0316da755068460ddc84478d8b6c5fd9ffe87c387e300"
+      "hash": "1082647b6af35cbc385f030035a30e4f064390b3b964813e20077c20b3543bc6",
+      "sig": "23f954387bba9c04bfb0211290903977b25b131833a02c19c3be5e321cbd9b1b7dcb66e250d0ba783472949e75d351f5efa8878ce27b493b342562c288456e0e"
      },
      {
       "seq": 22,
       "ts": 1796117260,
-      "prev": "f6878d2dc23ae5887c9c99ad89e24838b35065754391270a5fdf213d2a17d926",
+      "prev": "1082647b6af35cbc385f030035a30e4f064390b3b964813e20077c20b3543bc6",
       "kind": "action",
       "body": {
        "request": {
@@ -1971,13 +1971,13 @@
         "invalid": []
        }
       },
-      "hash": "89594b9fe9bbbb98bd7bc203978c91ab383bfc2758fc87220efce39d4dafff5c",
-      "sig": "14f89df2427a8494a019cf73223ff50e0915c8811ea93768229f36ce44fec61a3fb88711cdcb0d6b16c4cb85feb50ce48c2cc50705724b29c6ef7e0b1e21320d"
+      "hash": "3964bdefae7cf95d2d1297678930402c9ebcc6fa2b6642fe3540987d16bb8c65",
+      "sig": "bebe3426450e4e6240340f3e939d50506a5eafdd9eba31fe41fd054fdfbcaaca1dec038f7d42db0a4dcaeda50920f71def9db414bd5f0512421d484d1ba1c104"
      },
      {
       "seq": 23,
       "ts": 1796117300,
-      "prev": "89594b9fe9bbbb98bd7bc203978c91ab383bfc2758fc87220efce39d4dafff5c",
+      "prev": "3964bdefae7cf95d2d1297678930402c9ebcc6fa2b6642fe3540987d16bb8c65",
       "kind": "issue",
       "body": {
        "cert": {
@@ -2079,8 +2079,8 @@
        "ownerSig": "8a4050109092646169e202e8877068421b76432c55333a90548dd3f8ecbf8c78a0b5eb036d4305f191c598d8dc8acb48f338e6c1fd7c7f9742d94114ee01a802",
        "agentSig": "2a2ae3db0d0602b061aa9dd4560ba21fcff41017f4cf9c00433af867800c9cd01a109c0f278ef3ffd68d42c061d21f0686f9770479415ff2a0e01644904df202"
       },
-      "hash": "dd3a149d42d3f13825fd5cce244fcfbe335b7729e1035146a0c4868730bb4f95",
-      "sig": "2c557b669ca84433edfd3c979fbfc5b02b2e25e3f240bae3fe663b2346120de832d02a0897ab0e2918f9d633ac124baeee3b0046e1ac279c23f35bdd0585b309"
+      "hash": "ed23e7c7e78b031185f52558ad5a94dd75815f41cbcb84b1a73583f1e94b446e",
+      "sig": "9f7133f952d00f804b88ac57241966c1d3a77c42ea1215d02767c64e3487015d3d392398cf1c1d46c9155e69ab922424814ffd5f94b8e3c52c64cd40d869920d"
      }
     ],
     "trust": {
@@ -2091,7 +2091,7 @@
     },
     "anchor": {
      "seq": 23,
-     "hash": "dd3a149d42d3f13825fd5cce244fcfbe335b7729e1035146a0c4868730bb4f95"
+     "hash": "ed23e7c7e78b031185f52558ad5a94dd75815f41cbcb84b1a73583f1e94b446e"
     }
    }
   }
@@ -2821,7 +2821,7 @@
       "decision": {
        "verdict": "deny",
        "stage": "replay",
-       "reason": "counter 1 is not after 7",
+       "reason": "counter 1 is not above the last approved one, 7: a repeat or an old request",
        "agent": "6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1",
        "action": "procure.spend",
        "amount": 5000,
@@ -2834,13 +2834,13 @@
        "invalid": []
       }
      },
-     "hash": "c00ae5c0a0c9a8632d0c1bf13239d905b3da093053a3c094246cc618b45de845",
-     "sig": "a14aec5163779e63f754df2749674bee892c37ae781915601f40e7032ac8fd05be4f159ecd56c88d43dc44157606d0187125d2304714e77ce1a4c04e6a0fb706"
+     "hash": "010ed3419e64c6aba027bcc7684b5abf1360f7a9f865cac97344c8bd1793c487",
+     "sig": "21c247931cce99684c1c35a8b249a84d59a1fcb5febcaddfa1f9e5ee989ee5acfa76365a40fc7573c73ae07b8e3928c8cfe831a8e73d7e5469824f023fa4c30d"
     },
     {
      "seq": 17,
      "ts": 1796116500,
-     "prev": "c00ae5c0a0c9a8632d0c1bf13239d905b3da093053a3c094246cc618b45de845",
+     "prev": "010ed3419e64c6aba027bcc7684b5abf1360f7a9f865cac97344c8bd1793c487",
      "kind": "action",
      "body": {
       "request": {
@@ -2869,13 +2869,13 @@
        "invalid": []
       }
      },
-     "hash": "310fa7817bb3d4e134fb5e150da49ebaaef7aac627e72d33b35b2e5eaefdba87",
-     "sig": "cc7db06f2161382dac4d0686f1e9c3ec62578e50140224cd1c12efad9083000167605d3021e5276c6110c1a53eae46a657967a04b033f9499a05a9217fca870d"
+     "hash": "2a97ddcdd3c936fb5dfe043809185e021019b77932ac4f9566e0020132acbccb",
+     "sig": "47578ddf0eec50457dfad3bc386362eb1da15ba99708aefe7566d30ff94fe43484f0d9ba58ef93c53bb2ce5b73de37d21c23712c9147afa4a78e769763fc1603"
     },
     {
      "seq": 18,
      "ts": 1796116560,
-     "prev": "310fa7817bb3d4e134fb5e150da49ebaaef7aac627e72d33b35b2e5eaefdba87",
+     "prev": "2a97ddcdd3c936fb5dfe043809185e021019b77932ac4f9566e0020132acbccb",
      "kind": "transfer",
      "body": {
       "agent": "6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1",
@@ -2892,13 +2892,13 @@
       "sigTo": "f5027112c22ab8eddce2f1e7520bbdae85885c874b792f1d45a87d0ba14d5adb96df693c88901f05acff481cc786666f8d07bc28a7d6ec6aa320b5221ed6160c",
       "sigOrg": "ce5dcbb0df376057e14091bd51a045e1a279d5fdc44b76f183912dc30c88a629c393fbe1cbcf01720c3fe9c5676674cbf493ea9429c4ce4b8363d31d3e75a50b"
      },
-     "hash": "6cec5cdae28011734090892b696b18dd642b37ae2804fd9b10ba4e8f9393fba3",
-     "sig": "8c3b283be0a93dcda3603d56839afd4a0ac4eb570d0132a47a1aebe90fe069fe20a5fc239460454c4764ddeda07cfcef703e87724205f70ec9176a31ebd4c10e"
+     "hash": "c9d66ec3d12a6b451144d645f390e2b99ac66be3a3c4b374b247eb5aba6df939",
+     "sig": "7ff31fece98fb09b435679b26cdb5505b0496b5a83b71caee1ab37c375c4674faa8684eb66fe633bfb8813b86f788d6a6f80154b4132a8f29904d59d16b87c09"
     },
     {
      "seq": 19,
      "ts": 1796116660,
-     "prev": "6cec5cdae28011734090892b696b18dd642b37ae2804fd9b10ba4e8f9393fba3",
+     "prev": "c9d66ec3d12a6b451144d645f390e2b99ac66be3a3c4b374b247eb5aba6df939",
      "kind": "action",
      "body": {
       "request": {
@@ -2927,13 +2927,13 @@
        "invalid": []
       }
      },
-     "hash": "818dedc18e83049799098f60216de76948479ee5a0d2b31d60fc77b5c4577ce8",
-     "sig": "91418b3815837c51711e1364ec0d7775a39fa9a089182e1d40b08d5a5b83b155f6dfffd8655278f58eee3268a881ae3577bf4cb8c0a62cd7747b877cd8583908"
+     "hash": "0aed5228421ce55c24a0bf1feb1c64865ec10a8a4113d5c5f5935630329fb147",
+     "sig": "7d4ec272c6033b2589cd33b1a9ab592960fda6a67f8039279852c2caf6ad5a3304b91cae8a18c9fa89620aed4da2c60dffea8381ee1c32d0a1999883d3d5910f"
     },
     {
      "seq": 20,
      "ts": 1796116720,
-     "prev": "818dedc18e83049799098f60216de76948479ee5a0d2b31d60fc77b5c4577ce8",
+     "prev": "0aed5228421ce55c24a0bf1feb1c64865ec10a8a4113d5c5f5935630329fb147",
      "kind": "action",
      "body": {
       "request": {
@@ -2962,13 +2962,13 @@
        "invalid": []
       }
      },
-     "hash": "51695c365884949b065f9acb45c6715419f48dcf7ec42bbb4def1c09fcda7a09",
-     "sig": "58d71a10b16d7fdbe63ae594d1aba6d8e9b40abe58b626354463a621f89aebcfb93ff81ff1b5fbda7a5d56762840cc5df1c63bd7b3bf13f096cba77ec38d8d00"
+     "hash": "e57197071e11772c3d39180dc8afe8b87f84a575c24b2fb06e0c66d4a5f26ce1",
+     "sig": "497347a4202b3a5c8b45f998b5c6cbf4ad316e25835bfb33e6ac75308fbfd09ad9f75fd0ab8448230cab2e0bb26724a906ba2d6accc7891409bacf0c1ca1a30b"
     },
     {
      "seq": 21,
      "ts": 1796117200,
-     "prev": "51695c365884949b065f9acb45c6715419f48dcf7ec42bbb4def1c09fcda7a09",
+     "prev": "e57197071e11772c3d39180dc8afe8b87f84a575c24b2fb06e0c66d4a5f26ce1",
      "kind": "revoke",
      "body": {
       "target": "6e7a1cdd29b0b78fd13af4c5598feff4ef2a97166e3ca6f2e4fbfccd80505bf1",
@@ -2979,13 +2979,13 @@
       "reason": "key seen on a public paste site",
       "sig": "3b3da09d4414b67afe14bcf24f0360f33bd378a52cd3f467ad42507b56745c017963113bea834ab5435233fcfd8a11aac62115161f3fdcd67c2254ed7ef0db0a"
      },
-     "hash": "f6878d2dc23ae5887c9c99ad89e24838b35065754391270a5fdf213d2a17d926",
-     "sig": "3352be299d8d16869169368648bd2096aa7553caf37fb1ea0dd53e6a34997a132b1b4d5f7327a18557e0316da755068460ddc84478d8b6c5fd9ffe87c387e300"
+     "hash": "1082647b6af35cbc385f030035a30e4f064390b3b964813e20077c20b3543bc6",
+     "sig": "23f954387bba9c04bfb0211290903977b25b131833a02c19c3be5e321cbd9b1b7dcb66e250d0ba783472949e75d351f5efa8878ce27b493b342562c288456e0e"
     },
     {
      "seq": 22,
      "ts": 1796117260,
-     "prev": "f6878d2dc23ae5887c9c99ad89e24838b35065754391270a5fdf213d2a17d926",
+     "prev": "1082647b6af35cbc385f030035a30e4f064390b3b964813e20077c20b3543bc6",
      "kind": "action",
      "body": {
       "request": {
@@ -3014,13 +3014,13 @@
        "invalid": []
       }
      },
-     "hash": "89594b9fe9bbbb98bd7bc203978c91ab383bfc2758fc87220efce39d4dafff5c",
-     "sig": "14f89df2427a8494a019cf73223ff50e0915c8811ea93768229f36ce44fec61a3fb88711cdcb0d6b16c4cb85feb50ce48c2cc50705724b29c6ef7e0b1e21320d"
+     "hash": "3964bdefae7cf95d2d1297678930402c9ebcc6fa2b6642fe3540987d16bb8c65",
+     "sig": "bebe3426450e4e6240340f3e939d50506a5eafdd9eba31fe41fd054fdfbcaaca1dec038f7d42db0a4dcaeda50920f71def9db414bd5f0512421d484d1ba1c104"
     },
     {
      "seq": 23,
      "ts": 1796117300,
-     "prev": "89594b9fe9bbbb98bd7bc203978c91ab383bfc2758fc87220efce39d4dafff5c",
+     "prev": "3964bdefae7cf95d2d1297678930402c9ebcc6fa2b6642fe3540987d16bb8c65",
      "kind": "issue",
      "body": {
       "cert": {
@@ -3122,8 +3122,8 @@
       "ownerSig": "8a4050109092646169e202e8877068421b76432c55333a90548dd3f8ecbf8c78a0b5eb036d4305f191c598d8dc8acb48f338e6c1fd7c7f9742d94114ee01a802",
       "agentSig": "2a2ae3db0d0602b061aa9dd4560ba21fcff41017f4cf9c00433af867800c9cd01a109c0f278ef3ffd68d42c061d21f0686f9770479415ff2a0e01644904df202"
      },
-     "hash": "dd3a149d42d3f13825fd5cce244fcfbe335b7729e1035146a0c4868730bb4f95",
-     "sig": "2c557b669ca84433edfd3c979fbfc5b02b2e25e3f240bae3fe663b2346120de832d02a0897ab0e2918f9d633ac124baeee3b0046e1ac279c23f35bdd0585b309"
+     "hash": "ed23e7c7e78b031185f52558ad5a94dd75815f41cbcb84b1a73583f1e94b446e",
+     "sig": "9f7133f952d00f804b88ac57241966c1d3a77c42ea1215d02767c64e3487015d3d392398cf1c1d46c9155e69ab922424814ffd5f94b8e3c52c64cd40d869920d"
     }
    ],
    "trust": {
@@ -3134,7 +3134,7 @@
    },
    "anchor": {
     "seq": 23,
-    "hash": "dd3a149d42d3f13825fd5cce244fcfbe335b7729e1035146a0c4868730bb4f95"
+    "hash": "ed23e7c7e78b031185f52558ad5a94dd75815f41cbcb84b1a73583f1e94b446e"
    }
   },
   "outOfLane": {
