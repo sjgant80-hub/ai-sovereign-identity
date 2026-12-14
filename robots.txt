@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://sjgant80-hub.github.io/perimeter-post/sitemap.xml
+Sitemap: https://sjgant80-hub.github.io/ai-sovereign-identity/sitemap.xml

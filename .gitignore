@@ -1,6 +1,8 @@
 secrets/
-data/
+data/*.tmp
 *.witnessbak
 *.lock
 node_modules/
+.witness/
 *.log
+local/

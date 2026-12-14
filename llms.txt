@@ -1,13 +1,24 @@
-# Perimeter Post
+# AI Sovereign Identity
 
-> The authorization checkpoint in front of kar-hub. An operator issues a capability (a holder key, a set of actions, a budget, an expiry, an id), signed by the operator. An agent presents a request (an action, a cost, a counter) signed by the holder, carrying the capability. The post admits it only if: operator-signed, holder-signed, action in scope, not expired, not revoked, in budget, counter not replayed — in that order, fail-closed. Chosen by Kar's own local 14B as the next organ.
+> A signed identity for every AI agent and authority that is enforced, not assumed. Four parties (the authorising org, the creator, the owner, the agent) sign an agent's cert; a manifest of tiers (alone up to X, with N signed approvals from a role up to Y, never above), an unattended limit, a period limit and a lifetime limit is hashed into it. Every request is decided by twelve pure stages (approve, ask a human, refuse) and every decision is chained into a recorder-signed ledger that anyone can re-audit by re-running the decisions. Revocation and compromise reports are dated. Standards used: Ed25519, SHA-256, W3C did:key.
 
-Live: https://sjgant80-hub.github.io/perimeter-post/
+Live: https://sjgant80-hub.github.io/ai-sovereign-identity/
+Repository: https://github.com/sjgant80-hub/ai-sovereign-identity
+Licence: MIT (holder Simon Gant). Supplied by AI Native Solutions.
 
-## Proof (re-runnable)
-- attack-kit/redteam.mjs --check: 15 simulated intrusions (forged grant, rogue operator, tampered grant, stolen cap, over-scope, expired, revoked, over budget, replay) — byte-identical receipt.
-- witness-all.mjs: mutation + fuzz gate over token + post — CLEAN, 68/68, zero baselined.
-- test/*.test.mjs: unit + hostile-input (never-throw) suites.
+## Answers
+- Who made this agent? creator key + signed build attestation (whois.madeBy)
+- Who owns it? the current owner key, after signed transfers (whois.ownedBy, ownershipChain)
+- Who authorised it? the org that signed its cert (whois.authorisedBy)
+- What may it do? the manifest: actions, tiers, limits (whois.permitted, limits)
+- Is its identity compromised? a dated compromise report and the actions approved since (whois.compromised, suspectActions)
+- Has its authority been revoked? whois.revoked
 
-## Composes with
-break-it (the packet gate — authenticity) and immune-exchange (refusals become antibodies). Identity = capability + budget. Credits: GEP ladder Gary W. Floyd (Lumiea Systems Research Division, ThunderStruck Service LLC, 2025); Konomi / Thomas Frumkin. MIT.
+## Files
+- src/wire.mjs, manifest.mjs, authority.mjs, ledger.mjs, audit.mjs: the pure kernel
+- data/run.json: the recorded run (made-up world, public demo keys)
+- CLAIMS.md: what is claimed and what is not
+- data/gates.json: the mutation-gate record
+
+## Honest limits
+A cut-back of the ledger is invisible without an anchor held outside the file. A stolen key has a head start before it is reported. Ed25519 is not post-quantum. No independent review. A reference kernel and demonstration, not a deployed network.

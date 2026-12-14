@@ -1,0 +1,77 @@
+{
+ "witness": "v0.7",
+ "total": 415,
+ "killed": 415,
+ "clean": true,
+ "files": {
+  "src/token.mjs": {
+   "total": 54,
+   "killed": 54,
+   "ignored": 0,
+   "clean": true
+  },
+  "src/post.mjs": {
+   "total": 14,
+   "killed": 14,
+   "ignored": 0,
+   "clean": true
+  },
+  "src/did.mjs": {
+   "total": 19,
+   "killed": 19,
+   "ignored": 0,
+   "clean": true
+  },
+  "src/wire.mjs": {
+   "total": 77,
+   "killed": 77,
+   "ignored": 0,
+   "clean": true
+  },
+  "src/manifest.mjs": {
+   "total": 74,
+   "killed": 74,
+   "ignored": 0,
+   "clean": true
+  },
+  "src/authority.mjs": {
+   "total": 42,
+   "killed": 42,
+   "ignored": 0,
+   "clean": true
+  },
+  "src/ledger.mjs": {
+   "total": 82,
+   "killed": 82,
+   "ignored": 0,
+   "clean": true
+  },
+  "src/audit.mjs": {
+   "total": 33,
+   "killed": 33,
+   "ignored": 0,
+   "clean": true
+  },
+  "src/exposure.mjs": {
+   "total": 5,
+   "killed": 5,
+   "ignored": 0,
+   "clean": true
+  },
+  "genome/cell.mjs": {
+   "total": 15,
+   "killed": 15,
+   "ignored": 0,
+   "clean": true
+  }
+ },
+ "nothingToMutate": {
+  "src/hash.mjs": "three one-line re-exports (SHA-256 of text, canonical text); it holds no operator a mutation could flip. Tested against node:crypto and NIST vectors in test/hash.test.mjs.",
+  "genome/io.mjs, judge.mjs, lane.mjs, health.mjs, tombstone.mjs": "the estate genome's hook template, byte for byte; gated in estate-genome",
+  "vendor/house/**": "the house kit and its ship gate, byte for byte; gated in house-standard",
+  "vendor/light/sha256.mjs": "the pure SHA-256 of LIGHT (pinned by SHA-256 in vendor/light/SOURCE.json, held by test/vendor.test.mjs), byte for byte; gated in konomi-tongue. Its dictionary is not vendored.",
+  "src/keys.mjs": "node:crypto glue (key files, Ed25519 from a seed); exercised by every test that signs, never by the browser, not a decision.",
+  "page/render.mjs": "presentation: it turns the recorded run into HTML text. Checked by test/page.test.mjs (index.html is exactly its build) and the house ship gate, not by mutation.",
+  "scripts/**": "glue that signs with node:crypto and writes files; its decisions are made by the gated kernels in src/, and the recorded run is re-made by node scripts/run.mjs --check in CI"
+ }
+}

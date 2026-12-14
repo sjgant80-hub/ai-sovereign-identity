@@ -1,13 +1,13 @@
-PERIMETER POST — credits and provenance
+AI SOVEREIGN IDENTITY — credits and provenance
 
-keys.mjs (Ed25519 + the pinned key table) is vendored from sjgant80-hub/break-it, where it is
-exercised under a witness-CLEAN gate. token.mjs (the capability/request wire) and post.mjs (the
-checkpoint) are original to this build.
+Grown in place on sjgant80-hub/perimeter-post (git history kept). From it, unchanged in purpose and still mutation-gated:
+src/token.mjs (the signed capability and the one canonical text), src/post.mjs (the single-capability checkpoint whose stage
+order the new authority extends) and src/keys.mjs (Ed25519 via node:crypto, vendored there from sjgant80-hub/break-it).
 
-The capability model — identity is a capability plus a budget, issued by an operator, spent by a
-holder — follows the estate's trust-rail lineage. The GEP ladder used across that lineage is the work
-of Gary W. Floyd — Lumiea Systems Research Division, ThunderStruck Service LLC, "GEP-Based Security:
-Behavioral Entropy Signatures for Cybersecurity and DevOps" (2025). The Konomi codec lineage is the
-work of Thomas Frumkin (Konomi); this build ships no codec, the credit is recorded as provenance.
+New in this repository: src/did.mjs, wire.mjs, manifest.mjs, authority.mjs, ledger.mjs, audit.mjs, exposure.mjs, the recorded run,
+the red-team, the page.
 
-This organ was chosen by Kar's own local model (qwen2.5:14b) from its nightly dream graph. MIT licensed.
+vendor/light/sha256.mjs is LIGHT's pure SHA-256 (Konomi frame), byte for byte, pinned by hash. vendor/house/* is the house kit.
+Powered by the Konomi architecture, created by Thomas Frumkin, used with his permission.
+Standards read and named on the page: W3C DID Core, W3C Verifiable Credentials 2.0, the W3C CCG did:key method, RFC 8032 (Ed25519),
+FIPS 180-4 (SHA-256). Test vectors for base58 and did:key are the published ones.

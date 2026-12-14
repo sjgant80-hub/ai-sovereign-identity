@@ -1,0 +1,22 @@
+[
+ {
+  "path": ".github/workflows/gate.yml",
+  "primitive": "git-sha1",
+  "why": "GitHub can pin an Action only by its commit id: git's hash, hardened against collisions, the strongest pin GitHub offers. The pin is one exact commit of the gate, never a moving tag. Move to a content-hash pin when GitHub supports one."
+ },
+ {
+  "path": "index.html",
+  "primitive": "ed25519",
+  "why": "Ed25519 is the signature of the W3C did:key method and of the standards this build interoperates with, chosen for that interoperability and its review history; it falls to a large quantum computer. The page signs and checks with the browser's WebCrypto Ed25519 for the demonstration. The page and CLAIMS.md say so; migration to ML-DSA or SLH-DSA is a named next step, not claimed done."
+ },
+ {
+  "path": "page/app.js",
+  "primitive": "ed25519",
+  "why": "Ed25519 is the signature of the W3C did:key method and of the standards this build interoperates with, chosen for that interoperability and its review history; it falls to a large quantum computer. The page script signs and checks with the browser's WebCrypto Ed25519 for the demonstration. The page and CLAIMS.md say so; migration to ML-DSA or SLH-DSA is a named next step, not claimed done."
+ },
+ {
+  "path": "src/keys.mjs",
+  "primitive": "ed25519",
+  "why": "Ed25519 is the signature of the W3C did:key method and of the standards this build interoperates with, chosen for that interoperability and its review history; it falls to a large quantum computer. Node-side key and signature glue for tests and the recorded run, using demo keys derived from public seed bytes. The page and CLAIMS.md say so; migration to ML-DSA or SLH-DSA is a named next step, not claimed done."
+ }
+]

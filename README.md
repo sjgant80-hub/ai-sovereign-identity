@@ -1,50 +1,58 @@
-# PERIMETER POST
+# AI SOVEREIGN IDENTITY
 
-### ▶ Live: **https://sjgant80-hub.github.io/perimeter-post/**
+### ▶ Live: **https://sjgant80-hub.github.io/ai-sovereign-identity/**
 
-The **authorization checkpoint** for kar-hub. A packet gate asks *"is this message well-formed and
-authentic?"* — this asks **"is this agent authorised and in budget for *this* action, right now?"**
+A signed identity for every autonomous AI agent, and **authority that is enforced, not assumed**. Who made it, who owns it,
+which organisation authorised it, what it may do alone, what needs a human, what is refused, whether its key is compromised,
+whether its authority was revoked, and a history anyone can re-audit by re-running every decision.
 
-An **operator** issues a **capability**: a holder key may do these *actions*, up to this *budget*, until
-this *expiry*, under an *id* (so it can be revoked). An **agent** presents a **request** — an action, a
-cost, a fresh counter — signed by the holder, carrying the capability. The post admits it **only if**, in
-order, fail-closed:
+> An agent may spend £500 alone, £5,000 with a manager's signature, and nothing above. This checks that, records it, and lets an
+> outsider reproduce it.
 
-```
-operator-signed → holder-signed → in scope → not expired → not revoked → in budget → not a replay → ADMIT
-```
+The page explains itself, traces a real run, lets you ask as the agent and attack the history in your own browser (real Ed25519
+signatures from WebCrypto), and carries the full case for a bank, a government body, an enterprise or an agent marketplace.
 
-Both the capability and the request are signed over a domain-separated, canonical serialisation of their
-exact fields, so neither can be tampered after signing (bump the budget, widen the actions, swap the
-holder) without breaking the signature.
+## What is in it
 
-> Chosen by **Kar's own local 14B** as the next organ, from its nightly dream graph — the recurring
-> *"perimeter around kar-hub, operator-controlled access."*
+| | |
+|---|---|
+| **Identity** | An Ed25519 key is the agent's name (a W3C `did:key`). Four parties sign its cert: the authorising org, the creator, the owner, the agent. |
+| **Manifest** | Actions, amount tiers (`auto` or `approve` by a role, `need` signatures), roles with approver keys, a period limit, an *unattended* limit, a lifetime limit. Hashed into the cert, so it cannot widen. |
+| **Authority** | Twelve stages: shape, unknown, signature, superseded, revoked, not-yet/expired, scope, replay, ceiling, limit, tier. Output: approve, ask a human, or refuse. A pure function of the ledger, the request and the clock. |
+| **Ledger** | Hash-chained, recorder-signed: issue, transfer, revoke, action. Every decision is recorded, refusals included. |
+| **Audit** | Re-runs the whole ledger from nothing, re-deciding every request. A recorder that re-signs everything is still caught if it changes a decision. |
+| **Five questions** | `whois`: who made it, who owns it, what may it do, is it compromised, has it been revoked. |
 
 ## Run it
 
 ```bash
-node run.mjs    # the operator issues a capability; an agent reads/writes within it; every intrusion is refused
+node scripts/run.mjs            # the recorded run: issue, ask, escalate, refuse, transfer, steal, revoke, audit, attack
+node scripts/run.mjs --check    # re-make it and compare with data/run.json byte for byte
+node attack-kit/redteam-ledger.mjs --check   # 33 attempts to break it, each stopped where named
+node --test test/*.test.mjs     # unit, hostile-input and page tests
+node scripts/gates.mjs --witness <witness v0.7>/witness.mjs --check   # the mutation gate, file by file
 ```
 
-## Proof it holds (all re-runnable; CI runs them)
+## Proof it holds
 
-- **`node attack-kit/redteam.mjs --check`** — 15 simulated intrusions, byte-identical receipt: a forged
-  grant, a rogue operator, a grant tampered after signing (budget bumped / actions widened), a stolen
-  capability, an over-scope action, an expired one, a revoked one, over budget, a replay — all refused at
-  the right stage; a valid agent gets in within its grant.
-- **`node witness-all.mjs`** — mutation + fuzz gate over `token` and `post`: **CLEAN, 68/68 killed, zero
-  baselined.** (The fuzz caught two real total-ness gaps — a BigInt and a throwing getter — before the gate
-  ran; both fixed, then a green baseline makes the score mean something.)
-- **`node --test test/*.test.mjs`** — unit + hostile-input (never-throw) suites.
+- **Mutation gate:** every file of the kernel, witness v0.7, every mutant killed, none baselined, the count committed in
+  [`data/gates.json`](data/gates.json) and re-checked in CI.
+- **Never throws:** `test/garbage.test.mjs` hands hostile values to every function that takes outside input.
+- **Reproducible:** the recorded run is deterministic; CI makes it again and compares it.
+- **Honest limits** are in [`CLAIMS.md`](CLAIMS.md), and in red on the page: a cut-back is invisible without an outside anchor; a
+  stolen key gets a head start; Ed25519 is not post-quantum; no independent review.
 
-## Composes with the rest of the rail
+## Where it fits
 
-- **[break-it](https://github.com/sjgant80-hub/break-it)** — the packet gate (authenticity). Perimeter Post
-  is the authorization layer above it: break-it proves *the message is real*, the post decides *this agent
-  may do this*.
-- **[immune-exchange](https://github.com/sjgant80-hub/immune-exchange)** — a refusal here is an antigen too;
-  a forged or stolen-capability attempt can feed the bus.
+Not a replacement for W3C DIDs/VCs, the IETF agent-auth drafts, NIST's NCCoE agent-identity work, AP2 mandates, SPIFFE or cloud
+IAM: it uses `did:key`, Ed25519 and SHA-256 so it composes with them. What it adds is enforced tiered spending, human co-signature,
+revocation and compromise dating, and a history an outsider can re-run. The page has the table, sourced and dated.
 
-Identity is a capability plus a budget, issued by an operator, spent by a holder. MIT licensed; see
-[`NOTICE`](NOTICE) for credits. Keys live in `secrets/` (git-ignored, never served).
+## Built on
+
+Grown on **[perimeter-post](https://github.com/sjgant80-hub/perimeter-post)**, the estate's authorization checkpoint (operator-signed
+capabilities, domain-separated signatures, one canonical text, the stage order, the fail-closed discipline and its mutation gate).
+Its code and git history are this repository's: `src/token.mjs`, `src/post.mjs`, `src/keys.mjs` are still here, still gated.
+
+MIT licence (holder Simon Gant). Supplied by [AI Native Solutions](https://www.ai-nativesolutions.com).
+Powered by the Konomi architecture, created by Thomas Frumkin.

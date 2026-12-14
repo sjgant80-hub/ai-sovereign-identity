@@ -1,0 +1,10 @@
+{
+ "repo": "sjgant80-hub/konomi-tongue",
+ "path": "light/",
+ "commit": "0af3b4a3017d5b4fc72b9ba2add352f71fdd7036",
+ "readAt": "d5f961486b470c0c02e96c7cd7efe49eedac71ed",
+ "note": "LIGHT = the estate's one codec, created in the Konomi frame (Thomas Frumkin). Only its pure SHA-256 is vendored here, read-only and byte for byte, pinned below by SHA-256. The codec, the store shim and the dictionary are NOT vendored: this repository keeps its stores as plain JSON.",
+ "files": {
+  "sha256.mjs": "cf60afffd36df071b277da214ed61a7b3f4923e443bfadb06656bb7da4756bc1"
+ }
+}

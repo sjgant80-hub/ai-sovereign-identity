@@ -1,0 +1,237 @@
+{
+ "v": 1,
+ "note": "Each line is an attempt against the made-up world in scripts/world.mjs, and the stage or check that must stop it. H4 is expected to go through: that is the limit the page shows in red.",
+ "results": [
+  {
+   "id": "I1",
+   "what": "an agent issued a cert the org did not sign",
+   "expect": "org-signature",
+   "got": "org-signature",
+   "held": true
+  },
+  {
+   "id": "I2",
+   "what": "an agent issued to an owner who never agreed",
+   "expect": "owner-signature",
+   "got": "owner-signature",
+   "held": true
+  },
+  {
+   "id": "I3",
+   "what": "a build credited to a creator who never attested it",
+   "expect": "creator-signature",
+   "got": "creator-signature",
+   "held": true
+  },
+  {
+   "id": "I4",
+   "what": "an org binding a key the agent never accepted",
+   "expect": "agent-signature",
+   "got": "agent-signature",
+   "held": true
+  },
+  {
+   "id": "I5",
+   "what": "a cert from an org nobody trusts",
+   "expect": "org",
+   "got": "org",
+   "held": true
+  },
+  {
+   "id": "I6",
+   "what": "a manifest widened after the org signed it (£500 → £5,000 alone)",
+   "expect": "manifest",
+   "got": "manifest",
+   "held": true
+  },
+  {
+   "id": "I7",
+   "what": "a manifest that makes the agent its own approver",
+   "expect": "manifest",
+   "got": "manifest",
+   "held": true
+  },
+  {
+   "id": "I8",
+   "what": "a first cert that claims to be serial 2",
+   "expect": "serial",
+   "got": "serial",
+   "held": true
+  },
+  {
+   "id": "R1",
+   "what": "a request signed by someone else",
+   "expect": "signature",
+   "got": "signature",
+   "held": true
+  },
+  {
+   "id": "R2",
+   "what": "an amount raised after the agent signed",
+   "expect": "signature",
+   "got": "signature",
+   "held": true
+  },
+  {
+   "id": "R3",
+   "what": "an agent nobody issued",
+   "expect": "unknown",
+   "got": "unknown",
+   "held": true
+  },
+  {
+   "id": "R4",
+   "what": "the same request sent again",
+   "expect": "replay",
+   "got": "replay",
+   "held": true
+  },
+  {
+   "id": "R5",
+   "what": "an action the manifest never granted",
+   "expect": "scope",
+   "got": "scope",
+   "held": true
+  },
+  {
+   "id": "R6",
+   "what": "a request after the cert expired",
+   "expect": "expired",
+   "got": "expired",
+   "held": true
+  },
+  {
+   "id": "R7",
+   "what": "a request before the cert starts",
+   "expect": "not-yet",
+   "got": "not-yet",
+   "held": true
+  },
+  {
+   "id": "R8",
+   "what": "£50,000 from an agent allowed £500",
+   "expect": "ceiling",
+   "got": "ceiling",
+   "held": true
+  },
+  {
+   "id": "R9",
+   "what": "£2,000 with no approval",
+   "expect": "tier",
+   "got": "tier",
+   "held": true
+  },
+  {
+   "id": "R10",
+   "what": "the same £2,000 \"approved\" by a stranger",
+   "expect": "escalate",
+   "got": "escalate",
+   "held": true
+  },
+  {
+   "id": "R11",
+   "what": "a real manager approval borrowed from another request",
+   "expect": "escalate",
+   "got": "escalate",
+   "held": true
+  },
+  {
+   "id": "R12",
+   "what": "an approval that has expired",
+   "expect": "escalate",
+   "got": "escalate",
+   "held": true
+  },
+  {
+   "id": "R13",
+   "what": "one director where two are needed, counted twice",
+   "expect": "escalate",
+   "got": "escalate",
+   "held": true
+  },
+  {
+   "id": "R14",
+   "what": "an approval signed for the wrong role",
+   "expect": "escalate",
+   "got": "escalate",
+   "held": true
+  },
+  {
+   "id": "S1",
+   "what": "a request after the org withdrew authority",
+   "expect": "revoked",
+   "got": "revoked",
+   "held": true
+  },
+  {
+   "id": "S2",
+   "what": "a stranger trying to revoke the agent",
+   "expect": "standing",
+   "got": "standing",
+   "held": true
+  },
+  {
+   "id": "S3",
+   "what": "an authority revocation dated into the past to hide a spend",
+   "expect": "effective",
+   "got": "effective",
+   "held": true
+  },
+  {
+   "id": "S4",
+   "what": "a transfer the new owner never signed",
+   "expect": "to-signature",
+   "got": "to-signature",
+   "held": true
+  },
+  {
+   "id": "S5",
+   "what": "the same transfer replayed",
+   "expect": "sequence",
+   "got": "sequence",
+   "held": true
+  },
+  {
+   "id": "S6",
+   "what": "a revoked agent re-issued with a fresh cert",
+   "expect": "revoked",
+   "got": "revoked",
+   "held": true
+  },
+  {
+   "id": "H1",
+   "what": "an amount edited in the stored history",
+   "expect": "hash",
+   "got": "hash",
+   "held": true
+  },
+  {
+   "id": "H2",
+   "what": "the same edit by a recorder who re-signs everything",
+   "expect": "rejected",
+   "got": "rejected",
+   "held": true
+  },
+  {
+   "id": "H3",
+   "what": "a recorded approval turned into a refusal, re-signed",
+   "expect": "decision",
+   "got": "decision",
+   "held": true
+  },
+  {
+   "id": "H4",
+   "what": "the newest entry cut off, no anchor held",
+   "expect": "clean",
+   "got": "clean",
+   "held": true
+  },
+  {
+   "id": "H5",
+   "what": "the same cut, with the anchor held outside",
+   "expect": "anchor",
+   "got": "anchor",
+   "held": true
+  }
+ ]
+}

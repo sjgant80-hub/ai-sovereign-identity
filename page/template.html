@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Sovereign Identity</title>
+<meta name="description" content="A signed identity for every AI agent, and authority that is enforced, not assumed: who made it, who owns it, what it may do alone, what needs a human, what is refused, and a history anyone can re-audit. Every number on this page is re-derived in your browser.">
+<meta name="theme-color" content="#02070c">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+/*HOUSE_CSS*/
+table.m{width:100%;border-collapse:collapse;font-size:.85rem;margin:.8rem 0}
+table.m th,table.m td{border-bottom:1px solid #1b2a3a;padding:.35rem .5rem;text-align:left;vertical-align:top}
+table.m th{font-family:'JetBrains Mono',monospace;font-weight:500;color:#aebecb;font-size:.78rem}
+table.m td.n{font-family:'JetBrains Mono',monospace;white-space:nowrap}
+.cut{overflow-x:auto}
+.good{color:#49e8c8}.badc{color:#ff6b6b}.gold{color:#ffcf6a}
+.mono{font-family:'JetBrains Mono',monospace;font-size:.85rem}
+.ctl{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.7rem 0}
+.ctl select,.ctl input[type=number],.ctl input[type=text]{background:#060e18;color:#e9f2f6;border:1px solid #1b2a3a;border-radius:6px;padding:.45rem .6rem;font:inherit;max-width:100%}
+.ctl label{font-size:.9rem;color:#aebecb}
+.ck{display:flex;flex-wrap:wrap;gap:.9rem;margin:.6rem 0}
+.ck label{display:flex;gap:.35rem;align-items:center;font-size:.9rem}
+.steps{margin:.6rem 0 0;padding-left:1.2rem;color:#aebecb;line-height:1.55}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem;margin:.8rem 0}
+.cols>div{background:#060e18;border:1px solid #1b2a3a;border-radius:10px;padding:.8rem 1rem}
+.cols h4{margin:.1rem 0 .4rem;font-family:'Fraunces',serif;font-weight:500}
+details.deep{border:1px solid #1b2a3a;border-radius:10px;margin:.7rem 0;background:#060e18}
+details.deep>summary{cursor:pointer;padding:.8rem 1rem;font-family:'Fraunces',serif;font-size:1.05rem}
+details.deep>.in{padding:0 1rem 1rem}
+details.deep p,details.deep li{color:#aebecb;line-height:1.55;margin:.5rem 0}
+details.deep h3{font-family:'Fraunces',serif;font-weight:500;margin:1.2rem 0 .2rem}
+.fig{margin:1rem 0;background:#060e18;border:1px solid #1b2a3a;border-radius:10px;padding:.6rem}
+.fig svg{width:100%;height:auto;display:block}
+.fig figcaption{font-size:.85rem;color:#aebecb;padding:.4rem .4rem 0}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#02070c;padding:.5rem;z-index:9}
+</style>
+</head>
+<body>
+<a class="skip" href="#result">Skip to the result</a>
+<header class="hero" id="top">
+  <canvas id="crystal" role="img" aria-label="A crystal of 32 faces. Each lit face is one thing this build proved: a ledger entry re-derived identically, an attack caught, or the audit. Cyan passed, red failed and is kept."></canvas>
+  <div class="hero-shade"></div>
+  <div class="wrap">
+    <p class="eyebrow">AI Native Solutions · AI Sovereign Identity</p>
+    <h1>An agent may spend <em>£500.</em> Not £50,000.</h1>
+    <p class="sub">A signed identity for every AI agent, and authority that is enforced rather than assumed: what it may do alone, what needs a human, what is refused, who can take it away, and a history anyone can re-audit.</p>
+    <div class="cta"><a class="btn primary" href="#result">See the run →</a><a class="btn ghost" href="#glass">Try to break it</a></div>
+  </div>
+  <p class="facet" id="facet" aria-live="polite"><!--B:facet-->Point at a face of the crystal.<!--/B:facet--></p>
+</header>
+
+<section class="pad" id="result">
+  <div class="wrap">
+    <p class="kline reveal">The result</p>
+    <h2 class="claim reveal">One agent, one real run, <b>every decision re-derived.</b></h2>
+    <p class="sub2 reveal">A made-up procurement agent was issued an identity, asked to spend from nothing to £50,000, changed hands, had its key stolen and was revoked. Then the history was attacked.</p>
+    <div class="stats" id="receipts"><!--B:receipts-->x<!--/B:receipts--></div>
+  </div>
+</section>
+
+<section class="pad alt" id="what">
+  <div class="wrap">
+    <p class="kline reveal">What it is · start here</p>
+    <h2 class="claim reveal">Not a login. <b>A limit that holds.</b></h2>
+    <p class="sub2 reveal">Most agent security asks: is this really the agent? This also answers: what may it do, how much, for how long, who must agree, and who can stop it.</p>
+    <ol class="steps reveal">
+      <li>Open <a href="#glass">the glass below</a> and ask for £500. It goes through. Ask for £501: it stops and asks a human.</li>
+      <li>Tick a manager's signature and ask again. Tick a stranger's instead, and see why it does not count.</li>
+      <li>Ask for £50,000. Then revoke the agent and ask for £1.</li>
+      <li>Press Audit, then attack the history and audit again. Read <a href="#how">the real run</a> behind it.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="pad" id="how">
+  <div class="wrap">
+    <p class="kline reveal">How it works · traced from the real run</p>
+    <h2 class="claim reveal">Four signatures make an agent. <b>Twelve stages decide.</b></h2>
+    <p class="sub2 reveal">The agent signs each request with its own key. The checkpoint stops at the first failing stage. Every decision, refusals included, is chained into the ledger.</p>
+    <figure class="fig reveal"><svg viewBox="0 0 640 250" role="img" aria-label="The org, the creator, the owner and the agent each sign its identity; the agent then signs requests; the checkpoint decides; the recorder chains the decision into the ledger; an auditor re-runs it all">
+      <g font-family="JetBrains Mono,monospace" font-size="12" fill="#e9f2f6">
+        <rect x="10" y="10" width="120" height="34" rx="6" fill="#081320" stroke="#49e8c8"/><text x="70" y="32" text-anchor="middle">org signs cert</text>
+        <rect x="10" y="54" width="120" height="34" rx="6" fill="#081320" stroke="#49e8c8"/><text x="70" y="76" text-anchor="middle">creator signs build</text>
+        <rect x="10" y="98" width="120" height="34" rx="6" fill="#081320" stroke="#49e8c8"/><text x="70" y="120" text-anchor="middle">owner signs</text>
+        <rect x="10" y="142" width="120" height="34" rx="6" fill="#081320" stroke="#49e8c8"/><text x="70" y="164" text-anchor="middle">agent accepts</text>
+        <path d="M130 27h40M130 71h40M130 115h40M130 159h40" stroke="#49e8c8"/><path d="M170 27v132" stroke="#49e8c8"/><path d="M170 93h30" stroke="#49e8c8"/>
+        <rect x="200" y="70" width="110" height="46" rx="8" fill="#0a1826" stroke="#ffcf6a"/><text x="255" y="90" text-anchor="middle">IDENTITY</text><text x="255" y="106" text-anchor="middle" fill="#aebecb">did:key + cert</text>
+        <rect x="200" y="150" width="110" height="34" rx="6" fill="#081320" stroke="#49e8c8"/><text x="255" y="172" text-anchor="middle">agent request</text>
+        <path d="M255 150v-34" stroke="#aebecb"/>
+        <path d="M310 93h40" stroke="#49e8c8"/><path d="M310 167h40" stroke="#49e8c8"/>
+        <rect x="350" y="60" width="140" height="130" rx="8" fill="#0a1826" stroke="#49e8c8"/><text x="420" y="82" text-anchor="middle">CHECKPOINT</text>
+        <text x="420" y="104" text-anchor="middle" fill="#49e8c8">approve</text><text x="420" y="124" text-anchor="middle" fill="#ffcf6a">ask a human</text><text x="420" y="144" text-anchor="middle" fill="#ff6b6b">refuse</text><text x="420" y="172" text-anchor="middle" fill="#aebecb">12 stages</text>
+        <path d="M490 125h30" stroke="#49e8c8"/>
+        <rect x="520" y="60" width="110" height="130" rx="8" fill="#081320" stroke="#49e8c8"/><text x="575" y="84" text-anchor="middle">LEDGER</text><text x="575" y="108" text-anchor="middle" fill="#aebecb">hash chain</text><text x="575" y="126" text-anchor="middle" fill="#aebecb">recorder sig</text><text x="575" y="144" text-anchor="middle" fill="#aebecb">every verdict</text>
+        <rect x="350" y="206" width="280" height="34" rx="6" fill="#081320" stroke="#ffcf6a"/><text x="490" y="228" text-anchor="middle">AUDITOR re-runs every decision</text><path d="M575 190v16" stroke="#ffcf6a"/>
+      </g></svg>
+      <figcaption>The shape of it. Left: four parties sign who the agent is. Middle: what it asks, and the decision. Right: the record that an outsider can re-run.</figcaption></figure>
+    <figure class="fig reveal" id="amountFig"><!--B:amountSvg-->x<!--/B:amountSvg--><figcaption>Every spend the real agent asked for, on a money line, coloured by what happened. The bands are its manifest: alone up to £500, with a manager up to £5,000, never above.</figcaption></figure>
+    <figure class="fig reveal" id="ladderFig"><!--B:ladderSvg-->x<!--/B:ladderSvg--><figcaption>Where the real run's requests ended, stage by stage. Green went through, gold asked a human, red was refused. Most refusals are not about the money.</figcaption></figure>
+    <details class="deep"><summary>The whole run, entry by entry</summary><div class="in"><div class="cut" id="traceTable"><!--B:traceTable-->x<!--/B:traceTable--></div></div></details>
+    <details class="deep"><summary>The attacks on the history, and what caught each</summary><div class="in"><p>Each attack was paired with the check that should catch it before it ran. The last pair is the honest one: a cut-back is invisible unless the head hash is held somewhere outside the file.</p><div class="cut" id="attackTable"><!--B:attackTable-->x<!--/B:attackTable--></div></div></details>
+    <details class="deep"><summary>The twelve stages, in order</summary><div class="in"><ol class="steps">
+      <li><b>shape</b>: the request and approvals are well formed.</li><li><b>unknown</b>: the agent has an identity on the ledger.</li><li><b>signature</b>: the agent's own key signed this request. Only from here is anything recorded.</li>
+      <li><b>superseded</b>: it relies on the current cert, so a tightened cert cannot be dodged with an old one.</li><li><b>revoked</b>: nothing has withdrawn its authority.</li><li><b>not-yet / expired</b>: now is inside its validity window.</li>
+      <li><b>scope</b>: the action is in the manifest.</li><li><b>replay</b>: the counter is past its last approved one.</li><li><b>ceiling</b>: the amount is within the top tier.</li>
+      <li><b>limit</b>: the period, unattended and lifetime limits hold.</li><li><b>tier</b>: alone, or the signed approvals the tier needs.</li></ol></div></details>
+  </div>
+</section>
+
+<section class="pad proof" id="glass">
+  <div class="wrap">
+    <h2 class="hl reveal"><span class="a">Don't trust us.</span><br><span class="b">Break it yourself.</span></h2>
+    <p class="sub2 reveal">This runs in your browser on the same gated code, with real Ed25519 signatures. Nothing is sent anywhere. The keys are public demo keys.</p>
+
+    <div class="glass reveal" style="text-align:left"><h3>0 · Verify the recorded run here</h3>
+      <p class="mono" id="vrFacts"><!--B:vrFacts-->x<!--/B:vrFacts--></p>
+      <div class="ctl"><button id="vrRun" class="btn primary" type="button">Verify every signature and re-run every decision</button></div>
+      <p class="out" id="vrOut" aria-live="polite">Press the button.</p></div>
+
+    <div class="glass reveal" style="text-align:left"><h3>1 · Ask as the agent</h3>
+      <p class="mono" id="pgState">Starting a ledger here.</p>
+      <div class="ctl"><label>Action <select id="pgAction" aria-label="Action"><option value="procure.spend">procure.spend</option><option value="procure.large">procure.large (two directors)</option><option value="procure.quote">procure.quote (no money)</option><option value="treasury.wire">treasury.wire (not granted)</option></select></label>
+      <label>Amount in pounds <input id="pgAmount" type="number" min="0" step="0.01" value="500"></label></div>
+      <div class="ctl"><button class="btn ghost" id="pgQ120" type="button">£120</button><button class="btn ghost" id="pgQ500" type="button">£500</button><button class="btn ghost" id="pgQ501" type="button">£501</button><button class="btn ghost" id="pgQ4200" type="button">£4,200</button><button class="btn ghost" id="pgQ50000" type="button">£50,000</button></div>
+      <p class="mono">Who signs for this request:</p>
+      <div class="ck"><label><input type="checkbox" id="pgM1"> Manager 1</label><label><input type="checkbox" id="pgM2"> Manager 2</label><label><input type="checkbox" id="pgD1"> Director 1</label><label><input type="checkbox" id="pgD2"> Director 2</label><label><input type="checkbox" id="pgX"> A stranger, as “manager”</label></div>
+      <div class="ctl"><button id="pgAsk" class="btn primary" type="button">Ask</button></div>
+      <div class="cut" id="pgOut" aria-live="polite">Press Ask.</div></div>
+
+    <div class="glass reveal" style="text-align:left"><h3>2 · Change the agent's standing</h3>
+      <div class="ctl"><button id="pgRevoke" class="btn ghost" type="button">Treasury withdraws its authority</button><button id="pgCompromise" class="btn ghost" type="button">Owner reports the key stolen, from 10 minutes ago</button><button id="pgTransfer" class="btn ghost" type="button">Hand it to Finance</button><button id="pgReset" class="btn ghost" type="button">Start a fresh ledger</button></div>
+      <p class="out" id="pgStanding" aria-live="polite">Nothing changed yet.</p></div>
+
+    <div class="glass reveal" style="text-align:left"><h3>3 · Audit it, then attack it</h3>
+      <div class="ctl"><button id="pgAudit" class="btn primary" type="button">Audit the ledger</button>
+      <select id="pgTamper" aria-label="Attack"><option value="amount">change an amount in one entry</option><option value="rehash">change it and recompute that entry's hash</option><option value="reseal">rogue recorder: change it and re-sign everything</option><option value="flip">rogue recorder: turn a refusal into an approval</option><option value="cut">cut the last entries off</option></select>
+      <label><input type="checkbox" id="pgAnchor" checked> I hold the head hash outside the file</label>
+      <button id="pgAttack" class="btn ghost" type="button">Attack, then audit</button></div>
+      <div class="cut" id="pgAuditOut" aria-live="polite">Press Audit.</div></div>
+
+    <div class="glass reveal" style="text-align:left"><h3>4 · Ask the five questions</h3>
+      <div class="ctl"><button id="pgWho" class="btn primary" type="button">About the agent in your ledger</button><button id="pgWhoRun" class="btn ghost" type="button">About the recorded run's agent</button></div>
+      <div id="whoOut" aria-live="polite"><!--B:whoOut-->x<!--/B:whoOut--></div></div>
+
+    <details class="honest reveal"><summary>What this does, and does not, claim</summary><div class="in">
+      <p><b>It is made up.</b> Every party, name and amount is invented, and every key is derived from a public seed byte so anyone can re-make the run. No real customer, account or money is involved.</p>
+      <p><b>A stolen key still gets one head start.</b> Revocation stops what comes next; it cannot undo what was approved before anyone knew. The ledger names those actions so they can be reviewed. That is red on this page because it is real.</p>
+      <p><b>A cut-back is invisible without an anchor.</b> If someone deletes the newest entries and nothing outside the file remembers the head hash, the shorter ledger still audits clean. Hold the head somewhere else.</p>
+      <p><b>The recorder is trusted for one thing.</b> It stamps the time and orders the entries. It cannot forge a request or an approval, and it cannot decide wrongly without the auditor finding it. It can lie about the clock; a deployment anchors time outside.</p>
+      <p><b>Ed25519 is not post-quantum.</b> It is the standard, widely reviewed choice and this build uses it as is. A deployment plans a move to a post-quantum signature; the messages are small and the scheme is named in one place.</p>
+      <p><b>Not independently reviewed.</b> The code is gated and its crypto is the platform's, but no outside team has audited it, and it is not certified to any scheme.</p>
+      <p><b>It enforces what it is shown.</b> A system that can call a payment API directly, around the checkpoint, is not governed by it. The checkpoint has to be the way in.</p></div></details>
+  </div>
+</section>
+
+<section class="pad" id="blueprint">
+  <div class="wrap">
+    <p class="kline reveal">The blueprint · organ by organ</p>
+    <h2 class="claim reveal">Grown on an existing organ. <b>Every new one gated.</b></h2>
+    <p class="sub2 reveal">It starts from perimeter-post, the estate's authorization checkpoint, with its code and history kept here. Tiers, approvals, ownership, revocation and the ledger are added.</p>
+    <div class="stack reveal" id="organStack"><!--B:organStack-->x<!--/B:organStack--></div>
+    <details class="deep"><summary>Mutation gate, file by file</summary><div class="in"><div class="cut" id="gateTable"><!--B:gateTable-->x<!--/B:gateTable--></div></div></details>
+    <details class="deep"><summary>Where the data lives</summary><div class="in"><p>Everything is plain JSON and plain text you own: the ledger is an array of entries; each entry is the body, its hash and the recorder's signature. <a href="data/run.json">data/run.json</a> is the recorded run, <a href="CLAIMS.md">CLAIMS.md</a> says what is claimed and what is not, and <a href="llms.txt">llms.txt</a> gives the machine-readable summary.</p></div></details>
+  </div>
+</section>
+
+<section class="pad alt" id="buyers">
+  <div class="wrap">
+    <p class="kline reveal">For banks, governments, enterprises and agent marketplaces</p>
+    <h2 class="claim reveal">The case, <b>for the people who sign.</b></h2>
+    <p class="sub2 reveal">What it gives each role, where it sits among existing standards, how to roll it out, and what it does not do. No prices here.</p>
+
+    <details class="deep"><summary>What it gives each role</summary><div class="in"><div class="cols">
+      <div><h4>Board and chief executive</h4><p>A hard answer to “what can our agents do with our money and our name, and who can stop them?” Limits are enforced by the checkpoint and recorded, not promised in a policy document.</p></div>
+      <div><h4>Chief financial officer</h4><p>Per-action tiers, a daily limit and a separate unattended limit. The most a stolen agent can spend with no human is a number you set and can compute, not a guess.</p></div>
+      <div><h4>Chief risk and compliance</h4><p>Every decision, refusal included, is chained, signed and re-runnable by an auditor who does not trust you. Approvals are signatures on one exact request, so “who agreed” has an answer.</p></div>
+      <div><h4>CTO and CISO</h4><p>A key per agent, a certificate signed by the authorising org, revocation and compromise reporting with a dated damage list. Pure code, no network, no dependencies beyond SHA-256 and the platform's Ed25519.</p></div>
+      <div><h4>Operations and procurement</h4><p>Who made the agent, who owns it and who authorised it are on the record. Ownership moves only when old owner, new owner and the org all sign.</p></div>
+      <div><h4>Legal and data protection</h4><p>The ledger holds identities, amounts and the short memo the agent writes, so keep personal data out of memos. Erasure of a chained record needs a design decision; see the limits.</p></div>
+      <div><h4>Government digital service</h4><p>Delegated authority with an expiry, a named authorising body, and a history an inspector can verify offline. It is evidence for your assurance, not a certificate.</p></div>
+      <div><h4>Agent marketplace operator</h4><p>List an agent with its provenance and a manifest buyers can read. A buyer's checkpoint can refuse anything outside it. Resale is a signed transfer, not a screenshot.</p></div>
+    </div></div></details>
+
+    <details class="deep"><summary>What a stolen agent can cost, in your numbers</summary><div class="in">
+      <p>You give four figures. The answer is the most an agent can spend with no human, across the time before someone notices, from the unattended limit in its manifest. It is a ceiling the checkpoint enforces, not a forecast. The calculation is the gated file <a href="src/exposure.mjs">src/exposure.mjs</a>.</p>
+      <div class="ctl"><label>Agents <input id="expAgents" type="number" min="0" step="1" value="40"></label><label>Unattended limit per day, £ <input id="expSolo" type="number" min="0" step="1" value="1500"></label><label>Hours until someone notices <input id="expHours" type="number" min="0" step="1" value="30"></label><label>Lifetime cap per agent, £ <input id="expLife" type="number" min="0" step="1" value="40000"></label></div>
+      <div class="ctl"><button id="expRun" class="btn primary" type="button">Work it out</button></div>
+      <p class="out" id="expOut" aria-live="polite">The four figures above are examples, not data about you. Change them, then press the button.</p>
+      <p class="mono">Without an unattended limit the bound is whatever the credential can reach, which is the figure this page cannot give you. Revocation shortens the time; it does not change the ceiling.</p></div></details>
+
+    <details class="deep"><summary>Where it sits among existing standards (read 13 December 2026)</summary><div class="in">
+      <p>This is not a replacement for any of these. They answer neighbouring questions; none of the ones read here enforces tiered spending and records the decision in one auditable history. “Not stated on the page read” is not “cannot”.</p>
+      <div class="cut"><table class="m"><thead><tr><th>Standard or effort</th><th>What it gives</th><th>How this differs or fits</th></tr></thead><tbody>
+      <tr><td><a href="https://www.w3.org/TR/did-core/">W3C DIDs</a> and <a href="https://www.w3.org/TR/vc-data-model-2.0/">Verifiable Credentials 2.0</a></td><td>A portable identifier and a signed claim format. DID Core is a W3C Recommendation (2022); VC 2.0 is a Recommendation (2025).</td><td>The agent's name here is a did:key, so it can be resolved by anything that speaks DIDs. Credentials say who vouches; they do not by themselves decide whether £5,000 goes through.</td></tr>
+      <tr><td><a href="https://datatracker.ietf.org/doc/draft-klrc-aiagent-auth/02/">IETF agent-auth drafts</a> (OAuth, WIMSE)</td><td>Individual Internet-Drafts on delegated, attenuated access for agents; several overlap and none was found adopted as a standard.</td><td>They carry authority to a resource server. This adds money tiers, human co-signature and a re-runnable history. It could sit behind or beside them.</td></tr>
+      <tr><td><a href="https://www.nccoe.nist.gov/projects/software-and-ai-agent-identity-and-authorization">NIST NCCoE agent identity and authorization</a></td><td>A concept paper (5 Feb 2026) proposing to apply existing identity standards to agents, leading to a practice guide.</td><td>This is one concrete mechanism, not guidance. It follows the paper's premise: reuse standards (did:key, Ed25519, SHA-256), do not invent a stack.</td></tr>
+      <tr><td><a href="https://github.com/google-agentic-commerce/ap2">AP2 mandates</a> and similar payment-network schemes</td><td>Signed mandates that record a user's authorisation, including limits, for agent purchases.</td><td>The closest in intent. Those are about a person authorising purchases on a payment rail. This is about an organisation governing its own fleet, with revocation, ownership and an audit anyone can re-run. They are complementary.</td></tr>
+      <tr><td>Workload identity (SPIFFE), cloud IAM, policy engines such as OPA and Cedar</td><td>Strong identity and allow-or-deny policies for software.</td><td>They say what a workload may call. They do not know about amounts, approvals or unattended spend.</td></tr>
+      </tbody></table></div>
+      <p>Where this differs is the enforcement and the record: a decision that is a pure function of signed inputs, so an outsider can reproduce it. Where it is weaker: it is a reference kernel and a demonstration, not a deployed network, and no standards body has reviewed it.</p></div></details>
+
+    <details class="deep"><summary>Security, compliance and data: the questions a security team asks</summary><div class="in">
+      <p><b>What crypto?</b> Ed25519 signatures and SHA-256, nothing invented. In the browser it is the platform's WebCrypto; in Node, <code>node:crypto</code>. The SHA-256 for the pure kernel is a vendored file pinned by hash.</p>
+      <p><b>Who holds the keys?</b> You. This build never holds one: the demo keys are public on purpose. In a deployment each agent, approver, owner, org and the recorder hold their own, ideally in a hardware module.</p>
+      <p><b>Where does data go?</b> Nowhere. The page runs offline in your browser and sends nothing. The code has no network call.</p>
+      <p><b>What is recorded?</b> Identities, amounts, the action name, a short memo, decisions and signatures. Do not put personal data in memos. Because entries are chained, deleting one breaks the chain: erasure needs redaction by design, which this build does not do.</p>
+      <p><b>Is it certified?</b> No. It holds no ISO 27001, SOC 2 or government accreditation, and no independent code review or penetration test has been made. Treat it as evidence you add to your own assurance.</p>
+      <p><b>Is the time trustworthy?</b> The recorder stamps it and the ledger refuses time that runs backwards. Anchor the head hash and the clock in a system you trust outside the file.</p>
+      <p><b>Post-quantum?</b> Not yet; see the limits. The verifier and the messages name the algorithm in one place so it can be swapped.</p></div></details>
+
+    <details class="deep"><summary>Deployment, support and ownership</summary><div class="in">
+      <p><b>Three ways to run it.</b> Read it, with nothing to install. Pilot it: clone the repository, run <code>node scripts/run.mjs</code>, and put your own manifest and keys in the same flow. Integrate it: call the pure functions from your gateway so the checkpoint is the only way to the payment or data API.</p>
+      <p><b>What you own.</b> The code is MIT licensed, with no licence fee and no lock-in. Your ledger is plain JSON you can read and verify without us.</p>
+      <p><b>What is not here.</b> There is no hosted service, no dashboard, and no connector to a bank or marketplace. Approvers need a way to sign: a small app or a hardware key, and only the demo signing on this page exists. One manifest has one currency. There is one recorder, so no failover is designed, and the reference ledger refolds its state on every decision, which is fine for a pilot and not for volume: a deployment keeps the state incrementally. Speed and capacity are not measured. There is no cross-company registry: you check an agent against the ledger of the org that issued it, and you choose which orgs to trust. Wiring the checkpoint into your systems is integration work, yours or the supplier's. Support, response times and liability are agreed per deployment and are not on this page.</p></div></details>
+
+    <details class="deep"><summary>Roll-out, step by step</summary><div class="in"><ol class="steps">
+      <li>Pick one agent that already touches money or data. Write its manifest: the actions, the tiers, who signs above them, the daily and unattended limits.</li>
+      <li>Generate the org, owner, creator and recorder keys in your own key management. Issue the agent: four signatures.</li>
+      <li>Put the checkpoint in front of one API. Run in shadow first: record what it would have decided, enforce nothing.</li>
+      <li>Compare the shadow decisions with what people would have said. Tighten or loosen the tiers. Then enforce.</li>
+      <li>Anchor the head hash and the clock outside the ledger, for example a signed daily head sent to your audit body or published to a transparency log. Schedule an audit by someone who does not run the recorder.</li>
+      <li>Add agents one at a time. Rehearse a revocation and a compromise report before you need one.</li></ol>
+      <p>A first pilot is one agent and one API, in shadow mode, for a few weeks.</p></div></details>
+
+    <details class="deep"><summary>Risks, answered straight</summary><div class="in">
+      <p><b>“A thief with the key gets a head start.”</b> Yes. The unattended limit bounds it and the ledger lists what to review. Revocation is fast, not retroactive.</p>
+      <p><b>“Someone can go around the checkpoint.”</b> Yes, if your systems allow it. Enforcement lives where the call is made; this proves and decides, you must make it the only door.</p>
+      <p><b>“The recorder could be corrupt.”</b> It cannot forge signatures or decide wrongly unnoticed. It can withhold entries and lie about time: the anchor and an outside clock answer that.</p>
+      <p><b>“Approvers will just click yes.”</b> A signature binds one exact request and expires; it cannot be reused. It does not make a person careful. Tiers and two-person rules are how you price that risk.</p>
+      <p><b>“Standards will overtake this.”</b> Possibly, and the page says where they overlap. It uses did:key, Ed25519 and SHA-256 so it composes with them rather than competing.</p>
+      <p><b>“Can it scale?”</b> Not as built. The decision is a pure function and cheap; the reference ledger refolds state per request. Capacity has not been measured, so do not assume it.</p>
+      <p><b>“How do I trust an agent from another company?”</b> You pin the orgs you trust and check the agent against its issuing org's ledger. There is no global registry here, on purpose and as a limit.</p>
+      <p><b>“It is a demo.”</b> It is a gated reference kernel and a real, re-runnable recorded run. It is not a deployed network or a product with support behind it.</p></div></details>
+
+    <details class="deep"><summary>Words used on this page</summary><div class="in">
+      <p><b>Cert:</b> the org-signed statement of who an agent is and what it may do. <b>Manifest:</b> its permissions and limits, hashed into the cert. <b>Tier:</b> an amount band with its rule. <b>Escalate:</b> ask a human instead of acting.</p>
+      <p><b>Org:</b> the organisation that authorises an agent; a relying party pins which orgs it trusts. <b>Recorder:</b> the service that stamps time, orders entries and signs them. <b>Checkpoint:</b> the pure rules that decide each request. <b>Approver:</b> a person holding a key listed for a role. <b>Relying party:</b> whoever acts on an agent's request, such as a bank API.</p>
+      <p><b>Unattended limit:</b> the most it may spend with no human in a day. <b>Ledger:</b> the chained, signed history. <b>Anchor:</b> the head hash kept outside the file. <b>Mutant:</b> a deliberate small break of the code; a clean gate means a test fails on every one.</p></div></details>
+  </div>
+</section>
+
+<section class="pad" id="whitepaper">
+  <div class="wrap">
+    <p class="kline reveal">The white paper</p>
+    <h2 class="claim reveal">Authority has to be <b>enforced, and re-checkable.</b></h2>
+    <details class="deep"><summary>Read the paper: problem, approach, method, findings, limits</summary><div class="in">
+    <h3>1 · The problem</h3>
+    <p>Autonomous agents now hold credentials that can spend money and move data. Authentication tells a system the caller is the agent it says it is. It does not say how much that agent may spend alone, when a person must agree, who authorised it, who owns it today, or whether its authority has been withdrawn. Those answers live in policy documents and in people's heads, and when something goes wrong nobody can prove what the rules were.</p>
+    <h3>2 · The approach</h3>
+    <p>Give every agent a cryptographic identity, and make four parties sign it: the organisation that authorises it, the creator who built it, the owner who runs it and the agent itself. Put its permissions in a manifest whose hash the organisation signs, so it cannot widen. Make every request a signed message, decide it by pure rules (twelve stages, three outcomes), and chain every decision, refusals included, into a ledger. Because the decision is a function of the signed inputs, an auditor who trusts nobody can re-run it.</p>
+    <h3>3 · The method, and why it can be trusted</h3>
+    <p>The kernel is pure: no clock, no network, no randomness; signatures and time are passed in. Each file is tested hard and then attacked by a mutation gate that flips one operator at a time; every flip must be caught by a test, and none is excused. Hostile input is thrown at every function and none throws. The recorded run is deterministic, and CI makes it again and compares it byte for byte.</p>
+    <h3>4 · What the recorded run found</h3>
+    <div id="wpFindings"><!--B:wpFindings-->x<!--/B:wpFindings--></div>
+    <h3>5 · The limits</h3>
+    <p>The world is made up and small. One agent is not a fleet. A stolen key still has a head start. A cut-back is invisible without an anchor. Time comes from the recorder. Ed25519 is not post-quantum. Chained entries cannot be erased without a redaction design this build lacks. No outside party has reviewed the code. The checkpoint governs only what is routed through it.</p>
+    <h3>6 · What would change this</h3>
+    <p>A pilot in front of one real API, in shadow mode, with the customer's own keys and tiers, would show whether the decisions match what their people would have said. An independent review of the kernel and a move to a post-quantum signature are the next two things a buyer should ask for.</p>
+    <h3>7 · How this page was tested</h3>
+    <p>Before it was called finished, simulated buyers (a bank risk officer, a government digital lead and a marketplace operator) read it cold, clicked every control and said what they could not follow or believe. The record, and what was fixed, is in <a href="data/WALKTHROUGH.md">data/WALKTHROUGH.md</a>.</p>
+  </div></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap frow">
+    <div><div class="brand">AI Sovereign Identity</div><div class="fnote">Built by Kar · MIT licence (holder Simon Gant) · supplied by <a href="https://www.ai-nativesolutions.com">AI Native Solutions</a><br>Grown on perimeter-post. <a href="https://github.com/sjgant80-hub/ai-sovereign-identity">The repository</a> · <a href="CLAIMS.md">What is claimed</a><br>Powered by the Konomi architecture, created by Thomas Frumkin.</div></div>
+    <div class="taglist"><span>›</span> Who made it. Who owns it. What it may do.<br><span>›</span> Revoke it, and prove the history.</div>
+  </div>
+</footer>
+<script type="application/json" id="run-data">/*RUNJSON*/</script>
+<script type="application/json" id="gates-data">/*GATESJSON*/</script>
+<script type="module">
+/*KERNELS*/
+
+/*APP*/
+</script>
+</body>
+</html>

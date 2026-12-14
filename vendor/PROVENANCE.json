@@ -1,0 +1,51 @@
+{
+ "v": "ai-sovereign-identity-provenance/1",
+ "note": "Everything below is copied byte for byte from the repository named and held by test/vendor.test.mjs. Nothing here is edited. perimeter-post (src/token.mjs, src/post.mjs, src/keys.mjs) is the foundation this repository grew from; its git history is this repository's history.",
+ "files": {
+  "vendor/house/crystal.js": {
+   "from": "sjgant80-hub/house-standard",
+   "path": "crystal.js",
+   "sha256": "c165c90a3b964c7025f8ac40bf928dac06e3b3932ed4f39fcbbbbbd0c2eb6d90"
+  },
+  "vendor/house/house.css": {
+   "from": "sjgant80-hub/house-standard",
+   "path": "house.css",
+   "sha256": "96532de9a84b7b9c2ca27af0a82f9633dfce6da13683c1b644c4de972a82bda6"
+  },
+  "vendor/house/house.js": {
+   "from": "sjgant80-hub/house-standard",
+   "path": "house.js",
+   "sha256": "8afae023907be78426828a08a802e94d06eb3c3c0840d2f92cefc463f9a5e4d1"
+  },
+  "vendor/house/standard.mjs": {
+   "from": "sjgant80-hub/house-standard",
+   "path": "standard.mjs",
+   "sha256": "33a7485f58feefb26d8ff0c00313f924d5d8a3b79e769fc9500b769fc4395848"
+  },
+  "genome/io.mjs": {
+   "from": "sjgant80-hub/estate-genome",
+   "path": "template hooks",
+   "sha256": "79776f724bdf99b9bdcb0da64a47c4c1331a64e88ceac421abe0abb3d066a0dc"
+  },
+  "genome/judge.mjs": {
+   "from": "sjgant80-hub/estate-genome",
+   "path": "template hooks",
+   "sha256": "2b6218c9083adfa642cd0c9d5d9149aff2aa2926e6d2f5934e3a0caba42b9606"
+  },
+  "genome/lane.mjs": {
+   "from": "sjgant80-hub/estate-genome",
+   "path": "template hooks",
+   "sha256": "71c0d59ad81d5a77f0387b516833110ffd8248d39f0d31f0e433f96f668b89e5"
+  },
+  "genome/health.mjs": {
+   "from": "sjgant80-hub/estate-genome",
+   "path": "template hooks",
+   "sha256": "a13fbaa19ff68249a741a306fc396b1e6d0f9a3af69e00b9246e97c586539810"
+  },
+  "genome/tombstone.mjs": {
+   "from": "sjgant80-hub/estate-genome",
+   "path": "template hooks",
+   "sha256": "f2cd99cd82be917a53add4fb501a183d11d6450704156c9f77321bb9b6ee0408"
+  }
+ }
+}

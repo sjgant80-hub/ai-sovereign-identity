@@ -1,0 +1,4 @@
+LIGHT: the estate's inner codec. Created in the Konomi frame.
+Powered by the Konomi architecture, created by Thomas Frumkin, used with his permission.
+Source: sjgant80-hub/konomi-tongue, light/sha256.mjs (the pure SHA-256 only; the codec and the dictionary are not vendored here).
+Vendored read-only, byte for byte; test/vendor.test.mjs pins its SHA-256 in SOURCE.json. MIT.

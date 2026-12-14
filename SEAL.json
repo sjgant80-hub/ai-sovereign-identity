@@ -1,0 +1,22 @@
+{
+ "v": "ai-sovereign-identity-seal/1",
+ "note": "every file that can change a decision or a claim, frozen at release",
+ "files": {
+  "src/audit.mjs": "dcaed5f6f81216dea01aff131150efc4f786a082f743ecc6efa608f870ee4092",
+  "src/authority.mjs": "1e2e9476bd9476fa58f3a3910eb0546d50d8026ca6cef2e7a8363a9fa9b2da18",
+  "src/did.mjs": "4c47703591f9c62a5919c9ef65b916ddb49abe1bc6baafaf3519a55d855eace6",
+  "src/exposure.mjs": "687a0ef4b87ce9450f8a2bb843a066f5973251ab4be5e452a5531d8b72d01af0",
+  "src/hash.mjs": "ca22b7f9d83b2fab633bfb9b5c8d866eb19f113a3a79b5b6c0d3fdf198592a64",
+  "src/keys.mjs": "d12f0a9b69b6c7920b41fd9054b3074be03b374045929dbad7a84099e7162176",
+  "src/ledger.mjs": "6da2a1afb1d0cdfe4b117a17ed2c4c23ac81ac9e9603befa1464e60e77ff74c9",
+  "src/manifest.mjs": "105c9c86b9a65914a636bfacdf04450d9ac60d0cc1678bd09e7e4680b0dd5751",
+  "src/post.mjs": "5b82efb3ede83f7fc3fc3bacfe460b036044a08e7779b7372e35272f48bfb953",
+  "src/token.mjs": "9f1823b5d219e3c95b1b21548652438fbb26917692489b8e2794052fe4807f91",
+  "src/wire.mjs": "edd0f0d3af4762a621ee1ae73be7b1d1fcfe453e2a5172ec39b33aad937ecc1d",
+  "CLAIMS.md": "a0d7b3fb694bce7fef3c3a18df35be46853d1df59721926276d69bfdc839850c",
+  "scripts/run.mjs": "a3efac09036b02ad9a3e2857d72f8249898d803f1d0381576710d1b848b16062",
+  "scripts/world.mjs": "aa4092a5774209353c2dc8849c3ac9e7f3f61281e4000873ef4f65ea2797102c",
+  "vendor/PROVENANCE.json": "5c37043aeb5062da5814cabe2c89e883c30d9e127d072ed0097455c4d76c292c",
+  "vendor/light/sha256.mjs": "cf60afffd36df071b277da214ed61a7b3f4923e443bfadb06656bb7da4756bc1"
+ }
+}
