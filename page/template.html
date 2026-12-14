@@ -33,6 +33,8 @@ details.deep h3{font-family:'Fraunces',serif;font-weight:500;margin:1.2rem 0 .2r
 .fig{margin:1rem 0;background:#060e18;border:1px solid #1b2a3a;border-radius:10px;padding:.6rem}
 .fig svg{width:100%;height:auto;display:block}
 .fig figcaption{font-size:.85rem;color:#aebecb;padding:.4rem .4rem 0}
+.stat .n{white-space:normal;overflow-wrap:anywhere;font-size:clamp(24px,6.6vw,46px);line-height:1.12}
+.glass .btn{white-space:normal;max-width:100%;text-align:left;line-height:1.3}
 .skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#02070c;padding:.5rem;z-index:9}
 </style>
 </head>
@@ -231,6 +233,7 @@ details.deep h3{font-family:'Fraunces',serif;font-weight:500;margin:1.2rem 0 .2r
       <p><b>“Standards will overtake this.”</b> Possibly, and the page says where they overlap. It uses did:key, Ed25519 and SHA-256 so it composes with them rather than competing.</p>
       <p><b>“Can it scale?”</b> Not as built. The decision is a pure function and cheap; the reference ledger refolds state per request. Capacity has not been measured, so do not assume it.</p>
       <p><b>“How do I trust an agent from another company?”</b> You pin the orgs you trust and check the agent against its issuing org's ledger. There is no global registry here, on purpose and as a limit.</p>
+      <p><b>“Is this a blockchain?”</b> No. It is one hash chain with one signing recorder: no consensus, no tokens, no network of nodes. That is simpler and faster, and it means the recorder is a single party you must trust for time and availability, and check with the audit and the anchor.</p>
       <p><b>“It is a demo.”</b> It is a gated reference kernel and a real, re-runnable recorded run. It is not a deployed network or a product with support behind it.</p></div></details>
 
     <details class="deep"><summary>Words used on this page</summary><div class="in">

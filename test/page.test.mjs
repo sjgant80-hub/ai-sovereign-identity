@@ -47,3 +47,7 @@ test('no local-model name, no private shorthand, no price on any published text'
     assert.equal(/qwen|llama|gemma|mistral|phi-?3|ollama|deepseek/i.test(t), false, f + ' names a model');
   }
 });
+test('the receipts say the amounts the run holds, in pounds (a pence slip once made them £5)', () => {
+  assert.ok(html.includes('Allowed <b>£500</b> alone, it asks for £50,000')); assert.ok(html.includes('Each £500 buy is allowed alone')); assert.equal(html.includes('Each £5 buy'), false);
+  assert.ok(html.includes('£340')); assert.ok(html.includes('£1,500 daily unattended limit'));
+});
